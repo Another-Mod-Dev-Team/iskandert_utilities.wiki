@@ -7,4 +7,3 @@ Currently there is
 - items that execute commands.
 - stage system for items that can be filtered by inventory.
 - Strucutre System can be declare custom structure for auto build it.
-- Shop system.
