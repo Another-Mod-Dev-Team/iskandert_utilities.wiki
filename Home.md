@@ -1,4 +1,6 @@
-I'm rather lazy and haven't created the online documentation yet...
+I'm rather lazy and haven't created the online documentation yet.
+
+***
 
 The mod generates readme where it explains how to use the scripting system, by default they are in kubejs/external_scripts.
 
