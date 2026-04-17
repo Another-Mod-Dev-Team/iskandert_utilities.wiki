@@ -8,29 +8,35 @@ The format is JSON with the following structure:
 
 ```json
 {
-  "id": "unique-item-id",
-  "creative_tab": true,
-  "stack_size": 64,
-  "is_foil": false,
-  "cooldown": 20,
-  "stages_logic": "AND",
-  "stages": [
+  "type": "iska_utils:command_item",
+  "overwritable": true,
+  "items": [
     {
-      "stage_type": "player",
-      "stage": "some_stage",
-      "is": true
-    }
-  ],
-  "do": [
-    {
-      "onUse": [
-        {"execute": "say Hello World!"}
-      ]
-    },
-    {
-      "onTick": [
-        {"delay": 20},
-        {"execute": "say Tick!"}
+    "id": "unique-item-id",
+      "creative_tab": true,
+      "stack_size": 64,
+      "is_foil": false,
+      "cooldown": 20,
+      "stages_logic": "AND",
+      "stages": [
+        {
+          "stage_type": "player",
+          "stage": "some_stage",
+          "is": true
+        }
+      ],
+      "do": [
+        {
+          "onUse": [
+            {"execute": "say Hello World!"}
+          ]
+        },
+        {
+          "onTick": [
+            {"delay": 20},
+            {"execute": "say Tick!"}
+          ]
+        }
       ]
     }
   ]
