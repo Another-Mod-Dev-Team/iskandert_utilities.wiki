@@ -1,12 +1,199 @@
-I'm rather lazy and haven't created the online documentation yet.
+# Iska Utils - Documentation Index
 
-The mod generates readme where it explains how to use the scripting system, by default they are in kubejs/external_scripts.
+This document provides an overview of the commands and scripting systems provided by the Iska Utils mod.
 
-Currently there is
-- custom commands.
-- custom plates with potion effects.
-- items that execute commands.
-- stage system for items that can be filtered by inventory.
-- Strucutre System can be declare custom structure for auto build it.
-- Shop System.
-- Other things I have not specified here.
+## Table of Contents
+
+1. [Commands Added by the Mod](#commands-added-by-the-mod)
+2. [Scripting System](#scripting-system)
+3. [Configurable Tags](#configurable-tags)
+4. [Internal Stages](#internal-stages)
+5. [Advanced Features](#advanced-features)
+
+## Commands Added by the Mod
+
+### `/iska_utils_macro list|test`
+
+- `list` - Displays a list of all loaded macro commands
+- `test` - Allows testing macro commands without actually executing them
+
+### `/iska_utils_stage add|remove|list|set|clear`
+
+- `add` - Adds a stage, with parameters:
+  * `world`, `player`, or `team` to indicate the stage type (if `player` or `team`, a target must be specified)
+  * `stage` - The string identifier for the stage (recommended to avoid spaces)
+  * `silent` - Optional boolean (`true|false`, default `false`) to suppress chat feedback
+
+- `remove` - Removes a stage, with parameters:
+  * `world`, `player`, or `team` to indicate the stage type (if `player` or `team`, a target must be specified)
+  * `stage` - The string identifier for the stage to remove
+  * `silent` - Optional boolean (`true|false`, default `false`) to suppress chat feedback
+
+- `list` - Displays stages, with parameters:
+  * `world` - Shows stages saved for the world
+  * `player` - Shows stages saved for the player (target is an optional parameter, default `@s`)
+  * `team` - Shows stages saved for the team (target is an optional parameter, default `@s`)
+  * `all` - Shows stages saved for world, player, and team (target is an optional parameter, default `@s`)
+
+- `set` - Similar to add/remove, with parameters:
+  * `world`, `player`, or `team` to indicate the stage type (if `player` or `team`, a target must be specified)
+  * `stage` - The string identifier for the stage
+  * `value` - Boolean (`true|false`) where `true` adds the stage and `false` removes it
+  * `silent` - Optional boolean (`true|false`, default `false`) to suppress chat feedback
+
+- `clear` - Removes all stages, with parameters:
+  * `world`, `player`, `team`, or `all` to indicate which stages to clear (if `player`, `team`, or `all`, target can be specified, default `@s`)
+  * `silent` - Optional boolean (`true|false`, default `false`) to suppress chat feedback
+
+- `call_action <target> <action_id>` - Runs a stage action for target(s). Target supports @a, @p, @s, @r, @e, @n. Stages are rechecked at execution.
+  * `force` - Bypass onCall=false (optional, default false)
+  * `silent`, `hide` - Suppress feedback (optional)
+
+### `/iska_utils_debug hand|reload|dump_default`
+
+- `hand` - Dumps the item in hand (ID, NBT, tags) for debugging
+- `reload` - Reloads all dynamic configs without a full `/reload`: command items, stage actions, stage items, shop, structures. Requires OP level 2.
+- `dump_default` - Generates default configuration files for command items, potion plates and structure monouse items. These files show the internal defaults and can be edited to override them. Requires OP level 2.
+
+### `/iska_utils_shop reload|info|currencies|categories|entries|balance`
+
+- `reload` - Reloads all shop configurations from files
+- `info` - Shows general information about the shop system
+- `currencies` - Lists all available currencies
+- `categories` - Lists all available categories
+- `entries` - Lists all shop entries (optionally filtered by category)
+- `balance` - Shows the current team's balance
+
+### `/iska_utils_team`
+
+Team management commands for the shop system:
+
+- `create <teamName>` - Creates a new team
+- `delete [teamName]` - Deletes own team or specified team (admin only)
+- `rename <newName> [teamName]` - Renames own team or specified team
+- `transfer <newLeader> [teamName]` - Transfers team leadership
+- `add <player> [teamName]` - Adds player to team (admin only)
+- `remove <player> [teamName]` - Removes player from team
+- `info [teamName]` - Shows team information
+- `list` - Lists all teams
+- `balance [teamName] [currencyId]` - Shows team balance
+- `addCurrency <currencyId> <amount> [team|player] [target]` - Adds currency to team (admin only)
+- `removeCurrency <currencyId> <amount> [team|player] [target]` - Removes currency from team (admin only)
+- `setCurrency <currencyId> <amount> [team|player] [target]` - Sets team currency balance (admin only)
+- `invite <player> [teamName]` - Invites player to team
+- `accept <teamName>` - Accepts team invitation
+- `leave` - Leaves current team
+- `assistant add|remove|list <player> [teamName]` - Manages team assistants
+
+## Scripting System
+
+All files are JSON format and should be placed in their respective directories/folders.
+The default base directory can be changed in the mod's config file (currently set to: `kubejs/external_scripts`).
+
+Files are identified by their `type` parameter:
+
+- `iska_utils:commands_macro` - For declaring custom commands that group multiple commands with various conditions and parameters.
+  * Location: `kubejs/external_scripts/iska_utils_macros/`
+
+- `iska_utils:command_item` - For declaring items that execute a series of commands, including macros.
+  * Location: `kubejs/external_scripts/command_items/`
+
+- `iska_utils:stage_item` - For declaring stages that limit items, allowing filtering by inventory. For example, this can block items that go into curios slots.
+  * Location: `kubejs/external_scripts/stage_items/`
+
+- `iska_utils:plates` - For declaring custom plates that apply potion effects, direct damage, or predefined statuses like fire and freeze.
+  * Location: `kubejs/external_scripts/potion_plates/`
+
+- `iska_utils:structure` - For declaring custom structures that can be placed manually or automatically with the Structure Placer Machine.
+  * Location: `kubejs/external_scripts/iska_utils_structures/`
+  * Documentation: See README.md in the structures folder for complete examples and features
+
+- `iska_utils:structure_monouse_item` - For declaring monouse items that give materials and place structures as rewards.
+  * Location: `kubejs/external_scripts/iska_utils_structures/`
+
+- `iska_utils:shop_currency` - For declaring custom currencies for the shop system.
+  * Location: `kubejs/external_scripts/shop/currencies/`
+
+- `iska_utils:shop_category` - For declaring categories to organize shop entries.
+  * Location: `kubejs/external_scripts/shop/categories/`
+
+- `iska_utils:shop_entry` - For declaring items available in the shop with prices and properties.
+  * Location: `kubejs/external_scripts/shop/entries/`
+  * Documentation: See README.txt in the shop folder for complete examples and NBT support
+
+## Configurable Tags
+
+Tags read by the mod at runtime, extensible via datapack.
+
+### Tag: `iska_utils:curio_compat/mimic` (item)
+
+Extra drop added to the Mimic loot table (Artifacts). Defines which Curio items can drop from the Mimic as additional loot.
+
+- **Pool chance:** 5% per Mimic kill
+- **Item selection:** 1 item chosen from the tag with equal weight per item
+- **Default items:** `necrotic_crystal_heart`, `mining_equitizer`
+
+Extend via datapack: create `data/iska_utils/tags/item/curio_compat/mimic.json` with `replace: false` and add your item IDs to `values`. Requires Artifacts and Curios mods.
+
+### Tag: `c:wrench_not_rotate` (block)
+
+Blacklist for the Swiss Wrench. Blocks in this tag cannot be rotated by the Swiss Wrench.
+
+- **Default:** vanilla beds (`#minecraft:beds`)
+Extend via datapack: create `data/c/tags/block/wrench_not_rotate.json` (or your namespace) with `replace: false` and add block IDs to `values`.
+
+## Internal Stages
+
+The mod uses stages with the `iska_utils_internal-` prefix for internal logic. The following are documented for packdev and integrations.
+
+### Stages for packdev
+
+These stages can be assigned via datapack/macro. **Curse stages** are scalable: they can be applied at **player** (single player), **team** (all members of the player's team), or **world** (everyone). The mod checks in that order; if any level has the stage, the effect applies.
+
+- **`iska_utils_internal-curse_flight`** (player | team | world)
+  * **Use:** Disables creative flight (and from other mods) while the stage is present at the given level.
+  * **Where:** `FlightHandler` (player tick event).
+  * **Effect:** Every tick, if the stage is on the player, their team, or the world, `mayfly` and `flying` are forced to `false`; spectator is not affected.
+
+- **`iska_utils_internal-curse_flame`** (player | team | world)
+  * **Use:** Enables "super hot" mode for Burning Brazier and Burning Flame block without using config.
+  * **Where:** `BurningBrazierItem` (flame placement and inventoryTick), `BurningFlameBlock` (entityInside), `Config` (evil_things options comments).
+  * **Effect:** If the stage is on the player, their team, or the world, Brazier and Flame set entities on fire as with `burning_brazier_super_hot` / `burning_flame_super_hot` options. For non-player entities in the flame block, only world stage is checked.
+
+### Other internal stages
+
+- **`iska_utils_internal-funpack_flight0`** / **`iska_utils_internal-funpack_flight1`** (player)
+  * **Use:** Fanpack flight heartbeat: the mod enables flight only when `funpack_flight0` is present (set by item/curio).
+  * **Where:** `FlightHandler`, `FanpackItem`, `FanpackCurioHandler`.
+  * **Effect:** Ensures the Fanpack is actually present; do not assign manually for flight.
+
+- **`iska_utils_internal-greedy_shield_equip`** (player)
+  * **Use:** Indicates that the Greedy Shield is equipped.
+  * **Where:** `GreedyShieldItem`, `LivingIncomingDamageEventHandler`.
+
+- **`iska_utils_internal-necro_crystal_heart_equip`** (player)
+  * **Use:** Indicates that the Necrotic Crystal Heart is equipped.
+  * **Where:** `NecroticCrystalHeartItem`, `LivingIncomingDamageEventHandler`.
+
+- **`iska_utils_internal-necrotic_crystal_heart`** (player)
+  * **Use:** Removed when the player wakes up.
+  * **Where:** `PlayerSleep`.
+
+- **`iska_utils_internal-CH:<year>`** (e.g. `iska_utils_internal-CH:2025`)
+  * **Use:** Dynamic stages per year (Calendar/Date events).
+  * **Where:** `DateEvents`.
+
+## Advanced Features
+
+### Sub-Command Implementation
+
+The system supports implementing sub-commands using the static parameter type and conditional execution with stages.
+See the README.md file in the iska_utils_macros folder for a complete example and explanation.
+
+### Command Reloading
+
+For a **quick reload** without restarting, use `/iska_utils_debug reload` (OP level 2). This reloads: command items, stage actions, stage items, shop, structures. It does not reload macros.
+
+For a **full reload**, use the standard `/reload` command or the mod's `/reloader` macro. This reloads all configs including macros.
+
+If you change a default generated file, set `overwritable` to `false` in the file to prevent it from being regenerated.
