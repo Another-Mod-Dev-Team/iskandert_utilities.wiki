@@ -1,4 +1,4 @@
-# Iska Utils - Command Macros
+Command Macros
 
 This directory allows you to create command macros that can be executed directly in the game.
 
