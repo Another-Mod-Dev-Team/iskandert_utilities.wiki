@@ -1,4 +1,4 @@
-# Trap/Potion Plates
+# Potion Plates
 
 This directory contains configuration files for custom potion effect plates.
 
