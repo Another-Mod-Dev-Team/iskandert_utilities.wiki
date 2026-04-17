@@ -1,4 +1,6 @@
-# Iska Utils - Documentation Index
+Documentation Index
+
+The documentation provided uses the old folder structure; from version 3.0.0.0.0 onwards, these are datapacks, but the syntax remains the same.
 
 This document provides an overview of the commands and scripting systems provided by the Iska Utils mod.
 
