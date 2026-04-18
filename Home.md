@@ -4,6 +4,8 @@ The documentation provided uses the old folder structure; from version 3.0.0.0.0
 
 This document provides an overview of the commands and scripting systems provided by the Iska Utils mod.
 
+Some components for version 26.1.2 do not necessarily require Iskandert's Utilities; Iskandert's Library is sufficient. The type is always iska_utils:XXX; this has not been changed unless otherwise specified.
+
 ## Table of Contents
 
 1. [Commands Added by the Mod](#commands-added-by-the-mod)
