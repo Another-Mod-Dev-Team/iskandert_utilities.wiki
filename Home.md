@@ -1,4 +1,4 @@
-# ModpackDev Documentation
+# Iskandert's Mods ModpackDev Documentation
 
 ## Notices
 
