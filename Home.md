@@ -2,7 +2,7 @@
 
 ## Notices
 
-**The documentation provided uses the old folder structure; from version 3.0.0.0.0 onwards, these are datapacks, but the syntax remains the same.**
+**The documentation provided uses the old folder structure; from version 3.0.0.0.0 onwards, these are datapacks, but the syntax remains the same. But the issue with the overwritable drive will no longer be a problem**
 
 **This document provides an overview of the commands and scripting systems provided by the Iska Utils mod.**
 
