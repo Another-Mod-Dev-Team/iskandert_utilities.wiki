@@ -1,4 +1,4 @@
-# Documentation Index
+# ModpackDev Documentation
 
 ## Notices
 
