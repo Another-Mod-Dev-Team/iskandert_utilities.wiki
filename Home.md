@@ -1,10 +1,12 @@
 Documentation Index
 
-The documentation provided uses the old folder structure; from version 3.0.0.0.0 onwards, these are datapacks, but the syntax remains the same.
+## Notices
 
-This document provides an overview of the commands and scripting systems provided by the Iska Utils mod.
+**The documentation provided uses the old folder structure; from version 3.0.0.0.0 onwards, these are datapacks, but the syntax remains the same.**
 
-Some components for version 26.1.2 do not necessarily require Iskandert's Utilities; Iskandert's Library is sufficient. The type is always iska_utils:XXX; this has not been changed unless otherwise specified.
+**This document provides an overview of the commands and scripting systems provided by the Iska Utils mod.**
+
+**Some components for version 26.1.2 do not necessarily require Iskandert's Utilities; Iskandert's Library is sufficient. The type is always iska_utils:XXX; this has not been changed unless otherwise specified.**
 
 ## Table of Contents
 
@@ -15,6 +17,9 @@ Some components for version 26.1.2 do not necessarily require Iskandert's Utilit
 5. [Advanced Features](#advanced-features)
 
 ## Commands Added by the Mod
+
+**In 26.1.2, some commands have been renamed to iska_lib_XXX, but they work in exactly the same way.**
+
 
 ### `/iska_utils_macro list|test`
 
