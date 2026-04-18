@@ -702,13 +702,6 @@ Use **`force`** when you want to paste a structure regardless of existing blocks
 
 ---
 
-## Version Compatibility
-
-### 📋 System Requirements
-- **Minecraft**: 1.20.1+
-- **NeoForge**: Latest stable version
-- **Iska Utils**: 1.0.0+
-
 ### 🔗 Mod Compatibility
 - **✅ KubeJS**: Enhanced scripting capabilities
 - **✅ JEI/REI**: Recipe and structure viewing
