@@ -1,7 +1,6 @@
 # Iskandert's Mods Documentation
 
-## Notices 
-<img width="16" height="16" alt="water_condenser_front" src="https://github.com/user-attachments/assets/cd85b430-ae83-41b7-b50a-efd36748027e" />
+## Notices
 
 **The documentation provided uses the old folder structure; from version 3.0.0.0.0 onwards, these are datapacks, but the syntax remains the same. But the issue with the overwritable drive will no longer be a problem.**
 
