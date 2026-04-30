@@ -56,6 +56,13 @@ Defines product categories in the shop.
       "description": "shop.category.tools.desc",
       "item": "minecraft:diamond_pickaxe",
       "priority": 10
+    },
+    {
+      "id": "ores",
+      "name": "Ores & Minerals",
+      "description": "Sell/Buy Ores & Minerals",
+      "item": "minecraft:emerald",
+      "priority": -5
     }
   ]
 }
