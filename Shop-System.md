@@ -9,7 +9,7 @@ The system uses three types of JSON files:
 ### 1. shop_currency.json - Currencies
 Defines available currencies in the shop system.
 
-### Note: before version 3.0.0.0.0, type they didn't have the prefix iska_utils
+### Note: before version 3.1.0.0.0, type they didn't have the prefix iska_utils
 
 ```json
 {
