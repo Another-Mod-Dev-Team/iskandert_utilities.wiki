@@ -9,7 +9,7 @@ The system uses three types of JSON files:
 ### 1. shop_currency.json - Currencies
 Defines available currencies in the shop system.
 
-### Note: prior to version 3.0.0.0.0, they did not have the prefix iska_utils
+### Note: before version 3.0.0.0.0, type they didn't have the prefix iska_utils
 
 ```json
 {
@@ -40,7 +40,7 @@ Defines product categories in the shop.
 
 ```json
 {
-  "type": "shop_category",
+  "type": "iska_utils:shop_category",
   "overwritable": true,
   "categories": [
     {
@@ -73,7 +73,7 @@ Defines specific products available in the shop.
 
 ```json
 {
-  "type": "shop_entry",
+  "type": "iska_utils:shop_entry",
   "overwritable": true,
   "entries": [
     {
