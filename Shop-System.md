@@ -70,8 +70,8 @@ Defines product categories in the shop.
 
 **Fields:**
 - `id`: Unique identifier for the category
-- `name`: Translation key for the category name
-- `description`: Translation key for the category description
+- `name`: Translation key (also work direcly string) for the category name
+- `description`: Translation key (also work direcly string) for the category description
 - `item`: Item ID used as icon for the category
 - `priority`: Display order (optional, default 0). Higher value = category shown first.
 
