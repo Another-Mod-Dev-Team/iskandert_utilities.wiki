@@ -2,7 +2,7 @@
 
 Complete shop system with team support, multiple currencies, categories and stages.
 
-Starting with version 3.1.0.0.1, the iska_utils_debug/iska_utils_library hand command provides the exact, working syntax for cases involving NBT/CompoundTag for items.
+Starting with version of Iskandert's Utilites 3.1.0.0.1 & Iskandert' Library 1.1.0.0.1, the iska_utils_debug/iska_utils_library hand command provides the exact, working syntax for cases involving NBT/CompoundTag for items.
 
 ## Configuration Files
 
