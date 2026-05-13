@@ -78,6 +78,7 @@ Defines product categories in the shop.
 ### 3. shop_entry.json - Shop Products
 Defines specific products available in the shop.
 
+
 ```json
 {
   "type": "iska_utils:shop_entry",
@@ -97,7 +98,7 @@ Defines specific products available in the shop.
     {
       "id": "diamond_pickaxe_silk",
       "in_category": "tools",
-      "item": "minecraft:diamond_pickaxe[custom_name='"Silky"',repair_cost=1,enchantments={levels:{"minecraft:silk_touch":1}}]",
+      "item": "minecraft:diamond_pickaxe[custom_name='\"Silky\"',repair_cost=1,enchantments={levels:{\"minecraft:silk_touch"\:1}}]",
       "item_count": 1,
       "currency": "emerald",
       "buy": 50.0,
