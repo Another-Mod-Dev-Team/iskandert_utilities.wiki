@@ -170,7 +170,7 @@ The `item` field supports compound tags to specify items with custom properties.
 
 **1. Enchanted Item:**
 ```json
-"item": "minecraft:diamond_pickaxe[enchantments={levels:{"minecraft:silk_touch":1,"minecraft:efficiency":5}}]"
+"item": "minecraft:diamond_pickaxe[enchantments={levels:{\"minecraft:silk_touch\":1,\"minecraft:efficiency\":5}}]"
 ```
 
 **2. Custom Named Item:**
