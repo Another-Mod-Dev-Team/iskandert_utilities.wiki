@@ -96,7 +96,7 @@ Team management commands for the shop system:
 
 ## Scripting System
 
-Starting with version 3.0.0.0.0, they are datapacks no longer external_scripts.
+Starting with version 3.0.0.0.0, they are datapacks no longer External Scripts.
 
 All files are JSON format and should be placed in their respective directories/folders.
 Before version 3.0.0.0.0 the default base directory (can be changed in the mod's config file) is `kubejs/external_scripts`.
