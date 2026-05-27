@@ -15,6 +15,7 @@
 3. [Configurable Tags](#configurable-tags)
 4. [Internal Stages](#internal-stages)
 5. [Advanced Features](#advanced-features)
+6. [Feature guides](#feature-guides)
 
 ## Commands Added by the Mod
 
@@ -61,7 +62,7 @@
 ### `/iska_utils_debug hand|reload|dump_default`
 
 - `hand` - Dumps the item in hand (ID, NBT, tags) for debugging
-- `reload` - Reloads all dynamic configs without a full `/reload`: command items, stage actions, stage items, shop, structures. Requires OP level 2.
+- `reload` - Reloads all dynamic configs without a full `/reload`: command items, stage actions, stage items, shop, structures, factory recipes, **Suspicious Delivery** obtaining table. Requires OP level 2.
 - `dump_default` - Generates default configuration files for command items, potion plates and structure monouse items. These files show the internal defaults and can be edited to override them. Requires OP level 2.
 
 ### `/iska_utils_shop reload|info|currencies|categories|entries|balance`
@@ -107,7 +108,12 @@ Files are identified by their `type` parameter:
   * Location: `kubejs/external_scripts/iska_utils_macros/`
 
 - `iska_utils:command_item` - For declaring items that execute a series of commands, including macros.
-  * Location: `kubejs/external_scripts/command_items/`
+  * Location: `data/<namespace>/load/iska_utils_command_items/`
+  * Documentation: [Command-Items](Command-Items)
+
+- `iska_utils:suspicious_delivery` - Loot table for the **Suspicious Delivery** item (weighted drops and messages on use).
+  * Location: `data/<namespace>/load/iska_utils_obtaining/`
+  * Documentation: [Suspicious-Delivery](Suspicious-Delivery)
 
 - `iska_utils:stage_item` - For declaring stages that limit items, allowing filtering by inventory. For example, this can block items that go into curios slots.
   * Location: `kubejs/external_scripts/stage_items/`
@@ -203,8 +209,23 @@ See the README.md file in the iska_utils_macros folder for a complete example an
 
 ### Command Reloading
 
-For a **quick reload** without restarting, use `/iska_utils_debug reload` (OP level 2). This reloads: command items, stage actions, stage items, shop, structures. It does not reload macros.
+For a **quick reload** without restarting, use `/iska_utils_debug reload` (OP level 2). This reloads: command items, stage actions, stage items, shop, structures, factory recipes, Suspicious Delivery obtaining. It does not reload macros.
 
 For a **full reload**, use the standard `/reload` command or the mod's `/reloader` macro. This reloads all configs including macros.
 
 If you change a default generated file, set `overwritable` to `false` in the file to prevent it from being regenerated.
+
+## Feature guides
+
+Detailed pages for pack developers:
+
+| Topic | Page |
+|-------|------|
+| Command items (scripted items, `message` action) | [Command-Items](Command-Items) |
+| Suspicious Delivery (trader, loot table) | [Suspicious-Delivery](Suspicious-Delivery) |
+| Command macros | [Command-Macros](Command-Macros) |
+| Stage items | [Stage-Item-System](Stage-Item-System) |
+| Stage actions | [Stage-Actions](Stage-Actions) |
+| Potion plates | [Potion-Plates](Potion-Plates) |
+| Shop | [Shop-System](Shop-System) |
+| Structures | [Structure-Scripting-System](Structure-Scripting-System) |

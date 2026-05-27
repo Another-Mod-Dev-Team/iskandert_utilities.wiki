@@ -1,6 +1,17 @@
 # Command Items
 
-This directory contains configuration files for command items that perform automated actions.
+Command items are custom items defined by datapack JSON. Each item runs scripted actions on use, tick, entity hit, and other events. Registered items appear in the creative tab **Iskandert's Command Items** when `creative_tab` is true.
+
+## Datapack location
+
+```text
+data/<namespace>/load/iska_utils_command_items/
+```
+
+Or `data/<namespace>/load/<file>.json` with `"type": "iska_utils:command_item"`.
+
+**Reload:** `/iska_utils_debug reload` or `/reload`.  
+**Defaults:** `/iska_utils_debug dump_default` writes example files (OP 2).
 
 ## Format
 
@@ -108,9 +119,34 @@ When using `stages_logic: "DEF_AND"` or `stages_logic: "DEF_OR"`, you can create
 
 ### Action Types
 - `execute`: Execute a command (e.g., `{"execute": "say Hello World!"}`)
+- `message`: Send a localized message to player(s) (see [Message action](#message-action))
 - `delay`: Delay next actions by ticks (e.g., `{"delay": 20}`)
 - `item`: Perform an item action (e.g., `{"item": "consume"}`)
 - `if`: Conditional execution based on stage conditions (see example below)
+
+### Message action
+
+Same format as [Suspicious Delivery](Suspicious-Delivery) messages:
+
+```json
+{
+  "message": {
+    "target": "@a",
+    "distance": 0,
+    "color": "#FF0000",
+    "in": "action_bar",
+    "text": "message.iska_utils.world_init.initializing"
+  }
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `target` | Entity selector for players (default `@a`), e.g. `@s`, `@p` |
+| `distance` | If greater than 0, only players within this block radius from the action origin receive the message |
+| `color` | Hex color `#RRGGBB` (default `#FFFFFF`) |
+| `in` | `chat`, `action_bar` / `actionbar`, or `title` |
+| `text` | Translation key (resolved via lang files, not raw chat text) |
 
 ### Item Action Values
 - `consume`: Consume one item from the stack
@@ -169,9 +205,8 @@ When using `stages_logic: "DEF_AND"` or `stages_logic: "DEF_OR"`, you can create
 
 ## Notes
 
-- Command items are loaded during game startup from JSON files in this directory.
-- Default items are registered internally and always available even without configuration files.
-- To see the internal defaults as JSON files, run: `/iska_utils_debug dump_default`
-- Configuration files in this directory override the internal defaults.
-- Reload: `/iska_utils_debug reload` (quick) or `/reload` (full) to apply changes without restart.
-- You can create as many command item configurations as needed.
+- Command items load from all datapacks under `load/iska_utils_command_items/` (and flat `load/` files with the correct `type`). Definitions are **merged** by item `id`; later packs can override the same id depending on load order.
+- Built-in defaults (e.g. `iska_utils-world_init`) ship in the mod jar; datapack files extend or override them.
+- Item ids use the form `iska_utils-<id>` in JSON (`id` field without namespace prefix in the file; the registry adds the mod prefix).
+- Set `overwritable: false` on generated defaults you edit by hand so dump/regeneration does not overwrite them.
+- For a full server reload including macros, use `/reload` or a macro that runs it; `/iska_utils_debug reload` reloads load-tree JSON (command items, stage actions, shop, structures, **Suspicious Delivery**, etc.) without restarting the server.
