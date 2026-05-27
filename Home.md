@@ -229,3 +229,4 @@ Detailed pages for pack developers:
 | Potion plates | [Potion-Plates](Potion-Plates) |
 | Shop | [Shop-System](Shop-System) |
 | Structures | [Structure-Scripting-System](Structure-Scripting-System) |
+| Suspicious Delivery | [Suspicious-Delivery](Suspicious-Delivery) |
