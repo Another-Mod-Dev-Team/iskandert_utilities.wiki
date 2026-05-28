@@ -4,8 +4,6 @@
 
 Datapack-driven crafting using the **Ancient Tablet** item (`iska_utils:ancient_tablet`) as a portable 64-slot container (one item per slot).
 
-Player usage: see in-game [GuideME](GuideME) — not duplicated here.
-
 ## Related
 
 | Topic | Page |

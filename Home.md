@@ -220,7 +220,6 @@ Detailed pages for pack developers:
 
 | Topic | Page | Min mod version |
 |-------|------|-----------------|
-| Player guide (artifacts, relics) | [GuideME](GuideME) | — |
 | Command items (scripted items; improved `message` action) | [Command-Items](Command-Items) | `message` text: **3.4.0.0.0+** |
 | Command macros (improved `message` in `do` steps) | [Command-Macros](Command-Macros) | `message` text: **3.4.0.0.0+** |
 | Suspicious Delivery (trader, loot table) | [Suspicious-Delivery](Suspicious-Delivery) | **3.4.0.0.0+** |
