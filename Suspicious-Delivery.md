@@ -9,12 +9,13 @@
 | **Wandering Trader — trade** | Listed in the `wandering_trader/uncommon` trade pool (`data/iska_utils/villager_trade/wandering_trader/suspicious_delivery_12.json` … `_16.json`). Cost: **12 emeralds** (datapack), up to **8** uses per offer. |
 | **Wandering Trader — fallback trade** | If a trader spawns without a Suspicious Delivery offer from datapacks, the mod **injects** one offer (12–16 emeralds, 8 uses). At most **one** Suspicious Delivery trade per trader (duplicates are removed). |
 | **Wandering Trader — drop** | **50%** chance to drop one Suspicious Delivery when the trader is killed. |
+| **Mimic (optional)** | If the **Artifacts** mod is loaded, a **5%** loot pool on the Mimic can drop one item from tag `iska_utils:curio_compat/mimic` (default: `suspicious_delivery` only). Relics inside the parcel are **not** dropped directly by the Mimic. |
 
 Tooltip lines (lang keys):
 
 - `tooltip.iska_utils.suspicious_delivery.obtaining0` — dropped by Wandering Trader
 - `tooltip.iska_utils.suspicious_delivery.obtaining1` — traded by Wandering Trader
-- `tooltip.iska_utils.suspicious_delivery.artifacts_loaded` — shown only if the **Artifacts** mod is loaded (Mimic / Curio compat hint)
+- `tooltip.iska_utils.suspicious_delivery.obtaining2` — optional Mimic line (only when Artifacts is loaded)
 
 ## Using the item
 
@@ -27,7 +28,7 @@ Tooltip lines (lang keys):
 Place JSON under:
 
 ```text
-data/<namespace>/load/iska_utils_obtaining/
+data/<namespace>/load/iska_utils_suspicious_delivery/
 ```
 
 Or a flat file under `data/<namespace>/load/` with `"type": "iska_utils:suspicious_delivery"` (routed by type).
@@ -79,27 +80,101 @@ Or a flat file under `data/<namespace>/load/` with `"type": "iska_utils:suspicio
 
 ### Entry fields
 
-| Field | Description |
-|-------|-------------|
-| `weight` | Relative weight for random selection. Higher = more common. Entries with `weight ≤ 0` are skipped in the total; if the total is 0, the first entry is used. |
-| `luck` | Reserved for future use (currently **not** applied to selection). |
-| `do` | Ordered list of actions to run when this entry wins |
+| Field | Default | Description |
+|-------|---------|-------------|
+| `weight` | `0` | Relative weight. Entries with `weight ≤ 0` are skipped in the roll total. |
+| `luck` | `0` | Signed tier for fortune / unluck rerolls (see below). |
+| `jeimode` | `show` | JEI display: `show`, `hidden`, or `mask`. |
+| `stages` | `[]` | Entry must pass these stages before it can be rolled (same as [Command Items](Command-Items)). |
+| `stages_logic` | `AND` | `AND`, `OR`, `DEF_AND`, or `DEF_OR`. |
+| `do` | `[]` | Ordered script actions when this entry wins. |
 
 ### Actions in `do`
 
+Same action types as command items (`execute`, `message`, `delay`, `if`, per-action `stages`). Suspicious Delivery also supports:
+
 | Action | JSON | Description |
 |--------|------|-------------|
-| **Drop** | `{ "drop": "namespace:item_id" }` | Spawns one item entity at the player position |
-| **Message** | `{ "message": { ... } }` | Sends a localized message (see [Command Items — Message action](Command-Items#message-action)) |
+| **Drop** | `{ "drop": "namespace:item_id" }` | Spawns one item entity at the player (optional — entries can be message/command only). |
+| **Message** | `{ "message": { ... } }` | See [Command Items — Message action](Command-Items#message-action). |
+| **Execute** | `{ "execute": "..." }` | Runs as the player (`@s`, `~ ~ ~`). Command text is passed through unchanged. |
+| **Delay** | `{ "delay": 20 }` | Waits N ticks before the next action (async per player). |
 
-You can combine multiple actions in one entry (e.g. message then drop).
+`item: delete/consume/...` actions are ignored with a log warning.
+
+### `jeimode` and JEI
+
+Same layout as **Factory**: one input slot (parcel) and a **9×3** output grid per page (up to **27** visible entries per JEI page; extra pages if needed).
+
+- **show** — one grid slot per entry; if `do` has several `drop` actions, they **alternate in that same slot** (`addItemStacks`).
+- **hidden** — not shown in the grid; `weight` still counts in the percentage denominator.
+- **mask** — **wins over drops**; that slot always shows `iska_utils:suspicious_delivery_undefined`.
+
+Per-slot tooltip: `30.0%` (one decimal) and optional `luck: <value>` when `luck ≠ 0`.
+
+### Luck reroll (Fortune / Unluck)
+
+While opening a parcel, the player’s **Luck** and **Bad Luck** effects adjust the weighted roll:
+
+- **Net** = `(LUCK level) − (UNLUCK level)` where level = amplifier + 1 (0 if absent).
+
+**Fortune** (`net ≥ 0`):
+
+| Phase | Reroll chance if entry `luck` below threshold |
+|-------|--------------------------------------------------|
+| Tier 1 | `min(50, 30 + net×5)%` while `luck < 0` |
+| Tier 2 (net ≥ 5) | `min(100, 50 + (net−4)×10)%` while `luck < 0` |
+| Tier 3 (net ≥ 10) | Reroll until `luck ≥ 1000` (max 64 tries) |
+| Tier 4 | Reroll until `luck ≥ 10000` (max 64 tries) |
+
+**Unluck** (`net < 0`): symmetric with `effective = −net`, rerolling while `luck > 0` and toward `luck ≤ −1000` / `≤ −10000`.
+
+If no entry in the pool reaches the forced threshold, the current pick is kept (debug log).
+
+### Example: nested parcel
+
+```json
+{
+  "weight": 2,
+  "luck": 0,
+  "jeimode": "show",
+  "do": [
+    { "message": { "target": "@s", "in": "action_bar", "text": "message.iska_utils.suspicious_delivery.nested" } },
+    { "drop": "iska_utils:suspicious_delivery" }
+  ]
+}
+```
+
+### Example: bomb (`jeimode: mask`, `luck: -10`)
+
+Use these **exact** execute strings (do not alter NBT or selectors):
+
+```json
+{
+  "weight": 3,
+  "luck": -10,
+  "jeimode": "mask",
+  "do": [
+    { "message": { "target": "@s", "in": "action_bar", "text": "message.iska_utils.suspicious_delivery.bomb_tickle" } },
+    { "delay": 20 },
+    { "message": { "target": "@s", "in": "action_bar", "color": "#FF0000", "text": "message.iska_utils.suspicious_delivery.bomb_alarm" } },
+    { "execute": "summon tnt ~ ~ ~ {fuse:5000, Tags:[\"fake_tnt\"]}" },
+    { "delay": 100 },
+    { "execute": "kill @e[type=tnt,tag=fake_tnt]" },
+    { "message": { "target": "@s", "in": "action_bar", "text": "message.iska_utils.suspicious_delivery.bomb_clock" } },
+    { "drop": "minecraft:clock" }
+  ]
+}
+```
 
 ## Default loot table (mod jar)
 
-The built-in file `data/iska_utils/load/iska_utils_obtaining/suspicious_delivery.json` includes relics and curios, for example:
+Built-in `data/iska_utils/load/iska_utils_suspicious_delivery/suspicious_delivery.json` includes:
 
-- `drop_of_chaos` (weight 1)
-- `mining_equitizer`, `necrotic_crystal_heart`, `old_brick`, `chosen_cheese`, `ice_diamond`, `sharpened_bone`, `the_roots`, `totem_of_pain`, `cursed_candle`, `busted_crown`, `ritual_gauntlet`, `the_deception` (weight 3 each)
+- `drop_of_chaos` (`luck: 10000`)
+- Relics `luck` 100–1200 (weight **100**, `cursed_candle` **75**); nested **85**; bomb (mask) **50**; chaos **30** (rarest by weight, still above old `weight: 1` JEI display)
+- Nested parcel (`luck: 0`, drops another `suspicious_delivery`)
+- Bomb entry above (`luck: -10`, `jeimode: mask`)
 
 Override by adding your own file in a datapack with the same `type`; ensure it is the winning file if multiple packs define one.
 
@@ -113,5 +188,5 @@ Add keys under `assets/<namespace>/lang/` for any `message` actions, for example
 
 ## Related
 
-- **Mimic extra loot:** tag `iska_utils:curio_compat/mimic` — see [Home — Configurable Tags](Home#configurable-tags)
+- **Optional Mimic drop:** tag `iska_utils:curio_compat/mimic` (packdev) — see [Home — Configurable Tags](Home#configurable-tags). Default tag value is only `suspicious_delivery`.
 - **Command items** (same `message` action): [Command-Items](Command-Items)

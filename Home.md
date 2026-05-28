@@ -16,6 +16,7 @@
 4. [Internal Stages](#internal-stages)
 5. [Advanced Features](#advanced-features)
 6. [Feature guides](#feature-guides)
+7. [Player guide (GuideME)](#player-guide-guideme)
 
 ## Commands Added by the Mod
 
@@ -62,7 +63,7 @@
 ### `/iska_utils_debug hand|reload|dump_default`
 
 - `hand` - Dumps the item in hand (ID, NBT, tags) for debugging
-- `reload` - Reloads all dynamic configs without a full `/reload`: command items, stage actions, stage items, shop, structures, factory recipes, **Suspicious Delivery** obtaining table. Requires OP level 2.
+- `reload` - Reloads all dynamic configs without a full `/reload`: command items, stage actions, stage items, shop, structures, factory recipes, **Suspicious Delivery** loot table. Requires OP level 2.
 - `dump_default` - Generates default configuration files for command items, potion plates and structure monouse items. These files show the internal defaults and can be edited to override them. Requires OP level 2.
 
 ### `/iska_utils_shop reload|info|currencies|categories|entries|balance`
@@ -112,7 +113,7 @@ Files are identified by their `type` parameter:
   * Documentation: [Command-Items](Command-Items)
 
 - `iska_utils:suspicious_delivery` - Loot table for the **Suspicious Delivery** item (weighted drops and messages on use).
-  * Location: `data/<namespace>/load/iska_utils_obtaining/`
+  * Location: `data/<namespace>/load/iska_utils_suspicious_delivery/`
   * Documentation: [Suspicious-Delivery](Suspicious-Delivery)
 
 - `iska_utils:stage_item` - For declaring stages that limit items, allowing filtering by inventory. For example, this can block items that go into curios slots.
@@ -144,13 +145,12 @@ Tags read by the mod at runtime, extensible via datapack.
 
 ### Tag: `iska_utils:curio_compat/mimic` (item)
 
-Extra drop added to the Mimic loot table (Artifacts). Defines which Curio items can drop from the Mimic as additional loot.
+**Optional** extra drop on the Artifacts **Mimic** loot table (only when the Artifacts mod is loaded). Defines which items can appear in that pool — default is **`suspicious_delivery`** only (relics are obtained by **opening** the parcel, not from the Mimic directly).
 
 - **Pool chance:** 5% per Mimic kill
 - **Item selection:** 1 item chosen from the tag with equal weight per item
-- **Default items:** `necrotic_crystal_heart`, `mining_equitizer`
 
-Extend via datapack: create `data/iska_utils/tags/item/curio_compat/mimic.json` with `replace: false` and add your item IDs to `values`. Requires Artifacts and Curios mods.
+Extend via datapack: `data/iska_utils/tags/item/curio_compat/mimic.json` with `replace: false`. Requires the **Artifacts** mod (optional for players). Primary obtain for Suspicious Delivery remains the **Wandering Trader**.
 
 ### Tag: `c:wrench_not_rotate` (block)
 
@@ -209,7 +209,7 @@ See the README.md file in the iska_utils_macros folder for a complete example an
 
 ### Command Reloading
 
-For a **quick reload** without restarting, use `/iska_utils_debug reload` (OP level 2). This reloads: command items, stage actions, stage items, shop, structures, factory recipes, Suspicious Delivery obtaining. It does not reload macros.
+For a **quick reload** without restarting, use `/iska_utils_debug reload` (OP level 2). This reloads: command items, stage actions, stage items, shop, structures, factory recipes, Suspicious Delivery loot table. It does not reload macros.
 
 For a **full reload**, use the standard `/reload` command or the mod's `/reloader` macro. This reloads all configs including macros.
 
@@ -221,6 +221,7 @@ Detailed pages for pack developers:
 
 | Topic | Page |
 |-------|------|
+| Player guide (artifacts, relics) | [GuideME](GuideME) |
 | Command items (scripted items, `message` action) | [Command-Items](Command-Items) |
 | Suspicious Delivery (trader, loot table) | [Suspicious-Delivery](Suspicious-Delivery) |
 | Command macros | [Command-Macros](Command-Macros) |
@@ -229,4 +230,8 @@ Detailed pages for pack developers:
 | Potion plates | [Potion-Plates](Potion-Plates) |
 | Shop | [Shop-System](Shop-System) |
 | Structures | [Structure-Scripting-System](Structure-Scripting-System) |
+
+## Player guide (GuideME)
+
+End-user descriptions of artifacts and relics (no datapack syntax): [GuideME](GuideME). In-game, open the **Iska Utils Guide** book when GuideME is installed.
 | Suspicious Delivery | [Suspicious-Delivery](Suspicious-Delivery) |
