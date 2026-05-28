@@ -9,7 +9,6 @@ Datapack-driven processing machine (`iska_utils:factory`): one input stack, play
 | Topic | Page |
 |-------|------|
 | Delivery recycle → Drop of Chaos | [Ancient-Tablet](Ancient-Tablet#delivery-recycle--drop-of-chaos) |
-| Suspicious Delivery (similar JEI layout) | [Suspicious-Delivery](Suspicious-Delivery) |
 
 ## Datapack location
 
