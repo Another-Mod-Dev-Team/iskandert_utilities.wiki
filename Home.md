@@ -218,14 +218,13 @@ If you change a default generated file, set `overwritable` to `false` in the fil
 
 Detailed pages for pack developers:
 
-| Topic | Page |
-|-------|------|
-| Player guide (artifacts, relics) | [GuideME](GuideME) |
-| Command items (scripted items, `message` action) | [Command-Items](Command-Items) |
-| Suspicious Delivery (trader, loot table) | [Suspicious-Delivery](Suspicious-Delivery) |
-| Ancient Tablet (datapack recipes, bundle storage) | [Ancient-Tablet](Ancient-Tablet) |
-| Unstable Drop (config, decay) | [Unstable-Drop](Unstable-Drop) |
-| Command macros | [Command-Macros](Command-Macros) |
+| Topic | Page | Min mod version |
+|-------|------|-----------------|
+| Player guide (artifacts, relics) | [GuideME](GuideME) | — |
+| Command items (scripted items; improved `message` action) | [Command-Items](Command-Items) | `message` text: **3.4.0.0.0+** |
+| Command macros (improved `message` in `do` steps) | [Command-Macros](Command-Macros) | `message` text: **3.4.0.0.0+** |
+| Suspicious Delivery (trader, loot table) | [Suspicious-Delivery](Suspicious-Delivery) | **3.4.0.0.0+** |
+| Ancient Tablet (datapack recipes, bundle storage) | [Ancient-Tablet](Ancient-Tablet) | **3.4.0.0.0+** |
 | Stage items | [Stage-Item-System](Stage-Item-System) |
 | Stage actions | [Stage-Actions](Stage-Actions) |
 | Potion plates | [Potion-Plates](Potion-Plates) |

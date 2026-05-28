@@ -1,11 +1,12 @@
 # Suspicious Delivery
 
+**Requires Iskandert's Utilities `3.4.0.0.0` or newer** (not present in earlier mod releases).
+
 ## Related
 
 | Topic | Page |
 |-------|------|
 | Ancient Tablet crafting | [Ancient-Tablet](Ancient-Tablet) |
-| Unstable Drop | [Unstable-Drop](Unstable-Drop) |
 | Player guide | [GuideME](GuideME) |
 
 **Suspicious Delivery** (`iska_utils:suspicious_delivery`) is a consumable item that grants a random reward when used. Pack developers configure the loot table via datapack; obtaining (Wandering Trader drop and trade) is handled by the mod.

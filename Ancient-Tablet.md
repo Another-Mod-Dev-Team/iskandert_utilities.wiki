@@ -1,5 +1,7 @@
 # Ancient Tablet (packdev)
 
+**Requires Iskandert's Utilities `3.4.0.0.0` or newer.**
+
 Datapack-driven crafting using the **Ancient Tablet** item (`iska_utils:ancient_tablet`) as a portable 64-slot container (one item per slot).
 
 Player usage: see in-game [GuideME](GuideME) — not duplicated here.
@@ -9,7 +11,6 @@ Player usage: see in-game [GuideME](GuideME) — not duplicated here.
 | Topic | Page |
 |-------|------|
 | Suspicious Delivery loot | [Suspicious-Delivery](Suspicious-Delivery) |
-| Unstable Drop decay config | [Unstable-Drop](Unstable-Drop) |
 | Factory machine | [Home](Home) (Factory sources under `recipe/factory/`) |
 | Delivery recycle tag | below |
 
