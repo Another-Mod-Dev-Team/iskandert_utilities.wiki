@@ -145,7 +145,7 @@ Tags read by the mod at runtime, extensible via datapack.
 
 ### Tag: `iska_utils:curio_compat/mimic` (item)
 
-**Optional** extra drop on the Artifacts **Mimic** loot table (only when the Artifacts mod is loaded). Defines which items can appear in that pool — default is **`suspicious_delivery`** only (relics are obtained by **opening** the parcel, not from the Mimic directly).
+**Optional** extra drop on the Artifacts **Mimic** loot table (only when the Artifacts mod is loaded). Defines which items can appear in that pool — default is **`suspicious_delivery`** only (relics are obtained by **opening** the Suspicious Delivery, not from the Mimic directly).
 
 - **Pool chance:** 5% per Mimic kill
 - **Item selection:** 1 item chosen from the tag with equal weight per item

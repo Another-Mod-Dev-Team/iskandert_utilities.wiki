@@ -17,7 +17,7 @@
 | **Wandering Trader — trade** | Listed in the `wandering_trader/uncommon` trade pool (`data/iska_utils/villager_trade/wandering_trader/suspicious_delivery_12.json` … `_16.json`). Cost: **12 emeralds** (datapack), up to **8** uses per offer. |
 | **Wandering Trader — fallback trade** | If a trader spawns without a Suspicious Delivery offer from datapacks, the mod **injects** one offer (12–16 emeralds, 8 uses). At most **one** Suspicious Delivery trade per trader (duplicates are removed). |
 | **Wandering Trader — drop** | **50%** chance to drop one Suspicious Delivery when the trader is killed. |
-| **Mimic (optional)** | If the **Artifacts** mod is loaded, a **5%** loot pool on the Mimic can drop one item from tag `iska_utils:curio_compat/mimic` (default: `suspicious_delivery` only). Relics inside the parcel are **not** dropped directly by the Mimic. |
+| **Mimic (optional)** | If the **Artifacts** mod is loaded, a **5%** loot pool on the Mimic can drop one item from tag `iska_utils:curio_compat/mimic` (default: `suspicious_delivery` only). Relics inside the **Suspicious Delivery** are **not** dropped directly by the Mimic. |
 
 Tooltip lines (lang keys):
 
@@ -56,7 +56,7 @@ Or a flat file under `data/<namespace>/load/` with `"type": "iska_utils:suspicio
       "weight": 1,
       "luck": 0,
       "do": [
-        { "drop": "iska_utils:drop_of_chaos" }
+        { "drop": "iska_utils:drop_of_entropy" }
       ]
     },
     {
@@ -112,7 +112,7 @@ Same action types as command items (`execute`, `message`, `delay`, `if`, per-act
 
 ### `jeimode` and JEI
 
-Same layout as **[Factory](Factory)**: one input slot (parcel) and a **9×3** output grid per page (up to **27** visible entries per JEI page; extra pages if needed).
+Same layout as **[Factory](Factory)**: one input slot (**Suspicious Delivery**) and a **9×3** output grid per page (up to **27** visible entries per JEI page; extra pages if needed).
 
 - **show** — one grid slot per entry; if `do` has several `drop` actions, they **alternate in that same slot** (`addItemStacks`).
 - **hidden** — not shown in the grid; `weight` still counts in the percentage denominator.
@@ -122,7 +122,7 @@ Per-slot tooltip: `30.0%` (one decimal) and optional `luck: <value>` when `luck 
 
 ### Luck reroll (Fortune / Unluck)
 
-While opening a parcel, the player’s **Luck** and **Bad Luck** effects adjust the weighted roll:
+While opening a **Suspicious Delivery**, the player’s **Luck** and **Bad Luck** effects adjust the weighted roll:
 
 - **Net** = `(LUCK level) − (UNLUCK level)` where level = amplifier + 1 (0 if absent).
 
@@ -139,7 +139,7 @@ While opening a parcel, the player’s **Luck** and **Bad Luck** effects adjust 
 
 If no entry in the pool reaches the forced threshold, the current pick is kept (debug log).
 
-### Example: nested parcel
+### Example: nested Suspicious Delivery
 
 ```json
 {
@@ -179,9 +179,9 @@ Use these **exact** execute strings (do not alter NBT or selectors):
 
 Built-in `data/iska_utils/load/iska_utils_suspicious_delivery/suspicious_delivery.json` includes:
 
-- `drop_of_chaos` (`luck: 10000`)
-- Relics `luck` 100–1200 (weight **100**, `cursed_candle` **75**); nested **85**; bomb (mask) **50**; chaos **30** (rarest by weight, still above old `weight: 1` JEI display)
-- Nested parcel (`luck: 0`, drops another `suspicious_delivery`)
+- `drop_of_entropy` (`luck: 10000`)
+- Relics `luck` 100–1200 (weight **100**, `cursed_candle` **75**); nested **85**; bomb (mask) **50**; entropy **30** (rarest by weight, still above old `weight: 1` JEI display)
+- Nested Suspicious Delivery (`luck: 0`, drops another `suspicious_delivery`)
 - Bomb entry above (`luck: -10`, `jeimode: mask`)
 
 Override by adding your own file in a datapack with the same `type`; ensure it is the winning file if multiple packs define one.

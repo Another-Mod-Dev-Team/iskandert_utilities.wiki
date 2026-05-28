@@ -82,7 +82,7 @@ Each array element is either a **string** or an **object**. Every logical slot i
 |------|------------|-------|
 | `"minecraft:obsidian"` | 1 | Exact item |
 | `"#c:ingots/copper"` | 1 | Any item in tag (`require` only) |
-| `{"id": "iska_utils:drop_of_chaos", "count": 8}` | 8 | Same item in 8 consecutive requirements |
+| `{"id": "iska_utils:drop_of_entropy", "count": 8}` | 8 | Same item in 8 consecutive requirements |
 | `{"id": "#c:gems/amethyst", "count": 8}` | 8 | Tag in `id` field (see mod default below) |
 | `{"item": "minecraft:diamond"}` | 1 | `item` is an alias for `id` |
 | `"minecraft:stone_shovel[damage=10]"` | 1 | Item with **damage ≥ 10** (durability used) |
@@ -115,7 +115,7 @@ You have the right ingredients but inserted them in the **wrong sequence** (firs
 
 ## Examples
 
-### 1. Default — Chaotic Crystal (mod jar)
+### 1. Default — Entropy Crystal (mod jar)
 
 First entry in `data/iska_utils/recipe/ancient_tablet/ancient_tablet.json` — unordered, 12 slots total:
 
@@ -126,19 +126,19 @@ First entry in `data/iska_utils/recipe/ancient_tablet/ancient_tablet.json` — u
     {
       "require": [
         { "id": "#c:gems/amethyst", "count": 8 },
-        { "id": "iska_utils:drop_of_chaos", "count": 4 }
+        { "id": "iska_utils:drop_of_entropy", "count": 4 }
       ],
-      "produce": [ "iska_utils:chaotic_crystal" ]
+      "produce": [ "iska_utils:entropy_crystal" ]
     }
   ]
 }
 ```
 
-**In the tablet:** 8× any amethyst gem tag + 4× Drop of Chaos, in **any** slot positions. **Output:** 1× Chaotic Crystal.
+**In the tablet:** 8× any amethyst gem tag + 4× Drop of Entropy, in **any** slot positions. **Output:** 1× Entropy Crystal.
 
 ---
 
-### 2. Default — Unstable Drop (mod jar)
+### 2. Default — Unstable Entropy Catalyst (mod jar)
 
 Second entry in the same `ancient_tablet.json` — unordered, 29 slots:
 
@@ -149,17 +149,17 @@ Second entry in the same `ancient_tablet.json` — unordered, 29 slots:
     {
       "require": [
         { "id": "#c:ingots/copper", "count": 16 },
-        { "id": "iska_utils:drop_of_chaos", "count": 8 },
+        { "id": "iska_utils:drop_of_entropy", "count": 8 },
         { "id": "#c:nether_stars", "count": 4 },
         "minecraft:dragon_breath"
       ],
-      "produce": [ "iska_utils:unstable_drop" ]
+      "produce": [ "iska_utils:unstable_entropy_catalyst" ]
     }
   ]
 }
 ```
 
-**In the tablet:** 16× copper ingot tag, 8× Drop of Chaos, 4× nether star tag, 1× Dragon's Breath. **Output:** 1× Unstable Drop.
+**In the tablet:** 16× copper ingot tag, 8× Drop of Entropy, 4× nether star tag, 1× Dragon's Breath. **Output:** 1× Unstable Entropy Catalyst.
 
 ---
 
@@ -207,9 +207,9 @@ Ingredients must be inserted **in this exact sequence** (first inserted = slot 0
         "minecraft:crying_obsidian",
         "minecraft:ender_pearl",
         "minecraft:blaze_powder",
-        "iska_utils:drop_of_chaos"
+        "iska_utils:drop_of_entropy"
       ],
-      "produce": [ "iska_utils:chaotic_crystal" ]
+      "produce": [ "iska_utils:entropy_crystal" ]
     }
   ]
 }
@@ -217,7 +217,7 @@ Ingredients must be inserted **in this exact sequence** (first inserted = slot 0
 
 | Tablet order (slots 0→3) | Result |
 |--------------------------|--------|
-| Crying obsidian → Ender pearl → Blaze powder → Drop of Chaos | Craft succeeds |
+| Crying obsidian → Ender pearl → Blaze powder → Drop of Entropy | Craft succeeds |
 | Same items but e.g. ender pearl inserted before crying obsidian | Contents **wiped** + action bar (`wrong_order_destroyed`) + extinguish sound |
 | Missing one ingredient | No craft (no punishment) |
 
@@ -314,19 +314,19 @@ Single file `recipe/ancient_tablet/ancient_tablet.json` with two `entries`:
 
 | Entry | Slots | Output |
 |-------|-------|--------|
-| 1 | 12 | `chaotic_crystal` |
-| 2 | 29 | `unstable_drop` |
+| 1 | 12 | `entropy_crystal` |
+| 2 | 29 | `unstable_entropy_catalyst` |
 
 Full JSON: see **Examples 1–2** above.
 
-## Delivery recycle → Drop of Chaos
+## Delivery recycle → Drop of Entropy
 
 Tag: `iska_utils:delivery_recycle` (`data/iska_utils/tags/item/delivery_recycle.json`)
 
 | Channel | Location |
 |---------|----------|
 | Factory | any `recipe/**/*.json` with `"type": "iska_utils:factory"` — default: `recipe/factory/factory_sources.json` (`"#iska_utils:delivery_recycle"`) |
-| Crafting table | `recipe/mixed/shapeless/delivery_recycle_to_chaos.json` |
+| Crafting table | `recipe/mixed/shapeless/delivery_recycle_to_entropy.json` |
 
 **Note:** Vanilla crafting JSON tag syntax differs between **1.21.1** (`{ "tag": "iska_utils:delivery_recycle" }`) and **1.26** (`"#iska_utils:delivery_recycle"` string). Use the correct file per game version.
 
