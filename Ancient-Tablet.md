@@ -9,7 +9,7 @@ Datapack-driven crafting using the **Ancient Tablet** item (`iska_utils:ancient_
 | Topic | Page |
 |-------|------|
 | Suspicious Delivery loot | [Suspicious-Delivery](Suspicious-Delivery) |
-| Factory machine | [Home](Home) (Factory sources under `recipe/factory/`) |
+| Factory machine | [Factory-System](Factory-System) |
 | Delivery recycle tag | below |
 
 ## Datapack location
