@@ -62,7 +62,7 @@
 ### `/iska_utils_debug hand|reload|dump_default`
 
 - `hand` - Dumps the item in hand (ID, NBT, tags) for debugging
-- `reload` - Reloads all dynamic configs without a full `/reload`: command items, stage actions, stage items, shop, structures, factory recipes, **Suspicious Delivery** loot table. Requires OP level 2.
+- `reload` - Reloads all dynamic configs without a full `/reload`: command items, stage actions, stage items, shop, structures, factory recipes, **Suspicious Delivery** loot table, **Ancient Tablet** recipes. Requires OP level 2.
 - `dump_default` - Generates default configuration files for command items, potion plates and structure monouse items. These files show the internal defaults and can be edited to override them. Requires OP level 2.
 
 ### `/iska_utils_shop reload|info|currencies|categories|entries|balance`
@@ -223,6 +223,8 @@ Detailed pages for pack developers:
 | Player guide (artifacts, relics) | [GuideME](GuideME) |
 | Command items (scripted items, `message` action) | [Command-Items](Command-Items) |
 | Suspicious Delivery (trader, loot table) | [Suspicious-Delivery](Suspicious-Delivery) |
+| Ancient Tablet (datapack recipes, bundle storage) | [Ancient-Tablet](Ancient-Tablet) |
+| Unstable Drop (config, decay) | [Unstable-Drop](Unstable-Drop) |
 | Command macros | [Command-Macros](Command-Macros) |
 | Stage items | [Stage-Item-System](Stage-Item-System) |
 | Stage actions | [Stage-Actions](Stage-Actions) |
