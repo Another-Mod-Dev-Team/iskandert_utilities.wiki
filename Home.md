@@ -121,12 +121,13 @@ Files are identified by their `type` parameter:
 - `iska_utils:plates` - For declaring custom plates that apply potion effects, direct damage, or predefined statuses like fire and freeze.
   * Location: `kubejs/external_scripts/potion_plates/`
 
-- `iska_utils:structure` - For declaring custom structures that can be placed manually or automatically with the Structure Placer Machine.
-  * Location: `kubejs/external_scripts/iska_utils_structures/`
-  * Documentation: See README.md in the structures folder for complete examples and features
+- `iska_utils:structure` - Multi-block structure definitions (placer item, machine, commands).
+  * Location: `data/<namespace>/load/iska_utils_structure_definitions/`
+  * Documentation: [Structure-System](Structure-System)
 
-- `iska_utils:structure_monouse_item` - For declaring monouse items that give materials and place structures as rewards.
-  * Location: `kubejs/external_scripts/iska_utils_structures/`
+- `iska_utils:structure_monouse_item` - Consumable item: gives materials and places a structure.
+  * Location: `data/<namespace>/load/iska_utils_structures_monouse/`
+  * Documentation: [Structure-System](Structure-System)
 
 - `iska_utils:shop_currency` - For declaring custom currencies for the shop system.
   * Location: `kubejs/external_scripts/shop/currencies/`
@@ -229,4 +230,4 @@ Detailed pages for pack developers:
 | Stage actions | [Stage-Actions](Stage-Actions) |
 | Potion plates | [Potion-Plates](Potion-Plates) |
 | Shop | [Shop](Shop) |
-| Structures | [Structure-Scripting](Structure-Scripting) |
+| Structures | [Structure-System](Structure-System) |
