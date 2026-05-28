@@ -214,7 +214,7 @@ For a **full reload**, use the standard `/reload` command or the mod's `/reloade
 
 If you change a default generated file, set `overwritable` to `false` in the file to prevent it from being regenerated.
 
-## Feature guides
+## Overridable Content
 
 Detailed pages for pack developers:
 
