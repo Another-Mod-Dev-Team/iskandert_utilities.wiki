@@ -1,4 +1,4 @@
-# Ancient Tablet (packdev)
+# Ancient Tablet
 
 **Requires Iskandert's Utilities `3.4.0.0.0` or newer.**
 
