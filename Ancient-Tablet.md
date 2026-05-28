@@ -70,7 +70,7 @@ On left-click craft, the mod tries each entry in order; the **first** full match
 | Field | Default | Description |
 |-------|---------|-------------|
 | `must_ordered` | `false` | First N tablet slots (by insertion order) must match `require` **in list order** |
-| `destroy_if_wrong` | `false` | Only with `must_ordered`: wrong order **clears the entire tablet** (no output). If `false`, only an action-bar warning is shown |
+| `destroy_if_wrong` | `false` | Only with `must_ordered`. Wrong slot order: see **Wrong order** below (ignored if `must_ordered` is `false`) |
 | `require` | — | Inputs; **tags allowed** (`#namespace:path`) |
 | `produce` | — | Outputs; **items only** (no tags) |
 
@@ -93,11 +93,23 @@ Each array element is either a **string** or an **object**. Every logical slot i
 
 | Mode | Behaviour |
 |------|-----------|
-| `must_ordered: false` | Each `require` line matches **any unused** occupied slot (order of requirements vs slots does not matter) |
-| `must_ordered: true` | Slot `0` must match `require[0]`, slot `1` → `require[1]`, …; if a requirement could match a **later** slot but not the expected index → **wrong order** |
-| Recipe scan | Entries are tried in **load order**; the **first** full match is crafted |
-| On success | Matched slots are **removed**; each `produce` entry is given to the player (inventory, then drop) |
-| Extra items | Items in the tablet that were **not** part of the match stay inside |
+| `must_ordered: false` | Each `require` line matches **any unused** occupied slot. `destroy_if_wrong` has **no effect** |
+| `must_ordered: true` | Slot `0` → `require[0]`, slot `1` → `require[1]`, … |
+| Wrong order | Only when `must_ordered: true`: a required item is in the tablet but **not** at the expected slot, while it **would** match a later slot → see table below |
+| Recipe scan | Entries in **load order**; stops on first `SUCCESS` **or** first `WRONG_ORDER` (later entries are not tried) |
+| On success | Matched slots removed; outputs to inventory (then ground drop). Sound: stonecutter take result |
+| Extra items | Unmatched items stay in the tablet |
+
+### Wrong order (`must_ordered: true`)
+
+You have the right ingredients but inserted them in the **wrong sequence** (first inserted = slot `0`):
+
+| `destroy_if_wrong` | Feedback | Items |
+|--------------------|----------|-------|
+| `false` (default) | **Action bar** (no sound): *Wrong component order in the tablet.* / IT: *Ordine dei componenti errato nella tavoletta.* | **Kept** — fix order and left-click again |
+| `true` | **Action bar** + sound: fire extinguish — *Wrong component order. The tablet contents were destroyed.* / IT: *Ordine dei componenti errato. Il contenuto della tavoletta è stato distrutto.* (`wrong_order_destroyed`) | **Deleted** — `clear()` wipes tablet NBT; items are **not** dropped on the ground |
+
+`destroy_if_wrong` without `must_ordered` does nothing (wrong order is never detected).
 
 ---
 
@@ -180,9 +192,9 @@ Equivalent to four separate coal slots using the object form:
 
 ---
 
-### 4. Ordered ritual (`must_ordered` + `destroy_if_wrong`)
+### 4. Ordered ritual — harsh (`must_ordered` + `destroy_if_wrong: true`)
 
-Ingredients must be inserted **in this exact sequence** (first inserted = slot 0):
+Ingredients must be inserted **in this exact sequence** (first inserted = slot 0). Wrong order **deletes** all tablet contents (no refund, no drops):
 
 ```json
 {
@@ -206,14 +218,14 @@ Ingredients must be inserted **in this exact sequence** (first inserted = slot 0
 | Tablet order (slots 0→3) | Result |
 |--------------------------|--------|
 | Crying obsidian → Ender pearl → Blaze powder → Drop of Chaos | Craft succeeds |
-| Same items but e.g. ender pearl inserted before crying obsidian | **Entire tablet cleared**, no output |
-| Missing one ingredient | No craft |
+| Same items but e.g. ender pearl inserted before crying obsidian | Contents **wiped** + action bar (`wrong_order_destroyed`) + extinguish sound |
+| Missing one ingredient | No craft (no punishment) |
 
 ---
 
-### 5. Ordered without destruction
+### 5. Ordered — warning only (`destroy_if_wrong: false`)
 
-Same as above but only warns on wrong order (contents kept):
+Same ordering rules; mistake = action bar only, **items stay**:
 
 ```json
 {
@@ -233,7 +245,7 @@ Same as above but only warns on wrong order (contents kept):
 }
 ```
 
-Wrong order → action bar: `Wrong component order in the tablet.` (translation key `message.iska_utils.ancient_tablet.wrong_order`).
+Wrong order → action bar only (`message.iska_utils.ancient_tablet.wrong_order`). No sound.
 
 ---
 
@@ -318,4 +330,13 @@ Tag: `iska_utils:delivery_recycle` (`data/iska_utils/tags/item/delivery_recycle.
 
 ## JEI
 
-Category `jei.iska_utils.ancient_tablet`: up to **18** grouped input slots and **18** output slots. Consecutive identical requirements are collapsed with a count badge. Entries with `must_ordered` / `destroy_if_wrong` are flagged in the category (1.21.1 draw text; 1.26 may show slots only).
+Category `jei.iska_utils.ancient_tablet`: up to **18** grouped input slots and **18** output slots. Consecutive identical requirements are collapsed with a count badge.
+
+**Warning lines** (drawn under the recipe on **1.21.1** only; **1.26** category draws slots/background but not these strings yet):
+
+| Shown when | Key | English | Italiano |
+|------------|-----|---------|----------|
+| `must_ordered: true` | `jei.iska_utils.ancient_tablet.warn_ordered` | Requires exact slot order (must_ordered). | Richiede ordine esatto negli slot (must_ordered). |
+| `must_ordered` **and** `destroy_if_wrong: true` | `jei.iska_utils.ancient_tablet.warn_destroy` | Wrong order destroys contents (destroy_if_wrong). | Ordine errato distrugge il contenuto (destroy_if_wrong). |
+
+`destroy_if_wrong` alone (without `must_ordered`) shows **no** destroy warning in JEI — matching in-game behaviour.
