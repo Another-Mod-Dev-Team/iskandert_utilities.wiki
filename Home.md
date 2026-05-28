@@ -230,8 +230,3 @@ Detailed pages for pack developers:
 | Potion plates | [Potion-Plates](Potion-Plates) |
 | Shop | [Shop-System](Shop-System) |
 | Structures | [Structure-Scripting-System](Structure-Scripting-System) |
-
-## Player guide (GuideME)
-
-End-user descriptions of artifacts and relics (no datapack syntax): [GuideME](GuideME). In-game, open the **Iska Utils Guide** book when GuideME is installed.
-| Suspicious Delivery | [Suspicious-Delivery](Suspicious-Delivery) |
