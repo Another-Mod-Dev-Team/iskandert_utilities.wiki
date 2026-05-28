@@ -15,7 +15,7 @@
 3. [Configurable Tags](#configurable-tags)
 4. [Internal Stages](#internal-stages)
 5. [Advanced Features](#advanced-features)
-6. [Feature guides](#feature-guides)
+6. [Overridable Content](#feature-guides)
 
 ## Commands Added by the Mod
 
