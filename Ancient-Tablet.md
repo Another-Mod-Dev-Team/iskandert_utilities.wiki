@@ -9,7 +9,7 @@ Datapack-driven crafting using the **Ancient Tablet** item (`iska_utils:ancient_
 | Topic | Page |
 |-------|------|
 | Suspicious Delivery loot | [Suspicious-Delivery](Suspicious-Delivery) |
-| Factory machine | [Factory](Factory-System) |
+| Factory machine | [Factory](Factory) |
 | Delivery recycle tag | below |
 
 ## Datapack location
@@ -117,7 +117,7 @@ You have the right ingredients but inserted them in the **wrong sequence** (firs
 
 ### 1. Default — Chaotic Crystal (mod jar)
 
-`data/iska_utils/recipe/ancient_tablet/chaotic_crystal.json` — unordered, 12 slots total:
+First entry in `data/iska_utils/recipe/ancient_tablet/ancient_tablet.json` — unordered, 12 slots total:
 
 ```json
 {
@@ -140,7 +140,7 @@ You have the right ingredients but inserted them in the **wrong sequence** (firs
 
 ### 2. Default — Unstable Drop (mod jar)
 
-`data/iska_utils/recipe/ancient_tablet/unstable_drop.json` — unordered, 29 slots:
+Second entry in the same `ancient_tablet.json` — unordered, 29 slots:
 
 ```json
 {
@@ -310,10 +310,12 @@ Add `data/mypack/recipe/ancient_tablet/extra.json` with the same `type` (one or 
 
 ## Default mod recipes (summary)
 
-| File | Slots | Output |
-|------|-------|--------|
-| `recipe/ancient_tablet/chaotic_crystal.json` | 12 | `chaotic_crystal` |
-| `recipe/ancient_tablet/unstable_drop.json` | 29 | `unstable_drop` |
+Single file `recipe/ancient_tablet/ancient_tablet.json` with two `entries`:
+
+| Entry | Slots | Output |
+|-------|-------|--------|
+| 1 | 12 | `chaotic_crystal` |
+| 2 | 29 | `unstable_drop` |
 
 Full JSON: see **Examples 1–2** above.
 
@@ -323,7 +325,7 @@ Tag: `iska_utils:delivery_recycle` (`data/iska_utils/tags/item/delivery_recycle.
 
 | Channel | Location |
 |---------|----------|
-| Factory | `recipe/factory/factory_sources.json` — `"input": "#iska_utils:delivery_recycle"` |
+| Factory | any `recipe/**/*.json` with `"type": "iska_utils:factory"` — default: `recipe/factory/factory_sources.json` (`"#iska_utils:delivery_recycle"`) |
 | Crafting table | `recipe/mixed/shapeless/delivery_recycle_to_chaos.json` |
 
 **Note:** Vanilla crafting JSON tag syntax differs between **1.21.1** (`{ "tag": "iska_utils:delivery_recycle" }`) and **1.26** (`"#iska_utils:delivery_recycle"` string). Use the correct file per game version.

@@ -1,6 +1,6 @@
-# Shop System
+# Shop
 
-Complete shop system with team support, multiple currencies, categories and stages.
+Shop with team support, multiple currencies, categories and stages.
 
 Starting with version of Iskandert's Utilites 3.1.0.0.1 & Iskandert's Library 1.1.0.0.1, the iska_utils_debug/iska_utils_library hand command provides the exact, working syntax for cases involving NBT/CompoundTag for items.
 
@@ -130,7 +130,7 @@ Defines specific products available in the shop.
 - `free`: If true, item can be bought at no cost even when buy is 0; Buy button is shown (optional, default false).
 - `stages`: Array of required stages (optional)
 
-## 🎯 Stage System
+## Stages
 
 Stages allow unlocking products based on player/world progress.
 
@@ -164,7 +164,7 @@ Stages allow unlocking products based on player/world progress.
 - `stage_type`: Stage type (world/player/team)
 - `is`: true = stage must be active, false = stage must be inactive
 
-## 🏷️ Compound Tag Support
+## Compound tag support
 
 The `item` field supports compound tags to specify items with custom properties.
 
@@ -204,7 +204,7 @@ The `item` field supports compound tags to specify items with custom properties.
 
 Reload: `/iska_utils_debug reload` (quick) or `/reload` (full). Also `/iska_utils_shop reload` for shop only.
 
-## Overwritable System
+## Overwritable
 
 - `overwritable: false` = File cannot be overwritten by other files
 - `overwritable: true` = File can be overwritten by files loaded later

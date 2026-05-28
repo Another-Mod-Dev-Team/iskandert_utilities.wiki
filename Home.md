@@ -11,7 +11,7 @@
 ## Table of Contents
 
 1. [Commands Added by the Mod](#commands-added-by-the-mod)
-2. [Scripting System](#scripting-system)
+2. [Scripting](#scripting)
 3. [Configurable Tags](#configurable-tags)
 4. [Internal Stages](#internal-stages)
 5. [Advanced Features](#advanced-features)
@@ -95,7 +95,7 @@ Team management commands for the shop system:
 - `leave` - Leaves current team
 - `assistant add|remove|list <player> [teamName]` - Manages team assistants
 
-## Scripting System
+## Scripting
 
 Starting with version 3.0.0.0.0, they are datapacks no longer External Scripts.
 
@@ -225,8 +225,8 @@ Detailed pages for pack developers:
 | Command macros (improved `message` in `do` steps) | [Command-Macros](Command-Macros) | `message` text: **3.4.0.0.0+** |
 | Suspicious Delivery (trader, loot table) | [Suspicious-Delivery](Suspicious-Delivery) | **3.4.0.0.0+** |
 | Ancient Tablet (datapack recipes, bundle storage) | [Ancient-Tablet](Ancient-Tablet) | **3.4.0.0.0+** |
-| Stage items | [Stage-Item-System](Stage-Item-System) |
+| Stage items | [Stage-Items](Stage-Items) |
 | Stage actions | [Stage-Actions](Stage-Actions) |
 | Potion plates | [Potion-Plates](Potion-Plates) |
-| Shop | [Shop-System](Shop-System) |
-| Structures | [Structure-Scripting-System](Structure-Scripting-System) |
+| Shop | [Shop](Shop) |
+| Structures | [Structure-Scripting](Structure-Scripting) |

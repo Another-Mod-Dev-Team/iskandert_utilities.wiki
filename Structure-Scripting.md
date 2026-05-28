@@ -1,5 +1,4 @@
- Iska Utils - Structure Scripting System
-## Complete Documentation & Examples
+# Structure Scripting
 
 ### Table of Contents
 1. [Overview](#overview)
@@ -21,20 +20,20 @@
 
 ## Overview
 
-The Iska Utils Structure Scripting System is a powerful framework that allows you to define complex multi-block structures through JSON configuration files. These structures can be:
+Define complex multi-block structures through JSON configuration files. Structures can be:
 
-- **📏 Placed manually** using Structure Placer Items
-- **⚡ Auto-placed** using the Structure Placer Machine (with energy consumption)
-- **🎁 Given as rewards** through Structure Monouse Items
-- **🔒 Stage-gated** for progression systems
-- **🔧 Highly customizable** with block alternatives, properties, and replacement rules
+- Placed manually with Structure Placer items
+- Auto-placed with the Structure Placer Machine (RF/FE per block)
+- Granted as rewards via Structure Monouse items
+- Locked behind stages (progression)
+- Customizable via block alternatives, properties, and replacement rules
 
 ### Key Features
 - **3D Pattern Definition**: Define structures using intuitive 3D arrays
 - **Block Alternatives**: Multiple block options for each pattern position
 - **Smart Replacement**: Tag-based and rule-based block replacement
 - **Energy Integration**: Automatic energy consumption for machine placement
-- **Stage System**: Progression-locked structures
+- **Stages**: Progression-locked structures
 - **Player Simulation**: Place blocks as if a player did it
 - **Performance Options**: Slower placement for dramatic effect
 
@@ -42,23 +41,21 @@ The Iska Utils Structure Scripting System is a powerful framework that allows yo
 
 ## File Structure
 
-```
-kubejs/external_scripts/iska_utils_structures/
-├── README.md                    # This comprehensive documentation
-├── default_structures.json     # Auto-generated example structures
-├── default_monouse.json        # Auto-generated monouse item examples
-├── my_custom_structures.json   # Your custom structure definitions
-├── progression_structures.json # Stage-locked structures
-└── themed_collections/         # Organized by theme
-    ├── farms.json
-    ├── redstone_machines.json
-    └── decorative_buildings.json
+```text
+data/<namespace>/load/iska_utils_structure_definitions/
+data/<namespace>/load/iska_utils_structures_monouse/
 ```
 
-### File Protection System
-- **`"overwritable": true`** - Files will be regenerated on mod updates
-- **`"overwritable": false`** - Files are protected from auto-regeneration
-- **Always use `overwritable: false`** for your custom content
+Or `data/<namespace>/load/<file>.json` with `"type": "iska_utils:structure"` / `iska_utils:structure_monouse_item`.
+
+**Reload:** `/reload`, `/iska_utils_debug reload`, or `/iska_utils_structure reload`.
+
+### Overwritable
+
+| Value | Behaviour |
+|-------|-----------|
+| `"overwritable": true` | May be replaced when running `/iska_utils_debug dump_default` |
+| `"overwritable": false` | Protected from dump overwrite — use for pack content |
 
 ---
 
@@ -105,13 +102,13 @@ kubejs/external_scripts/iska_utils_structures/
 
 ### Structure Properties Reference
 
-#### ✅ Required Properties
+#### Required Properties
 - **`id`**: Unique identifier (format: `modid-structure_name`)
 - **`name`**: Human-readable display name
 - **`pattern`**: 3D structure layout definition
 - **`key`**: Block definitions for pattern characters
 
-#### ⚙️ Optional Properties
+#### Optional Properties
 - **`description`**: Detailed tooltip description
 - **`icon`**: Display icon in GUIs and tooltips
 - **`can_force`**: Allow forced placement over existing blocks (required for command `force` and shift+place)
@@ -127,7 +124,7 @@ kubejs/external_scripts/iska_utils_structures/
 
 ## Pattern System
 
-### 🎯 Pattern Format Explanation
+### Pattern Format Explanation
 Patterns use a 3D array structure: **`[X][Y][Z]`**
 - **X-axis**: West ← → East positions (within each string)
 - **Y-axis**: Top ↓ Bottom layers (height) - viewed from above
@@ -183,7 +180,7 @@ Patterns use a 3D array structure: **`[X][Y][Z]`**
 }
 ```
 
-### 🔤 Special Pattern Characters
+### Special Pattern Characters
 - **`@`**: Structure center marker (placement/machine target point)
 - **` `** (space): Air/empty space (no block placed)
 - **Any other character**: Must be defined in the `key` section
@@ -192,7 +189,7 @@ Patterns use a 3D array structure: **`[X][Y][Z]`**
 
 ## Block Definitions & Alternatives
 
-### 🧱 Simple Block Definition
+### Simple Block Definition
 ```json
 "A": {
     "display": "minecraft.stone",
@@ -202,7 +199,7 @@ Patterns use a 3D array structure: **`[X][Y][Z]`**
 }
 ```
 
-### 🔄 Multiple Alternatives (Flexible Materials)
+### Multiple Alternatives (Flexible Materials)
 ```json
 "W": {
     "display": "minecraft.planks",
@@ -217,7 +214,7 @@ Patterns use a 3D array structure: **`[X][Y][Z]`**
 }
 ```
 
-### ⚙️ Blocks with Properties (Precise Control)
+### Blocks with Properties (Precise Control)
 ```json
 "S": {
     "display": "minecraft.stairs",
@@ -242,7 +239,7 @@ Patterns use a 3D array structure: **`[X][Y][Z]`**
 }
 ```
 
-### 🎨 Display Names
+### Display Names
 The `display` field controls how blocks appear in tooltips and GUIs:
 - Use format: `modid.block_name` or `minecraft.block_name`
 - First alternative is used if display name can't resolve
@@ -252,7 +249,7 @@ The `display` field controls how blocks appear in tooltips and GUIs:
 
 ## Advanced Features
 
-### 💪 Force Placement
+### Force Placement
 When **`can_force`** is **true**:
 - **Structure Placer Item**: Hold **Shift + right-click** on second click to place over occupied spaces (only replaces blocks allowed by `can_replace`, others are skipped).
 - **Command**: Use **`force`** to overwrite any block at target positions.
@@ -273,7 +270,7 @@ When **`can_force`** is **true**:
 }
 ```
 
-### 🔄 Refresh (Block Tick After Placement)
+### Refresh (Block Tick After Placement)
 When **`refresh`** is **true**, each placed block receives one scheduled tick (delay 0) after placement. Use this for:
 - **Redstone** and components that need to update
 - **Observers** and blocks that react to neighbors
@@ -291,7 +288,7 @@ Default is **false**. Only set to **true** when the structure contains blocks th
 }
 ```
 
-### 🎬 Slower Placement (Cinematic Effect)
+### Slower Placement (Cinematic Effect)
 ```json
 {
     "id": "my_mod-epic_structure",
@@ -301,19 +298,19 @@ Default is **false**. Only set to **true** when the structure contains blocks th
 }
 ```
 
-### 👤 Player-Like Placement
+### Player-Like Placement
 When `place_like_player` is **true**:
-- ✅ Blocks are placed as if a player did it
-- ✅ Triggers block placement events
-- ✅ Respects mod interactions and restrictions
-- ✅ Essential for blocks requiring special placement logic
-- ⚠️ Slightly slower than direct placement
+- Blocks are placed as if a player did it
+- Triggers block placement events
+- Respects mod interactions and restrictions
+- Essential for blocks requiring special placement logic
+- Slightly slower than direct placement
 
 ---
 
 ## Tags and Replacements
 
-### 🏷️ Special Replacement Tokens
+### Special Replacement Tokens
 ```json
 "can_replace": [
     "$replaceable",     // Any replaceable block (flowers, grass, etc.)
@@ -332,7 +329,7 @@ When `place_like_player` is **true**:
 ]
 ```
 
-### 🏷️ Block Tags (with # prefix)
+### Block Tags (with # prefix)
 ```json
 "can_replace": [
     "#minecraft:flowers",
@@ -348,7 +345,7 @@ When `place_like_player` is **true**:
 ]
 ```
 
-### 🎯 Specific Blocks
+### Specific Blocks
 ```json
 "can_replace": [
     "minecraft:dirt",
@@ -359,7 +356,7 @@ When `place_like_player` is **true**:
 ]
 ```
 
-### 🧠 Smart Replacement Logic
+### Smart Replacement Logic
 The system processes replacements in this order:
 1. **Specific blocks** (exact matches)
 2. **Special tokens** (`$replaceable`, etc.)
@@ -370,7 +367,7 @@ The system processes replacements in this order:
 
 ## Stage Integration
 
-### 🔒 Stage-Locked Structures
+### Stage-Locked Structures
 ```json
 {
     "id": "endgame_structure",
@@ -387,14 +384,14 @@ The system processes replacements in this order:
 }
 ```
 
-### 📋 Stage System Rules
+### Stage rules
 - **ALL** listed stages must be completed by the player
 - Uses the integrated Iska Utils stage system
 - Empty or missing `stages` array = no requirements
 - Perfect for progression-based modpacks
 - Stages are checked at placement time
 
-### 🎮 Stage Integration Examples
+### Stage Integration Examples
 ```json
 // Early game structure
 "stages": ["basic_tools"]
@@ -413,7 +410,7 @@ The system processes replacements in this order:
 
 ## Structure Monouse Items
 
-### 🎁 Monouse Item Definition File
+### Monouse Item Definition File
 ```json
 {
     "type": "iska_utils:structure_monouse_item",
@@ -441,18 +438,18 @@ The system processes replacements in this order:
 }
 ```
 
-### 🎁 Monouse Properties
+### Monouse Properties
 - **`id`**: Structure ID to reference (must match existing structure)
 - **`place`**: Which structure definition to actually place
 - **`give`**: Array of items given to player on activation
 - **`aggressive`**: Force placement ignoring all existing blocks (default: false)
 
-### 🎯 Aggressive Placement
+### Aggressive Placement
 When `aggressive` is **true**, the monouse item will place the structure **regardless of what blocks are already there**:
-- ✅ **Ignores all existing blocks** (unlike `can_force` which only replaces specific blocks)
-- ✅ **Always places the structure** even in occupied spaces
-- ✅ **Perfect for guaranteed placement** in any situation
-- ⚠️ **May destroy existing builds** - use with caution
+- **Ignores all existing blocks** (unlike `can_force` which only replaces specific blocks)
+- **Always places the structure** even in occupied spaces
+- **Perfect for guaranteed placement** in any situation
+- **May destroy existing builds** - use with caution
 
 ```json
 {
@@ -463,7 +460,7 @@ When `aggressive` is **true**, the monouse item will place the structure **regar
 }
 ```
 
-### 🎮 How Monouse Items Work
+### How Monouse Items Work
 1. Player right-clicks with monouse item
 2. System gives all specified items to player
 3. System places the specified structure at target location
@@ -474,7 +471,7 @@ When `aggressive` is **true**, the monouse item will place the structure **regar
 
 ## Complete Examples
 
-### 🏠 Example 1: Simple House
+### Example 1: Simple House
 ```json
 {
     "type": "iska_utils:structure",
@@ -521,7 +518,7 @@ When `aggressive` is **true**, the monouse item will place the structure **regar
 }
 ```
 
-### ⚡ Example 2: Redstone Machine
+### Example 2: Redstone Machine
 ```json
 {
     "type": "iska_utils:structure",
@@ -595,32 +592,32 @@ When `aggressive` is **true**, the monouse item will place the structure **regar
 
 ## Best Practices
 
-### 🎨 1. Structure Design
+### 1. Structure Design
 - **Always include `@` center marker** for precise placement targeting
 - **Keep patterns readable** with consistent spacing and logical character assignments
 - **Use meaningful characters** (W=Wood, S=Stone, R=Redstone, etc.)
 - **Comment complex patterns** in the description field
 - **Test in creative mode** before finalizing
 
-### 🔄 2. Block Alternatives
+### 2. Block Alternatives
 - **Provide multiple alternatives** for material flexibility
 - **Order by preference** (first alternative = most preferred)
 - **Include modded alternatives** when targeting modpack environments
 - **Group similar blocks** logically (all wood types together)
 
-### ⚡ 3. Performance Considerations
+### 3. Performance Considerations
 - **Use `slower: true`** for very large structures to prevent lag spikes
 - **Be selective with `can_replace`** to avoid unintended destruction
 - **Test replacement rules** thoroughly in survival mode
 - **Consider chunk loading** for massive structures
 
-### 🔒 4. Stage Integration
+### 4. Stage Integration
 - **Use descriptive stage names** that clearly indicate requirements
 - **Group related stages** logically (all chapter stages together)
 - **Document stage dependencies** in structure descriptions
 - **Test stage checking** with actual progression
 
-### 📁 5. File Organization
+### 5. File Organization
 - **Group thematically related structures** in the same file
 - **Use descriptive file names** (`farms.json`, `redstone_machines.json`)
 - **Always set `overwritable: false`** for custom content
@@ -630,18 +627,19 @@ When `aggressive` is **true**, the monouse item will place the structure **regar
 
 ## Machine Integration
 
-### ⚙️ Structure Placer Machine
+### Structure Placer Machine
 The Structure Placer Machine provides automated structure placement with advanced features:
 
 #### Features
-- **🔋 Energy Integration**: Consumes configurable RF/FE per block placed
-- **📦 Inventory Management**: Automatically sources materials from connected inventories
-- **🔄 Smart Material Selection**: Uses block alternatives when preferred materials unavailable
-- **⏸️ Graceful Stopping**: Pauses when out of energy or materials
-- **🔒 Stage Checking**: Respects progression requirements
-- **⚡ Redstone Control**: Multiple redstone modes for automation
 
-#### Energy System
+- **Energy** — configurable RF/FE per block placed
+- **Inventory** — pulls materials from connected inventories
+- **Alternatives** — uses next block in `alternatives` when preferred material is missing
+- **Pause** — stops when out of energy or materials
+- **Stages** — respects `stages` on the structure definition
+- **Redstone** — multiple automation modes
+
+#### Energy
 - **Default Consumption**: 50 RF/FE per block placed
 - **Configurable**: Adjustable in mod configuration files
 - **Smart Consumption**: Energy only consumed when blocks successfully placed
@@ -671,7 +669,7 @@ Use **`force`** when you want to paste a structure regardless of existing blocks
 
 ## Error Handling
 
-### 🚨 Common Issues & Solutions
+### Common Issues & Solutions
 
 #### 1. **Structure Not Loading**
 - **Cause**: JSON syntax errors
@@ -693,7 +691,7 @@ Use **`force`** when you want to paste a structure regardless of existing blocks
 - **Solution**: Verify stage mod integration and stage names
 - **Debug**: Test with stage commands
 
-### 🛠️ Debug Tips
+### Debug Tips
 - **Enable Debug Logging**: Check mod configuration for debug options
 - **Use Creative Mode**: Test structures safely without resource loss
 - **Check Game Logs**: Look for structure loading and parsing messages
@@ -702,18 +700,14 @@ Use **`force`** when you want to paste a structure regardless of existing blocks
 
 ---
 
-### 🔗 Mod Compatibility
-- **✅ KubeJS**: Enhanced scripting capabilities
-- **✅ JEI/REI**: Recipe and structure viewing
-- **✅ Energy Mods**: RF/FE energy integration
-- **✅ Storage Mods**: Inventory automation
+### Mod compatibility
 
----
+- **KubeJS** — scripting alongside datapacks
+- **JEI / REI** — structure viewing where integrated
+- **Energy mods** — RF/FE for Structure Placer Machine
+- **Storage mods** — material input for automated placement
 
-*🤖 Generated automatically by Iska Utils Structure Scripting System*
-*📅 Last updated: "'" + java.time.LocalDateTime.now().toString() + "'"*
-
-### JSON Schema Reference
+## JSON schema reference
 
 #### Structure Definition Schema
 ```json

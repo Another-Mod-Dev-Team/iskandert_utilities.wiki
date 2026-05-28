@@ -112,7 +112,7 @@ Same action types as command items (`execute`, `message`, `delay`, `if`, per-act
 
 ### `jeimode` and JEI
 
-Same layout as **[Factory](Factory-System)**: one input slot (parcel) and a **9×3** output grid per page (up to **27** visible entries per JEI page; extra pages if needed).
+Same layout as **[Factory](Factory)**: one input slot (parcel) and a **9×3** output grid per page (up to **27** visible entries per JEI page; extra pages if needed).
 
 - **show** — one grid slot per entry; if `do` has several `drop` actions, they **alternate in that same slot** (`addItemStacks`).
 - **hidden** — not shown in the grid; `weight` still counts in the percentage denominator.

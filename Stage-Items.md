@@ -1,6 +1,6 @@
-# Stage Item System
+# Stage Items
 
-This system allows you to define restrictions on items based on player or world stages.
+Restrict items based on player or world stages.
 
 ## JSON File Format
 

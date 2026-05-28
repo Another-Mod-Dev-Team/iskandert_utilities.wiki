@@ -13,7 +13,7 @@ Datapack-driven processing machine (`iska_utils:factory`): one input stack, play
 ## Datapack location
 
 ```text
-data/<namespace>/recipe/factory/<name>.json
+data/<namespace>/recipe/<any-subfolder>/<name>.json
 ```
 
 Required root field (canonical):
@@ -22,9 +22,14 @@ Required root field (canonical):
 "type": "iska_utils:factory"
 ```
 
-Every file under `recipe/factory/` is loaded; all `recipes` rows from all files are **merged** into one runtime list (add your own JSON files; do not rely on overwriting a single file unless you replace the whole recipe holder).
+The mod scans **all** `recipe/**/*.json` in each namespace and keeps only files whose `"type"` is `iska_utils:factory` (or legacy `iska_utils:factory_sources`). Other recipe types (e.g. `minecraft:crafting_shaped` for the block item) are ignored by the Factory loader.
 
-**Reload:** `/reload` or `/iska_utils_debug reload` (factory mappings only; block crafting uses normal recipes).
+- **One file, many mappings:** the `recipes` array can hold several rows in the same JSON file.
+- **Many files:** all matching files are **merged** into one runtime list (order: `iska_utils` namespace first, then others; first match wins in-game).
+
+Mod convention: `data/iska_utils/recipe/factory/` (mappings + shaped crafting for the block).
+
+**Reload:** `/reload` or `/iska_utils_debug reload`.
 
 ## Recipe schema (`iska_utils:factory`)
 
