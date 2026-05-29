@@ -1,8 +1,17 @@
-# Ancient Tablet
+# Ancient Tablet & Ancient Table
 
 **Requires Iskandert's Utilities `3.4.0.0.0` or newer.**
 
-Datapack-driven crafting using the **Ancient Tablet** item (`iska_utils:ancient_tablet`) as a portable **64-slot** container (**one item per slot**, like a bundle).
+Two **sibling** features that share one datapack recipe list:
+
+| Role | Registry ID | Notes |
+|------|-------------|--------|
+| Portable crafter (item) | `iska_utils:ancient_tablet` | 64-slot bundle-style storage; manual left-click craft |
+| Automated crafter (block) | `iska_utils:ancient_table` | Same recipes; **Drop of Chaos** fuel; Factory-like redstone |
+| Shared recipe datapack `type` | `iska_utils:ancient_tab` | One `entries` list for **both** tablet and table |
+| Table fuel item | `iska_utils:drop_of_chaos` | Charge stack in fuel slot (`chaos_cost` per craft) |
+
+Registry IDs use the `iska_utils:ancient_tab*` family (`ancient_tablet` item, `ancient_table` block). Pack authors author datapack recipes with **`"type": "iska_utils:ancient_tab"`** (typically under `recipe/ancient_tab/`).
 
 ## Related
 
@@ -10,7 +19,20 @@ Datapack-driven crafting using the **Ancient Tablet** item (`iska_utils:ancient_
 |-------|------|
 | Suspicious Delivery loot | [Suspicious-Delivery](Suspicious-Delivery) |
 | Factory machine | [Factory](Factory) |
-| Delivery recycle tag | below |
+| Delivery recycle tag | [below](#delivery-recycle--drop-of-entropy) |
+
+## Tablet vs table
+
+| | Ancient Tablet (`ancient_tablet`) | Ancient Table (`ancient_table`) |
+|---|-----------------------------------|----------------------------------|
+| Trigger | Left-click in **main hand** (air or block) | Automatic tick while redstone allows |
+| Storage | 64 occupied slots, **one item per slot** (insertion order) | 63 input + 1 fuel + 63 output (GUI scroll) |
+| Ingredient order | `must_ordered` / `destroy_if_wrong` respected | **Always unordered**; never destroys on mismatch |
+| `destroy_if_wrong` | Honoured when `must_ordered: true` | **Ignored** |
+| `chaos_cost` | Ignored | Consumed from fuel per successful craft |
+| Fuel | — | `drop_of_chaos` only |
+
+---
 
 ## Datapack location
 
@@ -18,26 +40,78 @@ Datapack-driven crafting using the **Ancient Tablet** item (`iska_utils:ancient_
 data/<namespace>/recipe/<any-subfolder>/<name>.json
 ```
 
-Required root field:
+Required root field (both siblings):
 
 ```json
-"type": "iska_utils:ancient_tablet"
+"type": "iska_utils:ancient_tab"
 ```
 
 - **One file, many recipes:** the `entries` array can hold **several** recipe objects in the same JSON file.
-- **Many files:** every `recipe/**/*.json` with `"type": "iska_utils:ancient_tablet"` is loaded; all `entries` from every file are **appended** into one runtime list (not last-wins per file).
+- **Many files:** every `recipe/**/*.json` with `"type": "iska_utils:ancient_tab"` is loaded; all `entries` from every file are **appended** into one runtime list (not last-wins per file).
 
 **Reload:** `/reload` or `/iska_utils_debug reload`.
 
-## Using the tablet (mechanics)
+---
+
+## Ancient Tablet (item)
+
+### Using the tablet
 
 | Action | Result |
 |--------|--------|
 | **Insert** | Click an item stack onto the tablet (bundle-style). Takes **one** item per click; max **64** occupied slots. |
-| **Craft** | **Left-click** (air or block) with the tablet in the **main hand** while it holds ingredients. First matching datapack entry wins. |
+| **Craft** | **Left-click** with the tablet in the **main hand** while it holds ingredients. First matching datapack entry wins. |
 | **Empty** | **Right-click** drops all stored items on the ground. |
 
 Only **occupied** slots participate in matching, in **insertion order** (slot `0` = first item inserted, then `1`, …).
+
+---
+
+## Ancient Table (block)
+
+Block `iska_utils:ancient_table` — automated crafter for the shared datapack list above.
+
+### GUI (200×190)
+
+Background texture `textures/gui/backgrounds/ancient_table.png` is **200×190** pixels. Code must use `imageWidth=200`, `imageHeight=190`, and `blit(..., 200, 190, 200, 190)` so slots align with the art. Scrollbars use the same atlas and draw calls as Factory / Deep Drawers (`scrollbar.png`: 8×34 track, 8×8 up/down/handle with correct UVs).
+
+- **63 input slots** (3×3 visible + scroll)
+- **1 fuel slot** — only `drop_of_chaos`
+- **63 output slots** (3×3 visible + scroll)
+- Redstone mode widget above input grid (same modes as Factory)
+
+### Config (`general_utilities`)
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `304_chaosChargesPerItem` | `1000` | Charges on a full Drop of Chaos |
+| `305_ancientTableCraftTicks` | `80` | Ticks per craft |
+| `306_ancientTableIoSlots` | `63` | Logical input/output slot count |
+
+### Automation
+
+#### Hopper / item pipes
+
+| Face | Insert | Extract |
+|------|--------|---------|
+| Up / sides / back | Yes (fuel-first routing) | Input + fuel |
+| Down | No | Output only |
+
+**Fuel-first:** incoming `drop_of_chaos` fills the fuel slot first; remainder goes to inputs. Chaos is not accepted in input slots unless fuel cannot take more.
+
+#### Comparator
+
+Block analog output **0–15** = fuel charges only:
+
+```text
+signal = floor(15 × current_charges / max_charges)
+```
+
+Empty fuel → `0`. Full Drop of Chaos → `15`. Input/output fill and craft progress are **not** reported.
+
+The block has **no facing** — identical on all horizontal sides.
+
+---
 
 ## Entry schema
 
@@ -45,11 +119,12 @@ One file, two recipes in `entries` (valid and common):
 
 ```json
 {
-  "type": "iska_utils:ancient_tablet",
+  "type": "iska_utils:ancient_tab",
   "entries": [
     {
       "must_ordered": false,
       "destroy_if_wrong": false,
+      "chaos_cost": 1,
       "require": [ "minecraft:rotten_flesh", "minecraft:rotten_flesh" ],
       "produce": [ "minecraft:bone" ]
     },
@@ -63,14 +138,15 @@ One file, two recipes in `entries` (valid and common):
 }
 ```
 
-On left-click craft, the mod tries each entry in order; the **first** full match runs.
+On tablet left-click (or table auto-craft), the mod tries each entry in order; the **first** full match runs.
 
 ### Fields per entry
 
 | Field | Default | Description |
 |-------|---------|-------------|
-| `must_ordered` | `false` | First N tablet slots (by insertion order) must match `require` **in list order** |
-| `destroy_if_wrong` | `false` | Only with `must_ordered`. Wrong slot order: see **Wrong order** below (ignored if `must_ordered` is `false`) |
+| `must_ordered` | `false` | First N tablet slots (by insertion order) must match `require` **in list order**. **Table:** ignored — always unordered |
+| `destroy_if_wrong` | `false` | Only with `must_ordered` on **tablet**. Wrong slot order: see **Wrong order** below. **Table:** ignored |
+| `chaos_cost` | `1` | Chaos charges consumed from **Ancient Table** fuel per craft. **Tablet:** ignored |
 | `require` | — | Inputs; **tags allowed** (`#namespace:path`) |
 | `produce` | — | Outputs; **items only** (no tags) |
 
@@ -91,16 +167,16 @@ Each array element is either a **string** or an **object**. Every logical slot i
 
 ### Matching rules
 
-| Mode | Behaviour |
-|------|-----------|
-| `must_ordered: false` | Each `require` line matches **any unused** occupied slot. `destroy_if_wrong` has **no effect** |
-| `must_ordered: true` | Slot `0` → `require[0]`, slot `1` → `require[1]`, … |
-| Wrong order | Only when `must_ordered: true`: a required item is in the tablet but **not** at the expected slot, while it **would** match a later slot → see table below |
-| Recipe scan | Entries in **load order**; stops on first `SUCCESS` **or** first `WRONG_ORDER` (later entries are not tried) |
-| On success | Matched slots removed; outputs to inventory (then ground drop). Sound: stonecutter take result |
-| Extra items | Unmatched items stay in the tablet |
+| Mode | Tablet | Table |
+|------|--------|-------|
+| `must_ordered: false` | Each `require` line matches **any unused** occupied slot | Same (always this mode) |
+| `must_ordered: true` | Slot `0` → `require[0]`, slot `1` → `require[1]`, … | Treated as **unordered** |
+| Wrong order | See **Wrong order** below | Never detected |
+| Recipe scan | Entries in **load order**; stops on first `SUCCESS` **or** first `WRONG_ORDER` | First `SUCCESS` only |
+| On success | Matched slots removed; outputs to inventory (then ground drop). Sound: stonecutter take result | Inputs consumed; outputs to output slots; `chaos_cost` deducted from fuel |
+| Extra items | Unmatched items stay in the tablet | Unmatched inputs remain |
 
-### Wrong order (`must_ordered: true`)
+### Wrong order (tablet only, `must_ordered: true`)
 
 You have the right ingredients but inserted them in the **wrong sequence** (first inserted = slot `0`):
 
@@ -117,11 +193,11 @@ You have the right ingredients but inserted them in the **wrong sequence** (firs
 
 ### 1. Default — Entropy Crystal (mod jar)
 
-First entry in `data/iska_utils/recipe/ancient_tablet/ancient_tablet.json` — unordered, 12 slots total:
+First entry in `data/iska_utils/recipe/ancient_tab/ancient_tab.json` — unordered, 12 slots total:
 
 ```json
 {
-  "type": "iska_utils:ancient_tablet",
+  "type": "iska_utils:ancient_tab",
   "entries": [
     {
       "require": [
@@ -134,17 +210,17 @@ First entry in `data/iska_utils/recipe/ancient_tablet/ancient_tablet.json` — u
 }
 ```
 
-**In the tablet:** 8× any amethyst gem tag + 4× Drop of Entropy, in **any** slot positions. **Output:** 1× Entropy Crystal.
+**Inputs:** 8× any amethyst gem tag + 4× Drop of Entropy, in **any** slot positions (tablet) or input layout (table). **Output:** 1× Entropy Crystal.
 
 ---
 
 ### 2. Default — Unstable Entropy Catalyst (mod jar)
 
-Second entry in the same `ancient_tablet.json` — unordered, 29 slots:
+Second entry in the same `ancient_tab.json` — unordered, 29 slots:
 
 ```json
 {
-  "type": "iska_utils:ancient_tablet",
+  "type": "iska_utils:ancient_tab",
   "entries": [
     {
       "require": [
@@ -159,17 +235,17 @@ Second entry in the same `ancient_tablet.json` — unordered, 29 slots:
 }
 ```
 
-**In the tablet:** 16× copper ingot tag, 8× Drop of Entropy, 4× nether star tag, 1× Dragon's Breath. **Output:** 1× Unstable Entropy Catalyst.
+**Inputs:** 16× copper ingot tag, 8× Drop of Entropy, 4× nether star tag, 1× Dragon's Breath. **Output:** 1× Unstable Entropy Catalyst.
 
 ---
 
 ### 3. Minimal custom recipe
 
-`data/mypack/recipe/ancient_tablet/compact_coal.json`:
+`data/mypack/recipe/ancient_tab/compact_coal.json`:
 
 ```json
 {
-  "type": "iska_utils:ancient_tablet",
+  "type": "iska_utils:ancient_tab",
   "entries": [
     {
       "require": [
@@ -194,11 +270,11 @@ Equivalent to four separate coal slots using the object form:
 
 ### 4. Ordered ritual — harsh (`must_ordered` + `destroy_if_wrong: true`)
 
-Ingredients must be inserted **in this exact sequence** (first inserted = slot 0). Wrong order **deletes** all tablet contents (no refund, no drops):
+**Tablet only** — ingredients must be inserted **in this exact sequence** (first inserted = slot 0). Wrong order **deletes** all tablet contents (no refund, no drops). On the **Ancient Table**, this entry still crafts with ingredients in **any** order and never punishes wrong layout:
 
 ```json
 {
-  "type": "iska_utils:ancient_tablet",
+  "type": "iska_utils:ancient_tab",
   "entries": [
     {
       "must_ordered": true,
@@ -225,11 +301,11 @@ Ingredients must be inserted **in this exact sequence** (first inserted = slot 0
 
 ### 5. Ordered — warning only (`destroy_if_wrong: false`)
 
-Same ordering rules; mistake = action bar only, **items stay**:
+Same ordering rules on **tablet**; mistake = action bar only, **items stay**:
 
 ```json
 {
-  "type": "iska_utils:ancient_tablet",
+  "type": "iska_utils:ancient_tab",
   "entries": [
     {
       "must_ordered": true,
@@ -255,7 +331,7 @@ Requires a stone shovel with **at least 10 damage** (well-used tool):
 
 ```json
 {
-  "type": "iska_utils:ancient_tablet",
+  "type": "iska_utils:ancient_tab",
   "entries": [
     {
       "require": [
@@ -276,7 +352,7 @@ Each `produce` line is granted separately (here: three diamonds):
 
 ```json
 {
-  "type": "iska_utils:ancient_tablet",
+  "type": "iska_utils:ancient_tab",
   "entries": [
     {
       "require": [
@@ -302,15 +378,36 @@ Or compact:
 
 ---
 
-### 8. Pack override in your namespace
+### 8. Higher table fuel cost (`chaos_cost`)
 
-Add `data/mypack/recipe/ancient_tablet/extra.json` with the same `type` (one or more objects in `entries`, or several JSON files). Your recipes are **appended** to the mod defaults unless you remove those recipes in your pack. Load order among namespaces: non-`iska_utils` datapacks typically come after `iska_utils`, so your entries are tried after the mod’s unless you control pack order.
+Optional per entry — only consumed on the **Ancient Table**:
+
+```json
+{
+  "type": "iska_utils:ancient_tab",
+  "entries": [
+    {
+      "chaos_cost": 10,
+      "require": [ "minecraft:blaze_rod", "minecraft:blaze_rod" ],
+      "produce": [ "minecraft:blaze_powder" ]
+    }
+  ]
+}
+```
+
+Default `chaos_cost` is `1` if omitted.
+
+---
+
+### 9. Pack override in your namespace
+
+Add `data/mypack/recipe/ancient_tab/extra.json` with the same `type` (one or more objects in `entries`, or several JSON files). Your recipes are **appended** to the mod defaults unless you remove those recipes in your pack. Load order among namespaces: non-`iska_utils` datapacks typically come after `iska_utils`, so your entries are tried after the mod’s unless you control pack order.
 
 ---
 
 ## Default mod recipes (summary)
 
-Single file `recipe/ancient_tablet/ancient_tablet.json` with two `entries`:
+Single file `recipe/ancient_tab/ancient_tab.json` with two `entries`:
 
 | Entry | Slots | Output |
 |-------|-------|--------|
@@ -332,9 +429,16 @@ Tag: `iska_utils:delivery_recycle` (`data/iska_utils/tags/item/delivery_recycle.
 
 ## JEI
 
-Category `jei.iska_utils.ancient_tablet`: up to **18** grouped input slots and **18** output slots. Consecutive identical requirements are collapsed with a count badge.
+Both categories list the **same** datapack entries.
 
-**Warning lines** (drawn under the recipe on **1.21.1** only; **1.26** category draws slots/background but not these strings yet):
+| Category ID | Catalyst | Extra UI |
+|-------------|----------|----------|
+| `jei.iska_utils.ancient_tablet` | Ancient Tablet item | Up to **18** grouped input slots and **18** output slots; ordered/destroy warnings |
+| `jei.iska_utils.ancient_table` | Ancient Table block | Shows `chaos_cost` and automation note |
+
+Consecutive identical requirements are collapsed with a count badge (tablet category).
+
+**Tablet warning lines** (drawn under the recipe on **1.21.1** only; **1.26** category draws slots/background but not these strings yet):
 
 | Shown when | Key | English | Italiano |
 |------------|-----|---------|----------|

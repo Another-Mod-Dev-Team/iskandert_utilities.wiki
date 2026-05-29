@@ -8,7 +8,7 @@ Datapack-driven processing machine (`iska_utils:factory`): one input stack, play
 
 | Topic | Page |
 |-------|------|
-| Delivery recycle → Drop of Entropy | [Ancient-Tablet](Ancient-Tablet#delivery-recycle--drop-of-entropy) |
+| Delivery recycle → Drop of Entropy | [Ancient-Tablet-and-Table](Ancient-Tablet-and-Table#delivery-recycle--drop-of-entropy) |
 
 ## Datapack location
 

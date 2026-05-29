@@ -225,7 +225,7 @@ Detailed pages for pack developers:
 | Command items (scripted items; improved `message` action) | [Command-Items](Command-Items) | `message` text: **3.4.0.0.0+** |
 | Command macros (improved `message` in `do` steps) | [Command-Macros](Command-Macros) | `message` text: **3.4.0.0.0+** |
 | Suspicious Delivery (trader, loot table) | [Suspicious-Delivery](Suspicious-Delivery) | **3.4.0.0.0+** |
-| Ancient Tablet (datapack recipes, bundle storage) | [Ancient-Tablet](Ancient-Tablet) | **3.4.0.0.0+** |
+| Ancient Tablet & Ancient Table (shared datapack `iska_utils:ancient_tab`, chaos fuel) | [Ancient-Tablet-and-Table](Ancient-Tablet-and-Table) | **3.4.0.0.0+** |
 | Stage items | [Stage-Items](Stage-Items) |
 | Stage actions | [Stage-Actions](Stage-Actions) |
 | Potion plates | [Potion-Plates](Potion-Plates) |

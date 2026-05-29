@@ -6,7 +6,7 @@
 
 | Topic | Page |
 |-------|------|
-| Ancient Tablet crafting | [Ancient-Tablet](Ancient-Tablet) |
+| Ancient Tablet & Ancient Table | [Ancient-Tablet-and-Table](Ancient-Tablet-and-Table) |
 
 **Suspicious Delivery** (`iska_utils:suspicious_delivery`) is a consumable item that grants a random reward when used. Pack developers configure the loot table via datapack; obtaining (Wandering Trader drop and trade) is handled by the mod.
 
