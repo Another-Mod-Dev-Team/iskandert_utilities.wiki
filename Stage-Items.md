@@ -147,6 +147,20 @@ The `other_case` field allows specifying additional contexts where restrictions 
 
 These are all optional and can be used in any combination, in both regular restrictions and inside `if` conditions.
 
+## Mod conditions (3.5.0.0.0+)
+
+**Requires Iskandert's Utilities `3.5.0.0.0` or newer.**
+
+Each object in `restrictions[]` supports the same mod fields as other load JSON:
+
+| Field | Description |
+|-------|-------------|
+| `mods` | Without `mods_logic: DEF_*`, **all** conditions must pass at load or the rule is skipped. |
+| `mods_logic` | `DEF_AND` / `DEF_OR` — enables `mod_conditions` in `if` branches. |
+| `mod_conditions` | Indices into the parent rule's `mods` array (used inside `if`, parallel to `conditions`). |
+
+When both `conditions` and `mod_conditions` are present in an `if` branch, both groups must pass.
+
 ## Possible Consequences
 
 - `drop`: Drops the item on the ground

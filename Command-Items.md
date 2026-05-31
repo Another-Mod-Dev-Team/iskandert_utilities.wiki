@@ -70,6 +70,8 @@ The format is JSON with the following structure:
   - "DEF_AND": Stages are defined per action with AND logic
   - "DEF_OR": Stages are defined per action with OR logic
 - `stages`: List of stage conditions that must be met for the item to function
+- `mods`: **3.5.0.0.0+** Mod presence conditions (see [Mod conditions](#mod-conditions-3500000))
+- `mods_logic`: **3.5.0.0.0+** `DEF_AND` or `DEF_OR` for `mod_conditions` in `if` blocks (default `DEF_AND`)
 
 ### Special Stage System for DEF Logic
 When using `stages_logic: "DEF_AND"` or `stages_logic: "DEF_OR"`, you can create a special initialization system:
@@ -124,7 +126,37 @@ When using `stages_logic: "DEF_AND"` or `stages_logic: "DEF_OR"`, you can create
 - `message`: Send a localized message to player(s) (see [Message action](#message-action))
 - `delay`: Delay next actions by ticks (e.g., `{"delay": 20}`)
 - `item`: Perform an item action (e.g., `{"item": "consume"}`)
-- `if`: Conditional execution based on stage conditions (see example below)
+- `if`: Conditional execution based on stage and mod conditions (see examples below)
+
+### Mod conditions (3.5.0.0.0+)
+
+**Requires Iskandert's Utilities `3.5.0.0.0` or newer.**
+
+Same semantics as [Suspicious Delivery — Mod conditions](Suspicious-Delivery#mod-conditions-3500000):
+
+- **`mods` without `mods_logic: DEF_*`** — load-time gate (implicit AND). The command item is not registered if any condition fails.
+- **`mods_logic: DEF_AND` / `DEF_OR`** — `mods` is used only in `if` blocks via `mod_conditions` indices. Stage `conditions` and `mod_conditions` both apply when present (AND between groups).
+
+Example (world init reloads optional mods only when loaded):
+
+```json
+{
+  "mods_logic": "DEF_AND",
+  "mods": [
+    { "mod": "kubejs", "is": true },
+    { "mod": "custommachinery", "is": true }
+  ],
+  "do": [{
+    "onTick": [{
+      "if": [
+        { "mod_conditions": [0, 1] },
+        { "execute": "kubejs reload server-scripts" },
+        { "execute": "custommachinery reload" }
+      ]
+    }]
+  }]
+}
+```
 
 ### Message action
 

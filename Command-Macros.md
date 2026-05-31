@@ -110,6 +110,8 @@ If you change a default generated file, set overwritable to false in the file.
   - `{"stage": "stage_id", "stage_type": "player", "is": true}`: ID of a required game stage and its type
     - `stage_type` can be: "player" (default), "world", or "team"
     - `is`: Whether the stage must be present (`true`, default) or absent (`false`)
+- `mods`: **3.5.0.0.0+** Mod presence conditions (see [Mod conditions](#mod-conditions-3500000)) [optional]
+- `mods_logic`: **3.5.0.0.0+** `DEF_AND` or `DEF_OR` for `mod_conditions` in `if` blocks [optional, default `DEF_AND`]
 - `parameters`: Array of parameter definitions for the command [optional]
   - `type`: Type of parameter (`string`, `word`, `int`, `float`, `double`, `boolean`, `target`, `static`) [**required**]
   - `required`: Whether the parameter is required (true) or optional (false) [optional, default: true]
@@ -119,6 +121,16 @@ If you change a default generated file, set overwritable to false in the file.
   - `{"execute": "command"}`: Execute a server command
   - `{"delay": ticks}`: Wait for specified ticks (20 ticks = 1 second)
   - `{"if": [ {"conditions": [0, 1]}, {"execute": "command"} ]}`: Conditional execution based on stage indices
+  - `{"if": [ {"mod_conditions": [0, 1]}, {"execute": "command"} ]}`: **3.5.0.0.0+** Conditional execution based on mod indices (requires `mods_logic: DEF_*`)
+
+### Mod conditions (3.5.0.0.0+)
+
+**Requires Iskandert's Utilities `3.5.0.0.0` or newer.**
+
+Same semantics as [Suspicious Delivery — Mod conditions](Suspicious-Delivery#mod-conditions-3500000):
+
+- **`mods` without `mods_logic: DEF_*`** — the macro is not registered at load if any mod condition fails.
+- **`mods_logic: DEF_AND` / `DEF_OR`** — use `mod_conditions` in `if` blocks. When both `conditions` and `mod_conditions` are set, both groups must pass.
 
 ### Parameter Types
 - `string`: Any text (greedily captures all remaining text)

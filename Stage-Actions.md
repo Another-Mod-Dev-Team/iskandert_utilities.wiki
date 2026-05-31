@@ -53,5 +53,24 @@ When a stage is added or removed, actions in this directory can run commands.
 - `stages`: Array of stage conditions that define which stage change triggers this action
 - `do`: Array of actions to run: `{"execute": "command"}` or `{"delay": ticks}`
 - `if`: Array of branches `{"conditions": [indices], "do": [actions]}` for conditional execution
+- `mods`: **3.5.0.0.0+** Mod presence load gate or deferred pool (see below)
+- `mods_logic`: **3.5.0.0.0+** `DEF_AND` / `DEF_OR` for `mod_conditions` in `if` branches
+
+### Mod conditions (3.5.0.0.0+)
+
+**Requires Iskandert's Utilities `3.5.0.0.0` or newer.**
+
+Same semantics as [Suspicious Delivery — Mod conditions](Suspicious-Delivery#mod-conditions-3500000):
+
+- **`mods` without `mods_logic: DEF_*`** — the action definition is skipped at load if any mod condition fails.
+- **`mods_logic: DEF_AND` / `DEF_OR`** — add `mod_conditions` to `if` branches alongside `conditions`:
+
+```json
+{
+  "if": [
+    { "conditions": [0], "mod_conditions": [0, 1], "do": [{"execute": "say both passed"}] }
+  ]
+}
+```
 
 Configurations are loaded at server startup. Reload: `/iska_utils_debug reload` (quick) or `/reload` (full).

@@ -17,7 +17,7 @@
 | **Wandering Trader — trade** | Listed in the `wandering_trader/uncommon` trade pool (`data/iska_utils/villager_trade/wandering_trader/suspicious_delivery_12.json` … `_16.json`). Cost: **12 emeralds** (datapack), up to **8** uses per offer. |
 | **Wandering Trader — fallback trade** | If a trader spawns without a Suspicious Delivery offer from datapacks, the mod **injects** one offer (12–16 emeralds, 8 uses). At most **one** Suspicious Delivery trade per trader (duplicates are removed). |
 | **Wandering Trader — drop** | **50%** chance to drop one Suspicious Delivery when the trader is killed. |
-| **Mimic (optional)** | If the **Artifacts** mod is loaded, a **5%** loot pool on the Mimic can drop one item from tag `iska_utils:curio_compat/mimic` (default: `suspicious_delivery` only). Relics inside the **Suspicious Delivery** are **not** dropped directly by the Mimic. |
+| **Mimic (optional)** | If the **Artifacts** mod is loaded, a **5%** loot pool on the Mimic can drop one item from tag `iska_utils:curio_compat/mimic` (default: `suspicious_delivery` only). Artifacts inside the **Suspicious Delivery** are **not** dropped directly by the Mimic. |
 
 Tooltip lines (lang keys):
 
@@ -95,6 +95,8 @@ Or a flat file under `data/<namespace>/load/` with `"type": "iska_utils:suspicio
 | `jeimode` | `show` | JEI display: `show`, `hidden`, or `mask`. |
 | `stages` | `[]` | Entry must pass these stages before it can be rolled (same as [Command Items](Command-Items)). |
 | `stages_logic` | `AND` | `AND`, `OR`, `DEF_AND`, or `DEF_OR`. |
+| `mods` | — | **3.5.0.0.0+** Load-time gate (see [Mod conditions](#mod-conditions-3500000)). |
+| `mods_logic` | — | **3.5.0.0.0+** `DEF_AND` / `DEF_OR` for `mod_conditions` in `if` blocks. |
 | `do` | `[]` | Ordered script actions when this entry wins. |
 
 ### Actions in `do`
@@ -180,7 +182,7 @@ Use these **exact** execute strings (do not alter NBT or selectors):
 Built-in `data/iska_utils/load/iska_utils_suspicious_delivery/suspicious_delivery.json` includes:
 
 - `drop_of_entropy` (`luck: 10000`)
-- Relics `luck` 100–1200 (weight **100**, `cursed_candle` **75**); nested **85**; bomb (mask) **50**; entropy **30** (rarest by weight, still above old `weight: 1` JEI display)
+- Artifacts `luck` 100–1200 (weight **100**, `cursed_candle` **75**); nested **85**; bomb (mask) **50**; **Arcane Dictionary** **50** / `luck: 30`; entropy **30** (rarest by weight among scripted outcomes)
 - Nested Suspicious Delivery (`luck: 0`, drops another `suspicious_delivery`)
 - Bomb entry above (`luck: -10`, `jeimode: mask`)
 
@@ -194,7 +196,53 @@ Add keys under `assets/<namespace>/lang/` for any `message` actions, for example
 "message.suspicious_delivery.mining_equitizer": "Mining Equitizer found"
 ```
 
+## Mod conditions (3.5.0.0.0+)
+
+**Requires Iskandert's Utilities `3.5.0.0.0` or newer.**
+
+Two levels, shared with other load JSON systems:
+
+### Load-time gate
+
+When `mods` is present **without** `mods_logic: DEF_AND` / `DEF_OR`, **every** mod condition must pass at load time (implicit AND). Entries that fail are **excluded from the pool** (no ghost weight in rolls or JEI).
+
+```json
+{
+  "weight": 50,
+  "mods": [{ "mod": "artifacts", "is": true }],
+  "do": [{ "drop": "artifacts:everlasting_beef" }]
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `mod` | NeoForge mod ID (e.g. `artifacts`, `kubejs`) |
+| `is` | `true` = mod must be loaded; `false` = mod must **not** be loaded (default `true`) |
+
+### Deferred `if` checks
+
+When `mods_logic` is `DEF_AND` or `DEF_OR`, `mods` does **not** filter at load. Use `mod_conditions` inside `if` blocks (parallel to `conditions` for stages). If both are present, **both** groups must pass (AND between stage and mod groups).
+
+```json
+{
+  "mods_logic": "DEF_AND",
+  "mods": [
+    { "mod": "kubejs", "is": true },
+    { "mod": "custommachinery", "is": true }
+  ],
+  "do": [{
+    "if": [
+      { "mod_conditions": [0, 1] },
+      { "execute": "kubejs reload server-scripts" },
+      { "execute": "custommachinery reload" }
+    ]
+  }]
+}
+```
+
+Inside each group, `DEF_AND` requires all listed indices; `DEF_OR` requires at least one.
+
 ## Related
 
-- **Optional Mimic drop:** tag `iska_utils:curio_compat/mimic` (packdev) — see [Home — Configurable Tags](Home#configurable-tags). Default tag value is only `suspicious_delivery`.
+- **Optional Mimic drop:** tag `iska_utils:curio_compat/mimic` (Dev) — see [Home — Configurable Tags](Home#configurable-tags). Default tag value is only `suspicious_delivery`.
 - **Command items** (same `message` action): [Command-Items](Command-Items)

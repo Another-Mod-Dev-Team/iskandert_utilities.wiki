@@ -1,4 +1,4 @@
-# Iskandert's Mods ModPack Dev Documentation
+# Iskandert's Mods Dev Documentation
 
 ## Notices
 
@@ -62,7 +62,7 @@
 ### `/iska_utils_debug hand|reload|dump_default`
 
 - `hand` - Dumps the item in hand (ID, NBT, tags) for debugging
-- `reload` - Reloads all dynamic configs without a full `/reload`: command items, stage actions, stage items, shop, structures, factory recipes, **Suspicious Delivery** loot table, **Ancient Tablet** recipes. Requires OP level 2.
+- `reload` - Reloads all dynamic configs without a full `/reload`: command items, stage actions, stage items, shop, structures, factory recipes, **Suspicious Delivery** loot table, **Ancient Tablet** recipes, **Arcane Dictionary** trait pool. Requires OP level 2.
 - `dump_default` - Generates default configuration files for command items, potion plates and structure monouse items. These files show the internal defaults and can be edited to override them. Requires OP level 2.
 
 ### `/iska_utils_shop reload|info|currencies|categories|entries|balance`
@@ -129,6 +129,13 @@ Files are identified by their `type` parameter:
   * Location: `data/<namespace>/load/iska_utils_structures_monouse/`
   * Documentation: [Structure-System](Structure-System)
 
+- `iska_utils:ancient_tab` - Shared Ancient Tablet / Ancient Table recipe list (see [Ancient-Tablet-and-Table](Ancient-Tablet-and-Table)).
+  * Recipe JSON location: `data/<namespace>/recipe/` (type field inside file)
+
+- `iska_utils:arcane_dictionary` - **Arcane Dictionary (Arcane Tome)** trait pool: weights, luck, upkeep, reroll catalysts (`cat`).
+  * Location: `data/<namespace>/load/iska_utils_arcane_dictionary/`
+  * Documentation: [Arcane-Dictionary](Arcane-Dictionary)
+
 - `iska_utils:shop_currency` - For declaring custom currencies for the shop system.
   * Location: `kubejs/external_scripts/shop/currencies/`
 
@@ -145,7 +152,7 @@ Tags read by the mod at runtime, extensible via datapack.
 
 ### Tag: `iska_utils:curio_compat/mimic` (item)
 
-**Optional** extra drop on the Artifacts **Mimic** loot table (only when the Artifacts mod is loaded). Defines which items can appear in that pool — default is **`suspicious_delivery`** only (relics are obtained by **opening** the Suspicious Delivery, not from the Mimic directly).
+**Optional** extra drop on the Artifacts **Mimic** loot table (only when the Artifacts mod is loaded). Defines which items can appear in that pool — default is **`suspicious_delivery`** only (artifacts are obtained by **opening** the Suspicious Delivery, not from the Mimic directly).
 
 - **Pool chance:** 5% per Mimic kill
 - **Item selection:** 1 item chosen from the tag with equal weight per item
@@ -161,9 +168,9 @@ Extend via datapack: create `data/c/tags/block/wrench_not_rotate.json` (or your 
 
 ## Internal Stages
 
-The mod uses stages with the `iska_utils_internal-` prefix for internal logic. The following are documented for packdev and integrations.
+The mod uses stages with the `iska_utils_internal-` prefix for internal logic. The following are documented for Dev and integrations.
 
-### Stages for packdev
+### Stages for Dev
 
 These stages can be assigned via datapack/macro. **Curse stages** are scalable: they can be applied at **player** (single player), **team** (all members of the player's team), or **world** (everyone). The mod checks in that order; if any level has the stage, the effect applies.
 
@@ -209,7 +216,7 @@ See the README.md file in the iska_utils_macros folder for a complete example an
 
 ### Command Reloading
 
-For a **quick reload** without restarting, use `/iska_utils_debug reload` (OP level 2). This reloads: command items, stage actions, stage items, shop, structures, factory recipes, Suspicious Delivery loot table. It does not reload macros.
+For a **quick reload** without restarting, use `/iska_utils_debug reload` (OP level 2). This reloads: command items, stage actions, stage items, shop, structures, factory recipes, Suspicious Delivery loot table, Ancient Tablet recipes, **Arcane Dictionary** trait pool. It does not reload macros.
 
 For a **full reload**, use the standard `/reload` command or the mod's `/reloader` macro. This reloads all configs including macros.
 
@@ -217,7 +224,7 @@ If you change a default generated file, set `overwritable` to `false` in the fil
 
 ## Overridable Content
 
-Detailed pages for pack developers:
+Detailed pages for developers:
 
 | Topic | Page | Min mod version |
 |-------|------|-----------------|
@@ -226,6 +233,8 @@ Detailed pages for pack developers:
 | Command macros (improved `message` in `do` steps) | [Command-Macros](Command-Macros) | `message` text: **3.4.0.0.0+** |
 | Suspicious Delivery (trader, loot table) | [Suspicious-Delivery](Suspicious-Delivery) | **3.4.0.0.0+** |
 | Ancient Tablet & Ancient Table (shared datapack `iska_utils:ancient_tab`, chaos fuel) | [Ancient-Tablet-and-Table](Ancient-Tablet-and-Table) | **3.4.0.0.0+** |
+| Arcane Dictionary / Arcane Tome (trait pool, catalysts, upkeep) | [Arcane-Dictionary](Arcane-Dictionary) | **3.5.0.0.0+** |
+| Mod conditions in load JSON (`mods`, `mods_logic`, `mod_conditions`) | [Suspicious-Delivery](Suspicious-Delivery#mod-conditions-3500000), [Command-Items](Command-Items#mod-conditions-3500000), [Command-Macros](Command-Macros#mod-conditions-3500000), [Stage-Actions](Stage-Actions#mod-conditions-3500000), [Stage-Items](Stage-Items#mod-conditions-3500000), [Arcane-Dictionary](Arcane-Dictionary#mod-conditions-3500000) | **3.5.0.0.0+** |
 | Stage items | [Stage-Items](Stage-Items) |
 | Stage actions | [Stage-Actions](Stage-Actions) |
 | Potion plates | [Potion-Plates](Potion-Plates) |
