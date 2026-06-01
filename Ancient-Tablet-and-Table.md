@@ -149,6 +149,63 @@ On tablet left-click (or table auto-craft), the mod tries each entry in order; t
 | `chaos_cost` | `1` | Chaos charges consumed from **Ancient Table** fuel per craft. **Tablet:** ignored |
 | `require` | — | Inputs; **tags allowed** (`#namespace:path`) |
 | `produce` | — | Outputs; **items only** (no tags) |
+| `mods`, `mods_logic`, `stages`, `stages_logic` | — | **3.5.0.0.0+** Optional gates — see [Mod and stage gates](#mod-and-stage-gates-3500000) |
+| `if` | — | **3.5.0.0.0+** Deferred variant branches (DEF only) — see gates section |
+
+### Mod and stage gates (3.5.0.0.0+)
+
+**Requires Iskandert's Utilities `3.5.0.0.0` or newer.**
+
+Two modes per entry:
+
+**A) Flat `AND` / `OR`** — add `mods` / `stages` on the entry. Craft/JEI only when `isFullyEligible` for the evaluating player.
+
+**B) `DEF_AND` / `DEF_OR`** — `stages[]` / `mods[]` form an indexed pool; top-level **`if[]`** lists branches (same layout as command items: each branch is `[ {conditions…}, { require, produce } ]`). The **first** branch whose `if` passes defines the active `require` / `produce`. No branch → entry does not match for that player.
+
+```json
+{
+  "chaos_cost": 10,
+  "stages_logic": "DEF_OR",
+  "stages": [
+    { "stage_type": "player", "stage": "early", "is": true },
+    { "stage_type": "player", "stage": "late", "is": true }
+  ],
+  "if": [
+    [
+      { "conditions": [0] },
+      {
+        "require": [{ "id": "#c:gems/amethyst", "count": 8 }],
+        "produce": ["iska_utils:entropy_crystal_early"]
+      }
+    ],
+    [
+      { "conditions": [1] },
+      {
+        "require": [{ "id": "#c:ingots/copper", "count": 16 }],
+        "produce": ["iska_utils:entropy_crystal_late"]
+      }
+    ]
+  ]
+}
+```
+
+Do **not** use `stage_conditions` / `mod_conditions` at entry root — only inside `if` condition objects.
+
+| Context | Player for gate |
+|---------|-----------------|
+| **Tablet** left-click | Player who clicks |
+| **Ancient Table** automation | **Owner** — set on first GUI open, cleared when block breaks |
+
+| Situation | Ungated recipes | Gated recipes |
+|-----------|-----------------|---------------|
+| Block never opened | OK | **Ignored** |
+| Owner offline / absent | OK | **Ignored** (no fallback) |
+| Owner eligible | OK | OK |
+| Owner not eligible | OK | **Ignored** |
+
+Hopper automation before any player opens the GUI crafts **ungated** recipes only.
+
+**JEI:** one row per active variant; mod-blocked hidden; DEF branches not active → 0% / `requires_stage` tooltip. Refreshes when opening JEI or the Ancient Table GUI (no datapack reload).
 
 ### `require` / `produce` syntax
 

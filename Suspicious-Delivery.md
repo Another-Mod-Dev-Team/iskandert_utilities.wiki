@@ -93,10 +93,10 @@ Or a flat file under `data/<namespace>/load/` with `"type": "iska_utils:suspicio
 | `weight` | `0` | Relative weight. Entries with `weight ≤ 0` are skipped in the roll total. |
 | `luck` | `0` | Signed tier for fortune / unluck rerolls (see below). |
 | `jeimode` | `show` | JEI display: `show`, `hidden`, or `mask`. |
-| `stages` | `[]` | Entry must pass these stages before it can be rolled (same as [Command Items](Command-Items)). |
+| `stages` | `[]` | Stage conditions (same objects as [Command Items](Command-Items)). |
 | `stages_logic` | `AND` | `AND`, `OR`, `DEF_AND`, or `DEF_OR`. |
-| `mods` | — | **3.5.0.0.0+** Load-time gate (see [Mod conditions](#mod-conditions-3500000)). |
-| `mods_logic` | — | **3.5.0.0.0+** `DEF_AND` / `DEF_OR` for `mod_conditions` in `if` blocks. |
+| `mods` | — | Mod presence pool (see [Mod and stage gates](#mod-and-stage-gates-3500000)). |
+| `mods_logic` | `AND` | `AND`, `OR`, `DEF_AND`, or `DEF_OR`. |
 | `do` | `[]` | Ordered script actions when this entry wins. |
 
 ### Actions in `do`
@@ -120,7 +120,7 @@ Same layout as **[Factory](Factory)**: one input slot (**Suspicious Delivery**) 
 - **hidden** — not shown in the grid; `weight` still counts in the percentage denominator.
 - **mask** — **wins over drops**; that slot always shows `iska_utils:suspicious_delivery_undefined`.
 
-Per-slot tooltip: `30.0%` (one decimal) and optional `luck: <value>` when `luck ≠ 0`.
+Per-slot tooltip: `30.0%` (one decimal) and optional `luck: <value>` when `luck ≠ 0`. Percentages use the **eligible pool** for the current player context (mods always; stages on SP / integrated server). JEI refreshes when opening the category or the Suspicious Delivery GUI — no `/reload` required after stage changes.
 
 ### Luck reroll (Fortune / Unluck)
 
@@ -181,7 +181,8 @@ Use these **exact** execute strings (do not alter NBT or selectors):
 
 Built-in `data/iska_utils/load/iska_utils_suspicious_delivery/suspicious_delivery.json` includes:
 
-- `drop_of_entropy` (`luck: 10000`)
+- `drop_of_entropy` (`luck: 10000`) — **only when Artifacts is not loaded** (`mods: [{ "mod": "artifacts", "is": false }]`)
+- `cursed_key` (`luck: 10000`) — **only when Artifacts is loaded** (`mods: [{ "mod": "artifacts", "is": true }]`); same weight slot as Drop of Entropy, mutually exclusive
 - Artifacts `luck` 100–1200 (weight **100**, `cursed_candle` **75**); nested **85**; bomb (mask) **50**; **Arcane Dictionary** **50** / `luck: 30`; entropy **30** (rarest by weight among scripted outcomes)
 - Nested Suspicious Delivery (`luck: 0`, drops another `suspicious_delivery`)
 - Bomb entry above (`luck: -10`, `jeimode: mask`)
@@ -196,51 +197,66 @@ Add keys under `assets/<namespace>/lang/` for any `message` actions, for example
 "message.suspicious_delivery.mining_equitizer": "Mining Equitizer found"
 ```
 
-## Mod conditions (3.5.0.0.0+)
+## Mod and stage gates (3.5.0.0.0+)
 
 **Requires Iskandert's Utilities `3.5.0.0.0` or newer.**
 
-Two levels, shared with other load JSON systems:
+Entry-level gates use the same field names as [Command Items](Command-Items): `mods`, `mods_logic`, `stages`, `stages_logic`. Entries are **always loaded** at `/reload` (no load-time stripping when a mod is missing).
 
-### Load-time gate
+### Pool roll (`weight` denominator)
 
-When `mods` is present **without** `mods_logic: DEF_AND` / `DEF_OR`, **every** mod condition must pass at load time (implicit AND). Entries that fail are **excluded from the pool** (no ghost weight in rolls or JEI).
+| `stages_logic` / `mods_logic` | Entry in weighted roll |
+|-------------------------------|------------------------|
+| `AND` / `OR` | Only when **both** mod and stage sides pass (`isFullyEligible`) |
+| `DEF_AND` / `DEF_OR` | **Always** in the pool; gates run inside `do[]` via `if` blocks |
+
+For `DEF_*`, `stages[]` / `mods[]` are an **indexed pool**. Inside each `if` block, `conditions` / `mod_conditions` list indices (same layout as command items). Multiple sibling `if` blocks in one action are evaluated **in order**; the first block whose conditions pass runs its payload.
+
+```json
+{
+  "weight": 10,
+  "stages_logic": "DEF_OR",
+  "stages": [
+    { "stage_type": "player", "stage": "early", "is": true },
+    { "stage_type": "player", "stage": "late", "is": true }
+  ],
+  "do": [{
+    "if": [
+      [{ "conditions": [0] }, { "drop": "iska_utils:entropy_crystal_early" }],
+      [{ "conditions": [1] }, { "drop": "iska_utils:entropy_crystal_late" }]
+    ]
+  }]
+}
+```
+
+### JEI behaviour
+
+- **`jeimode: hidden`** + entry not eligible → hidden from grid **and** excluded from `%` denominator.
+- **`jeimode: show`** + several `{ "drop" }` in `do[]` → one slot with alternating stacks (unchanged).
+- Missing mod → entry hidden on client.
+- **DEF** entries stay visible in JEI; `%` uses the AND/OR eligible pool; DEF entries count in the rollable denominator (documented for pack authors).
+
+### Flat AND / OR (no `if`)
+
+When `stages_logic` and `mods_logic` are **`AND` or `OR` only**, the whole entry must pass before it enters the roll pool:
 
 ```json
 {
   "weight": 50,
   "mods": [{ "mod": "artifacts", "is": true }],
+  "mods_logic": "AND",
+  "stages": [{ "stage_type": "player", "stage": "chapter_2", "is": true }],
   "do": [{ "drop": "artifacts:everlasting_beef" }]
 }
 ```
 
 | Field | Description |
 |-------|-------------|
-| `mod` | NeoForge mod ID (e.g. `artifacts`, `kubejs`) |
-| `is` | `true` = mod must be loaded; `false` = mod must **not** be loaded (default `true`) |
-
-### Deferred `if` checks
-
-When `mods_logic` is `DEF_AND` or `DEF_OR`, `mods` does **not** filter at load. Use `mod_conditions` inside `if` blocks (parallel to `conditions` for stages). If both are present, **both** groups must pass (AND between stage and mod groups).
-
-```json
-{
-  "mods_logic": "DEF_AND",
-  "mods": [
-    { "mod": "kubejs", "is": true },
-    { "mod": "custommachinery", "is": true }
-  ],
-  "do": [{
-    "if": [
-      { "mod_conditions": [0, 1] },
-      { "execute": "kubejs reload server-scripts" },
-      { "execute": "custommachinery reload" }
-    ]
-  }]
-}
-```
-
-Inside each group, `DEF_AND` requires all listed indices; `DEF_OR` requires at least one.
+| `mod` | NeoForge mod ID |
+| `is` | `true` = mod must be loaded; `false` = mod must **not** be loaded |
+| `stage_type` | `player`, `world`, or `team` |
+| `stage` | Stage id string |
+| `is` (stage) | Stage must be set (`true`) or unset (`false`) |
 
 ## Related
 

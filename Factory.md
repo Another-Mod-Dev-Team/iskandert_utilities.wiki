@@ -73,6 +73,54 @@ Each `select` entry:
 
 Output ids that are not registered (e.g. optional mod compat) are **skipped** at load time; the row is kept if at least one output remains.
 
+| Field | Default | Description |
+|-------|---------|-------------|
+| `mods`, `mods_logic`, `stages`, `stages_logic` | — | **3.5.0.0.0+** Gates — see [Mod and stage gates](#mod-and-stage-gates-3500000) |
+| `if` | — | **3.5.0.0.0+** DEF branches with `{ "select": [ … ] }` payload (mutually exclusive with flat `select[]`) |
+
+### Mod and stage gates (3.5.0.0.0+)
+
+**Requires Iskandert's Utilities `3.5.0.0.0` or newer.**
+
+**A) Flat `AND` / `OR`** — optional `mods` / `stages` on the recipe row **or** on individual `select[]` entries (per-output gate).
+
+**B) `DEF_AND` / `DEF_OR`** — indexed `stages[]` / `mods[]` on the row + top-level **`if[]`**. Each branch payload is `{ "select": [ … ] }`. First matching branch supplies the output grid, craft tick, and JEI. **`select[]` flat and `if[]` on the same row are mutually exclusive** (parse warning if both present).
+
+```json
+{
+  "input": "iska_utils:dye_berry",
+  "amount": 3,
+  "stages_logic": "DEF_OR",
+  "stages": [
+    { "stage_type": "player", "stage": "white_path", "is": true },
+    { "stage_type": "player", "stage": "orange_path", "is": true }
+  ],
+  "if": [
+    [
+      { "conditions": [0] },
+      {
+        "select": [
+          { "output": "minecraft:white_dye", "amount": 4 },
+          { "output": "minecraft:light_gray_dye", "amount": 4 }
+        ]
+      }
+    ],
+    [
+      { "conditions": [1] },
+      {
+        "select": [{ "output": "minecraft:orange_dye", "amount": 4 }]
+      }
+    ]
+  ]
+}
+```
+
+No branch satisfied → input still matches the row but **no output variant** (empty GUI grid, no craft).
+
+**Ancient Table owner:** same rules as [Ancient Tablet gates](Ancient-Tablet-and-Table#mod-and-stage-gates-3500000) — first GUI open assigns owner for automated craft; owner cleared on break.
+
+**JEI:** shows `select[]` from the active DEF branch (or flat list); dynamic refresh on JEI / Factory GUI open. Missing mod → row hidden.
+
 ## Legacy schema (`iska_utils:factory_sources`)
 
 Older packs may use `"type": "iska_utils:factory_sources"` with a `sources` array and `colors` entries using `"id"` instead of `"output"`. Prefer `iska_utils:factory` + `recipes` + `select` for new datapacks.
