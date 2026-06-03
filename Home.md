@@ -2,11 +2,20 @@
 
 ## Notices
 
-**The documentation provided uses the old folder structure; from version 3.0.0.0.0 onwards, these are datapacks, but the syntax remains the same. But the issue with the overwritable drive will no longer be a problem.**
+**The documentation provided uses the old folder structure; from version 3.0.0.0.0 onwards, configs are datapacks, but the syntax remains the same. The issue with the overwritable file being regenerated on disk is gone.**
 
 **This document provides an overview of the commands and scripting systems provided by the Iska Utils mod.**
 
-**Some components for version 26.1.2 do not necessarily require Iskandert's Utilities; Iskandert's Library is sufficient. The type is always iska_utils:XXX; this has not been changed unless otherwise specified.**
+| Minecraft | Iskandert's Library |
+|-----------|---------------------|
+| **26.1.2** | Always — core systems use **Iskandert's Library** |
+| **1.21.1** | From **Iskandert's Utilities 3.6.0.0.0** onwards (install **both** mods on 1.21.1 for current releases) |
+
+**Some features may not strictly require Iskandert's Utilities** (Iskandert's Library alone is enough for part of the stack); **installing both mods is still recommended**. Datapack `type` values and JSON syntax always remain **`iska_utils:XXX`** (not renamed to `iska_lib:*`). On **26.1.2**, several commands were renamed to **`iska_lib_*`** (for example `/iska_lib_stage`) but behave the same way.
+
+**FTB Teams (optional):** Shop team sync with FTB Teams runs only if the **`ftbteams`** mod is installed. FTB Library alone is not enough. If `ftbteams` is absent, internal shop teams still work.
+
+**`list all` / `clear all` (stages):** `list all` shows **world**, **player**, and **team** stages for the target (default `@s`; the team line includes the resolved team name from the shop/FTB mapping). `clear all` clears **player**, **world**, and **team** stages for the target’s team (world stages are global; other teams are not cleared).
 
 ## Table of Contents
 
@@ -19,8 +28,7 @@
 
 ## Commands Added by the Mod
 
-**In 26.1.2, some commands have been renamed to iska_lib_XXX, but they work in exactly the same way.**
-
+**In 26.1.2, some commands have been renamed to `iska_lib_*`, but they work in exactly the same way.**
 
 ### `/iska_utils_macro list|test`
 
@@ -43,7 +51,7 @@
   * `world` - Shows stages saved for the world
   * `player` - Shows stages saved for the player (target is an optional parameter, default `@s`)
   * `team` - Shows stages saved for the team (target is an optional parameter, default `@s`)
-  * `all` - Shows stages saved for world, player, and team (target is an optional parameter, default `@s`)
+  * `all` - Shows **world**, **player**, and **team** stages for the target (default `@s`; team line includes the resolved team name)
 
 - `set` - Similar to add/remove, with parameters:
   * `world`, `player`, or `team` to indicate the stage type (if `player` or `team`, a target must be specified)
@@ -53,6 +61,7 @@
 
 - `clear` - Removes all stages, with parameters:
   * `world`, `player`, `team`, or `all` to indicate which stages to clear (if `player`, `team`, or `all`, target can be specified, default `@s`)
+  * `all` - Clears **player**, **world**, and **team** stages for the target’s team (world stages are global)
   * `silent` - Optional boolean (`true|false`, default `false`) to suppress chat feedback
 
 - `call_action <target> <action_id>` - Runs a stage action for target(s). Target supports @a, @p, @s, @r, @e, @n. Stages are rechecked at execution.
@@ -97,15 +106,15 @@ Team management commands for the shop system:
 
 ## Scripting
 
-Starting with version 3.0.0.0.0, they are datapacks no longer External Scripts.
+Starting with version 3.0.0.0.0, configs are **datapacks**, not external scripts under KubeJS.
 
 All files are JSON format and should be placed in their respective directories/folders.
-Before version 3.0.0.0.0 the default base directory (can be changed in the mod's config file) is `kubejs/external_scripts`.
+Before version 3.0.0.0.0 the default base directory (can be changed in the mod's config file) was `kubejs/external_scripts`.
 
 Files are identified by their `type` parameter:
 
 - `iska_utils:commands_macro` - For declaring custom commands that group multiple commands with various conditions and parameters.
-  * Location: `kubejs/external_scripts/iska_utils_macros/`
+  * Location: `kubejs/external_scripts/iska_utils_macros/` (legacy) or datapack paths as documented per feature
 
 - `iska_utils:command_item` - For declaring items that execute a series of commands, including macros.
   * Location: `data/<namespace>/load/iska_utils_command_items/`
@@ -116,12 +125,12 @@ Files are identified by their `type` parameter:
   * Documentation: [Suspicious-Delivery](Suspicious-Delivery)
 
 - `iska_utils:stage_item` - For declaring stages that limit items, allowing filtering by inventory. For example, this can block items that go into curios slots.
-  * Location: `kubejs/external_scripts/stage_items/`
+  * Location: `data/<namespace>/load/…` (see [Stage-Items](Stage-Items))
 
 - `iska_utils:plates` - For declaring custom plates that apply potion effects, direct damage, or predefined statuses like fire and freeze.
-  * Location: `kubejs/external_scripts/potion_plates/`
+  * Location: `data/<namespace>/load/…` (see [Potion-Plates](Potion-Plates))
 
-- `iska_utils:structure` - Multi-block structure definitions (placer item, machine, commands).
+- `iska_utils:structure` - Multi-block structure definitions (placer item, machine, commands). Loaded by Utilities; core registry in **Iskandert's Library** on 1.21.1.
   * Location: `data/<namespace>/load/iska_utils_structure_definitions/`
   * Documentation: [Structure-System](Structure-System)
 
@@ -140,14 +149,13 @@ Files are identified by their `type` parameter:
   * Documentation: [Arcane-Dictionary](Arcane-Dictionary)
 
 - `iska_utils:shop_currency` - For declaring custom currencies for the shop system.
-  * Location: `kubejs/external_scripts/shop/currencies/`
+  * Location: `data/<namespace>/load/…` (see [Shop](Shop))
 
 - `iska_utils:shop_category` - For declaring categories to organize shop entries.
-  * Location: `kubejs/external_scripts/shop/categories/`
+  * Location: `data/<namespace>/load/…` (see [Shop](Shop))
 
 - `iska_utils:shop_entry` - For declaring items available in the shop with prices and properties.
-  * Location: `kubejs/external_scripts/shop/entries/`
-  * Documentation: See README.txt in the shop folder for complete examples and NBT support
+  * Location: `data/<namespace>/load/…` (see [Shop](Shop))
 
 ## Configurable Tags
 
