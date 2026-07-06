@@ -120,7 +120,7 @@ Files are identified by their `type` parameter:
   * Location: `data/<namespace>/load/iska_utils_command_items/`
   * Documentation: [Command-Items](Command-Items)
 
-- `iska_utils:suspicious_delivery` - Loot table for the **Suspicious Delivery** item (weighted drops and messages on use). Optional **entry gates** (flat AND/OR or DEF `if` in `do[]`) — **3.5.0.0.0+** ([gates section](Suspicious-Delivery#mod-and-stage-gates-3500000)).
+- `iska_utils:suspicious_delivery` - Loot table for the **Suspicious Delivery** item (weighted drops and messages on use). Optional **entry gates** (flat AND/OR or DEF `if` in `do[]`) — **3.5.0.0.0+** ([gates section](Suspicious-Delivery#mod-and-stage-gates-3500000)). Optional **`quick_open`** for shift+bulk open — **3.8.0.0.0+** ([bulk section](Suspicious-Delivery#shiftclick-bulk-open-quick_open-3800000)).
   * Location: `data/<namespace>/load/iska_utils_suspicious_delivery/`
   * Documentation: [Suspicious-Delivery](Suspicious-Delivery)
 
@@ -243,6 +243,7 @@ Detailed pages for developers:
 | Command items (scripted items; improved `message` action) | [Command-Items](Command-Items) | `message` text: **3.4.0.0.0+** |
 | Command macros (improved `message` in `do` steps) | [Command-Macros](Command-Macros) | `message` text: **3.4.0.0.0+** |
 | Suspicious Delivery (trader, loot table) | [Suspicious-Delivery](Suspicious-Delivery) | **3.4.0.0.0+** |
+| Suspicious Delivery — `quick_open` / shift bulk | [Suspicious-Delivery](Suspicious-Delivery#shiftclick-bulk-open-quick_open-3800000) | **3.8.0.0.0+** |
 | Ancient Tablet & Ancient Table (shared datapack `iska_utils:ancient_tab`, chaos fuel) | [Ancient-Tablet-and-Table](Ancient-Tablet-and-Table) | **3.4.0.0.0+** |
 | Arcane Dictionary / Arcane Tome (trait pool, catalysts, consume) | [Arcane-Dictionary](Arcane-Dictionary) | **3.5.0.0.0+** |
 | Entry gates on crafting/load JSON (`mods`, `stages`, `if[]`) | [Suspicious-Delivery](Suspicious-Delivery#mod-and-stage-gates-3500000), [Ancient-Tablet-and-Table](Ancient-Tablet-and-Table#mod-and-stage-gates-3500000), [Factory](Factory#mod-and-stage-gates-3500000), [Arcane-Dictionary](Arcane-Dictionary#mod-and-stage-gates-3500000) | **3.5.0.0.0+** (per-page gate sections; base features keep their own min version) |

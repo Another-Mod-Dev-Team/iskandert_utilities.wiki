@@ -28,6 +28,7 @@ Tooltip lines (lang keys):
 ## Using the item
 
 - **Use** (right-click): server picks **one** weighted entry from the loaded definition, runs all actions in that entry’s `do` list, then **consumes** one item from the stack.
+- **Shift+use** (sneak + right-click): **3.8.0.0.0+** — opens packages in a loop while the stack still has items. After each roll, if the entry has `quick_open: true`, continues; if `quick_open` is `false` or omitted, opens **that** package once and then **stops** (remaining stack is kept).
 - Items are dropped at the player’s position (`drop` action). Messages use the same `message` format as [Command Items](Command-Items#message-action).
 - If no definition is loaded or all weights are zero, the item is still consumed but nothing is granted.
 
@@ -98,6 +99,7 @@ Or a flat file under `data/<namespace>/load/` with `"type": "iska_utils:suspicio
 | `mods` | — | Mod presence pool (see [Mod and stage gates](#mod-and-stage-gates-3500000)). |
 | `mods_logic` | `AND` | `AND`, `OR`, `DEF_AND`, or `DEF_OR`. |
 | `do` | `[]` | Ordered script actions when this entry wins. |
+| `quick_open` | `false` | **3.8.0.0.0+** — when `true`, this entry may continue in a **shift+use bulk** open chain. Leave `false` or omit for entries with `delay`, `execute`, or long scripts (e.g. fake TNT bomb). |
 
 ### Actions in `do`
 
@@ -173,6 +175,44 @@ Use these **exact** execute strings (do not alter NBT or selectors):
     { "execute": "kill @e[type=tnt,tag=fake_tnt]" },
     { "message": { "target": "@s", "in": "action_bar", "text": "message.iska_utils.suspicious_delivery.bomb_clock" } },
     { "drop": "minecraft:clock" }
+  ]
+}
+```
+
+## Shift+click bulk open (`quick_open`) (3.8.0.0.0+)
+
+**Requires Iskandert's Utilities `3.8.0.0.0` or newer.**
+
+- **Normal use:** one package per click (unchanged).
+- **Shift+use:** server opens packages in a loop while the stack still has items:
+  1. Weighted roll → run `do[]` → consume 1 item.
+  2. If the winning entry has `quick_open: true` and the stack is not empty → repeat.
+  3. If `quick_open` is `false` or omitted → open **this** package, then **stop** (remaining stack is kept).
+
+Pack authors should set `"quick_open": true` on instant rewards (drops, messages) and omit it or set `false` on entries with `delay`, `execute`, or other long scripts (e.g. fake TNT bomb).
+
+Example — instant reward (bulk-eligible):
+
+```json
+{
+  "weight": 100,
+  "luck": 500,
+  "quick_open": true,
+  "do": [{ "drop": "iska_utils:chosen_cheese" }]
+}
+```
+
+Example — bomb (not bulk-eligible; default `quick_open: false`):
+
+```json
+{
+  "weight": 50,
+  "luck": -10,
+  "jeimode": "mask",
+  "do": [
+    { "message": { "target": "@s", "in": "action_bar", "text": "message.iska_utils.suspicious_delivery.bomb_tickle" } },
+    { "delay": 20 },
+    { "execute": "summon tnt ~ ~ ~ {fuse:5000, Tags:[\"fake_tnt\"]}" }
   ]
 }
 ```
