@@ -46,7 +46,7 @@ Search row (left → right): **search bar** → **scope** (A/B/S/C) → **curren
 |--------|---------|---------|
 | Scope | A / B / S / C | All / Buyable / Sellable / Categories (categories list only) |
 | Currency | symbol or Any | Restrict to one currency |
-| Visibility | **S** (default) / **H** | **S** show all · **H** hide entries you can neither buy nor sell (blocked by stages, player-shop catalog-only fluids/gases, or AutoShop buy/sell limits such as tags) |
+| Visibility | **S** (default) / **H** | **S** show all browsable entries · **H** hide entries you can neither buy nor sell |
 
 Left-click cycles forward; right-click cycles backward (visibility toggles either way).
 
@@ -187,9 +187,9 @@ Defines specific products available in the shop.
 ### Entry types
 | `type` | Resource field | Tags `#` | Player Shop GUI | AutoShop |
 |--------|----------------|----------|-----------------|----------|
-| `item` (default) | `item` | Yes — **sell only** | Yes | Yes |
-| `fluid` | `fluid` | Yes — **sell only** | Hidden | Yes |
-| `gas` | `gas` | No | Hidden | Yes (requires Mekanism) |
+| `item` (default) | `item` | Yes — **sell only** | Yes (buy/sell) | Yes |
+| `fluid` | `fluid` | Yes — **sell only** | Catalog only (shown; not buy/sell — use AutoShop) | Yes |
+| `gas` | `gas` | No | Catalog only (shown if Mekanism; not buy/sell — use AutoShop) | Yes (requires Mekanism) |
 
 ### Tags (`#namespace:path`)
 - Valid on `item` and `fluid` selectors only.
