@@ -29,7 +29,7 @@ The mod scans **all** `recipe/**/*.json` in each namespace and keeps only files 
 
 Mod convention: `data/iska_utils/recipe/factory/` (mappings + shaped crafting for the block).
 
-**Reload:** `/reload` or `/iska_utils_debug reload`.
+**Reload:** `/reload` or `/iska_lib_debug reload`.
 
 ## Recipe schema (`iska_utils:factory`)
 

@@ -35,7 +35,7 @@
 - `list` - Displays a list of all loaded macro commands
 - `test` - Allows testing macro commands without actually executing them
 
-### `/iska_utils_stage add|remove|list|set|clear`
+### `/iska_lib_stage add|remove|list|set|clear`
 
 - `add` - Adds a stage, with parameters:
   * `world`, `player`, or `team` to indicate the stage type (if `player` or `team`, a target must be specified)
@@ -68,13 +68,12 @@
   * `force` - Bypass onCall=false (optional, default false)
   * `silent`, `hide` - Suppress feedback (optional)
 
-### `/iska_utils_debug hand|reload|dump_default`
+### `/iska_lib_debug`
 
-- `hand` - Dumps the item in hand (ID, NBT, tags) for debugging
-- `reload` - Reloads all dynamic configs without a full `/reload`: command items, stage actions, stage items, shop, structures, factory recipes, **Suspicious Delivery** loot table, **Ancient Tablet** recipes, **Arcane Dictionary** trait pool. Requires OP level 2.
-- `dump_default` - Generates default configuration files for command items, potion plates and structure monouse items. These files show the internal defaults and can be edited to override them. Requires OP level 2.
+- `hand` - Dumps the item in hand (ID, components, tags) for debugging
+- `reload` - Reloads Utils dynamic configs without a full `/reload` (command items, stage actions, shop, structures, factory, Suspicious Delivery, Ancient Tablet, Arcane Dictionary). Requires Iska Utils + OP level 2.
 
-### `/iska_utils_shop reload|info|balance|edit|team …`
+### `/iska_utils_shop reload|info|balance|edit`
 
 Requires OP level 2.
 
@@ -82,11 +81,6 @@ Requires OP level 2.
 - `info` - Shows general information about the shop system
 - `balance` - Shows the current team's balance
 - `edit` - Opens the in-game shop JSON editor (one editor at a time)
-- `team list` - Lists available shop currencies
-- `team add <currencyId> <amount> [team <name>|player <selector>]` - Adds currency (own team if no target)
-- `team remove <currencyId> <amount> [team <name>|player <selector>]` - Removes currency
-- `team set <currencyId> <amount> [team <name>|player <selector>]` - Sets currency balance
-- `team move <currencyId> <amount> <toTeam> [fromTeam]` - Moves currency between teams (from own team if `fromTeam` omitted; leader/assistant required)
 
 ### `/iska_lib_team`
 
@@ -106,8 +100,16 @@ Team management (from Iskandert's Library; not `iska_utils_team`):
 - `members [teamName]` - Lists team members
 - `list` - Lists all teams
 - `invitations` - Lists your pending invitations
+- `currency list|add|remove|set|move …` - Admin team currency (Library 1.10+; was under `/iska_utils_shop team`)
 
-Currency admin for teams is under `/iska_utils_shop team …` (see above), not under `/iska_lib_team`.
+### `/iska_lib_debug`
+
+- `hand` - Dump held item components
+- `reload` - Quick reload of Utils `data/*/load/**` (requires Iska Utils)
+
+### FTB Quests (Library 1.10+)
+
+Optional types `iska_lib:iska_stage` and `iska_lib:iska_currency` (task + reward). See Shop wiki section.
 
 ## Scripting
 
@@ -232,7 +234,7 @@ See the README.md file in the iska_utils_macros folder for a complete example an
 
 ### Command Reloading
 
-For a **quick reload** without restarting, use `/iska_utils_debug reload` (OP level 2). This reloads: command items, stage actions, stage items, shop, structures, factory recipes, Suspicious Delivery loot table, Ancient Tablet recipes, **Arcane Dictionary** trait pool. It does not reload macros.
+For a **quick reload** without restarting, use `/iska_lib_debug reload` (OP level 2). This reloads: command items, stage actions, stage items, shop, structures, factory recipes, Suspicious Delivery loot table, Ancient Tablet recipes, **Arcane Dictionary** trait pool. It does not reload macros.
 
 For a **full reload**, use the standard `/reload` command or the mod's `/reloader` macro. This reloads all configs including macros.
 

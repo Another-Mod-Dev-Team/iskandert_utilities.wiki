@@ -4,7 +4,7 @@ This directory allows you to create command macros that can be executed directly
 
 > **Mod version:** Macros exist in older releases. **`message` steps** in macro `do` lists (same improved text format as command items and Suspicious Delivery) require **`3.4.0.0.0+`**. See [Command-Items](Command-Items#message-action).
 
-Macros are reloadable by /reload or /reloader. For other configs (command items, stage actions, shop, structures, Suspicious Delivery) use `/iska_utils_debug reload` for a quick reload.
+Macros are reloadable by /reload or /reloader. For other configs (command items, stage actions, shop, structures, Suspicious Delivery) use `/iska_lib_debug reload` for a quick reload.
 If you change a default generated file, set overwritable to false in the file.
 
 ## Format
@@ -190,24 +190,24 @@ You can implement sub-commands using the static parameter type and conditional e
       "do": [
       {"if": [
         {"conditions":[3,4,5]},
-        {"execute": "iska_utils_stage add player @s sub_command_#0 true"},
+        {"execute": "iska_lib_stage add player @s sub_command_#0 true"},
         {"delay": 5},
         {"execute": "sub_commad #0"}
       ]},
         {"if": [
             {"conditions": [0]},
             {"execute": "tellraw @s \"condition_0\""},
-            {"execute": "iska_utils_stage remove player @s sub_command_#0 true"}
+            {"execute": "iska_lib_stage remove player @s sub_command_#0 true"}
         ]},
         {"if": [
             {"conditions": [1]},
             {"execute": "tellraw @s \"condition_1\""},
-            {"execute": "iska_utils_stage remove player @s sub_command_#0 true"}
+            {"execute": "iska_lib_stage remove player @s sub_command_#0 true"}
         ]},
         {"if": [
             {"conditions": [2]},
             {"execute": "tellraw @s \"condition_1\""},
-            {"execute": "iska_utils_stage remove player @s sub_command_#0 true"}
+            {"execute": "iska_lib_stage remove player @s sub_command_#0 true"}
         ]}
       ]
     }

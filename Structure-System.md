@@ -25,7 +25,7 @@ Or `data/<namespace>/load/<file>.json` with the correct `"type"` (routed like ot
 - **One file, many structures:** the `structure` array can hold several definitions in the same JSON file.
 - **Many files:** all definitions from all matching files are loaded and merged.
 
-**Reload:** `/reload`, `/iska_utils_debug reload`, or `/iska_utils_structure reload`.
+**Reload:** `/reload`, `/iska_lib_debug reload`, or `/iska_utils_structure reload`.
 
 ### Overwritable
 
@@ -86,7 +86,7 @@ Or `data/<namespace>/load/<file>.json` with the correct `"type"` (routed like ot
 | `slower` | no | `false` | 5-tick delay between blocks |
 | `place_like_player` | no | `false` | Place as player (events, mod hooks) |
 | `refresh` | no | `false` | Schedule one block tick after each placement (redstone, observers) |
-| `stages` | no | `[]` | **All** listed stages required ([`/iska_utils_stage`](Home#commands-added-by-the-mod)) |
+| `stages` | no | `[]` | **All** listed stages required ([`/iska_lib_stage`](Home#commands-added-by-the-mod)) |
 | `machine` | no | `true` | Show in Structure Placer Machine GUI |
 | `hidden` | no | `false` | Commands only; hidden from normal placement |
 
@@ -409,4 +409,4 @@ Right-click consumable: gives items, places a structure, consumes the stack.
 | “Cannot place” with stages | Player missing a stage in `stages` |
 | `force` command fails | Structure lacks `can_force: true` |
 
-After editing datapacks: `/iska_utils_debug reload` or `/iska_utils_structure reload`.
+After editing datapacks: `/iska_lib_debug reload` or `/iska_utils_structure reload`.

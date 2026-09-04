@@ -49,7 +49,7 @@ Required root field (both siblings):
 - **One file, many recipes:** the `entries` array can hold **several** recipe objects in the same JSON file.
 - **Many files:** every `recipe/**/*.json` with `"type": "iska_utils:ancient_tab"` is loaded; all `entries` from every file are **appended** into one runtime list (not last-wins per file).
 
-**Reload:** `/reload` or `/iska_utils_debug reload`.
+**Reload:** `/reload` or `/iska_lib_debug reload`.
 
 ---
 

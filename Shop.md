@@ -30,14 +30,29 @@ The GUI is a single screen with sub-views (categories → entries, currencies, e
 - `reload` — reload shop configs from files
 - `info` — currency/category/entry counts
 - `balance` — current team balance
-- `team list` — list currencies
-- `team add|remove|set <currencyId> <amount> [team <name>|player <selector>]` — admin currency mutate
-- `team move <currencyId> <amount> <toTeam> [fromTeam]` — transfer between teams
 
 ### `/iska_lib_team` (Iskandert's Library)
 
-Team membership/management (create, delete, rename, leader, assistant, invite, accept, leave, info, members, list, invitations). **Not** `iska_utils_team`. Currency admin is under `/iska_utils_shop team …`.
+Team membership/management (create, delete, rename, leader, assistant, invite, accept, leave, info, members, list, invitations). **Not** `iska_utils_team`.
 
+Currency admin (OP level 2):
+
+- `currency list`
+- `currency add|remove|set <currencyId> <amount> [team <name>|player <selector>]`
+- `currency move <currencyId> <amount> <toTeam> [fromTeam]`
+
+### FTB Quests (optional, Iskandert's Library 1.10+)
+
+When **FTB Quests** is installed, Library registers:
+
+| Type ID | Role |
+|---------|------|
+| `iska_lib:iska_stage` | Task / reward — Iska stages (`player` / `world` / `team` scope; reward can `remove`) |
+| `iska_lib:iska_currency` | Task / reward — team shop currency balance (task checks ≥ amount; reward add/remove) |
+
+Default icons: FTB `CONTROLLER` for stages; `iska_lib` `null_coin` texture for currencies.
+
+Quick datapack reload for Utils `load/**`: `/iska_lib_debug reload` (requires Utils wired).
 ## Player Shop / AutoShop browse filters
 
 Search row (left → right): **search bar** → **scope** (A/B/S/C) → **currency** → **visibility (H/S)**.
@@ -169,11 +184,12 @@ Defines specific products available in the shop.
 **Fields:**
 - `id`: Unique identifier for the product
 - `in_category`: Category ID this product belongs to
-- `type`: Resource type (`item` | `fluid` | `gas`). Optional, default `item`. **Since 3.12.0.0.0**
+- `type`: Resource type (`item` | `fluid` | `gas` | `other`). Optional, default `item`. **Since 3.12.0.0.0**
 - `item`: Item ID / components / `#item_tag` when `type` is `item` (supports compound tags)
 - `fluid`: Fluid ID or `#fluid_tag` when `type` is `fluid`. **Since 3.12.0.0.0**
 - `gas`: Gas/chemical ID (no tags) when `type` is `gas`. **Since 3.12.0.0.0**
-- `amount`: Quantity (item count, fluid mB, or gas mB). Default 1. **Since 3.12.0.0.0**
+- `other`: Other resource ID (e.g. `iska_utils:rf`) when `type` is `other`. No tags. **Since 3.12.0.0.0**
+- `amount`: Quantity (item count, fluid/gas mB, or RF). Default 1. **Since 3.12.0.0.0**
 - `item_count`: Legacy alias for `amount` (still accepted)
 - `currency`: Currency ID for this product
 - `buy`: Price to buy the item
@@ -182,7 +198,7 @@ Defines specific products available in the shop.
 - `free`: If true, item can be bought at no cost even when buy is 0; Buy button is shown (optional, default false).
 - `stages`: Array of required stages (optional)
 
-## Since 3.12.0.0.0 — typed entries, tags, AutoShop fluid/gas
+## Since 3.12.0.0.0 — typed entries, tags, AutoShop fluid/gas/RF
 
 ### Entry types
 | `type` | Resource field | Tags `#` | Player Shop GUI | AutoShop |
@@ -190,6 +206,7 @@ Defines specific products available in the shop.
 | `item` (default) | `item` | Yes — **sell only** | Yes (buy/sell) | Yes |
 | `fluid` | `fluid` | Yes — **sell only** | Catalog only (shown; not buy/sell — use AutoShop) | Yes |
 | `gas` | `gas` | No | Catalog only (shown if Mekanism; not buy/sell — use AutoShop) | Yes (requires Mekanism) |
+| `other` | `other` | No | Catalog only (shown; not buy/sell — use AutoShop) | Yes (registered ids only; first: `iska_utils:rf`) |
 
 ### Tags (`#namespace:path`)
 - Valid on `item` and `fluid` selectors only.
@@ -197,10 +214,13 @@ Defines specific products available in the shop.
 - Selling matches any inventory stack / tank fluid that belongs to the tag.
 
 ### `amount`
-Generic quantity replacing `item_count` for all types. `item_count` remains a legacy alias.
+Generic quantity replacing `item_count` for all types. `item_count` remains a legacy alias. For `other` / RF, `amount` is RF per trade and AutoShop buffer capacity.
 
 ### AutoShop fluid/gas tanks
 Tanks behave like the item encapsulated slot: capacity is one shop unit (`amount`). Auto-buy runs only when the tank is empty; if it already holds fluid/gas, no further purchase. Tooltip shows current amount only (not max capacity). Dump buttons empty tanks (content discarded). Gas dump is disabled for radioactive chemicals.
+
+### AutoShop RF energy
+When an `other` entry with `iska_utils:rf` is selected, the RF buffer capacity equals `amount`. Buy only when the buffer is empty (fills `amount` RF); sell when stored ≥ `amount` (extracts `amount`). Energy bar is under the close (X) button (8×32, like other machines); hover shows red `stored / capacity RF`. The custom RF icon is only for shop/editor/picker slots. Unknown `other` ids are rejected at load / not selectable.
 
 ### Mekanism (optional)
 - Gas entries require Mekanism as an **optional** dependency (reflection bridge).
@@ -253,6 +273,16 @@ Tanks behave like the item encapsulated slot: capacity is one shop unit (`amount
       "currency": "null_coin",
       "buy": 8.0,
       "sell": 4.0
+    },
+    {
+      "id": "rf_pack",
+      "in_category": "000_default",
+      "type": "other",
+      "other": "iska_utils:rf",
+      "amount": 10000,
+      "currency": "null_coin",
+      "buy": 5.0,
+      "sell": 2.5
     }
   ]
 }
@@ -330,7 +360,7 @@ The `item` field supports compound tags to specify items with custom properties.
 
 ## Reloading
 
-Reload: `/iska_utils_debug reload` (quick) or `/reload` (full). Also `/iska_utils_shop reload` for shop only.
+Reload: `/iska_lib_debug reload` (quick) or `/reload` (full). Also `/iska_utils_shop reload` for shop only.
 
 After using **`/iska_utils_shop edit`**, prefer a full **`/reload`** so the workspace files under `011_shop_edit_work_path` are applied like other datapack/KubeJS shop JSON. The editor autosaves files but does not reload the live shop by itself.
 

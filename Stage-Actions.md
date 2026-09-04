@@ -45,8 +45,8 @@ When a stage is added or removed, actions in this directory can run commands.
 
 ### Action fields
 
-- `id`: Unique identifier for this action (required). Used by `/iska_utils_stage action` command.
-- `onCall`: Can be triggered by `/iska_utils_stage action` command (default: true). Use false to only allow add/remove triggers.
+- `id`: Unique identifier for this action (required). Used by `/iska_lib_stage action` command.
+- `onCall`: Can be triggered by `/iska_lib_stage action` command (default: true). Use false to only allow add/remove triggers.
 - `onAdd`: Run when stage is added (default: true)
 - `onRemove`: Run when stage is removed (default: true)
 - `stages_logic`: AND, OR, DEF_AND, DEF_OR (same as command macros)
@@ -73,4 +73,4 @@ Same semantics as [Suspicious Delivery — Mod conditions](Suspicious-Delivery#m
 }
 ```
 
-Configurations are loaded at server startup. Reload: `/iska_utils_debug reload` (quick) or `/reload` (full).
+Configurations are loaded at server startup. Reload: `/iska_lib_debug reload` (quick) or `/reload` (full).

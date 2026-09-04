@@ -42,7 +42,7 @@ data/<namespace>/load/iska_utils_suspicious_delivery/
 
 Or a flat file under `data/<namespace>/load/` with `"type": "iska_utils:suspicious_delivery"` (routed by type).
 
-**Reload:** `/iska_utils_debug reload` or `/reload`.
+**Reload:** `/iska_lib_debug reload` or `/reload`.
 
 **Important:** Only **one** definition file is kept at runtime — the last matching file in datapack load order **replaces** the entire table (entries are **not** merged across files). Use a single file or namespace priority you control.
 

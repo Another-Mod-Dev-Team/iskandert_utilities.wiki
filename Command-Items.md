@@ -12,7 +12,7 @@ data/<namespace>/load/iska_utils_command_items/
 
 Or `data/<namespace>/load/<file>.json` with `"type": "iska_utils:command_item"`.
 
-**Reload:** `/iska_utils_debug reload` or `/reload`.  
+**Reload:** `/iska_lib_debug reload` or `/reload`.  
 **Defaults:** `/iska_utils_debug dump_default` writes example files (OP 2).
 
 ## Format
@@ -91,7 +91,7 @@ When using `stages_logic: "DEF_AND"` or `stages_logic: "DEF_OR"`, you can create
 ```json
 {
   "onTick": [
-    {"execute": "iska_utils_stage add player initialized true"}
+    {"execute": "iska_lib_stage add player initialized true"}
   ]
 }
 ```
@@ -214,7 +214,7 @@ Same format as [Suspicious Delivery](Suspicious-Delivery) messages:
   "do": [
     {
       "onTick": [
-        {"execute": "iska_utils_stage add world initialized true"},
+        {"execute": "iska_lib_stage add world initialized true"},
         {"execute": "say World initialized!"},
         {"item": "consume"}
       ]
@@ -243,4 +243,4 @@ Same format as [Suspicious Delivery](Suspicious-Delivery) messages:
 - Built-in defaults (e.g. `iska_utils-world_init`) ship in the mod jar; datapack files extend or override them.
 - Item ids use the form `iska_utils-<id>` in JSON (`id` field without namespace prefix in the file; the registry adds the mod prefix).
 - Set `overwritable: false` on generated defaults you edit by hand so dump/regeneration does not overwrite them.
-- For a full server reload including macros, use `/reload` or a macro that runs it; `/iska_utils_debug reload` reloads load-tree JSON (command items, stage actions, shop, structures, **Suspicious Delivery**, etc.) without restarting the server.
+- For a full server reload including macros, use `/reload` or a macro that runs it; `/iska_lib_debug reload` reloads load-tree JSON (command items, stage actions, shop, structures, **Suspicious Delivery**, etc.) without restarting the server.
