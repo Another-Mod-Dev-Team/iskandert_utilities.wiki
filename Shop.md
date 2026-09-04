@@ -4,6 +4,52 @@ Shop with team support, multiple currencies, categories and stages.
 
 Starting with version of Iskandert's Utilites 3.1.0.0.1 & Iskandert's Library 1.1.0.0.1, the iska_utils_debug/iska_utils_library hand command provides the exact, working syntax for cases involving NBT/CompoundTag for items.
 
+## Shop Editor (`/iska_utils_shop edit`)
+
+In-game GUI to edit the three shop JSON workspace files on the **server** (permission level 2).
+
+- **Command:** `/iska_utils_shop edit`
+- **Lock:** only one editor at a time; if busy, the command fails with the holder’s name (no lock steal)
+- **Config:** `011_shop_edit_work_path` (shop section), default `kubejs/data/iska_utils/load/iska_utils_shop` (relative to the game directory)
+- **Files (same names as jar defaults):**
+  - `default_currencies.json`
+  - `default_categories.json`
+  - `default_entries.json`
+- **Bootstrap:** if missing, the three files are copied from the mod’s jar defaults (`data/iska_utils/load/iska_utils_shop/`). Only if a jar resource is unavailable does the editor fall back to an empty array file.
+- **Load:** the editor reads only these three workspace files (not the merged runtime snapshot).
+- **Autosave:** every edit writes the corresponding JSON immediately.
+- **Apply live shop:** closing the editor shows a final screen reminding you to run **`/reload`**. Autosave writes the workspace files but does not reload the live shop by itself. (`/iska_utils_shop reload` alone is only a partial shop reload and is not the primary apply path.)
+
+The GUI is a single screen with sub-views (categories → entries, currencies, edit forms). Resource pickers cycle `id` / `id[components]` / `#tag` (items, fluids, and gases each use their own id/tag variants); JEI ghost slots work on category icons and entry resources; Convert turns a bucket/tank into fluid/gas. Renaming a category or currency id asks whether to propagate references, delete dangling entries, or ignore.
+
+## Commands
+
+### `/iska_utils_shop` (OP level 2)
+
+- `edit` — shop JSON editor
+- `reload` — reload shop configs from files
+- `info` — currency/category/entry counts
+- `balance` — current team balance
+- `team list` — list currencies
+- `team add|remove|set <currencyId> <amount> [team <name>|player <selector>]` — admin currency mutate
+- `team move <currencyId> <amount> <toTeam> [fromTeam]` — transfer between teams
+
+### `/iska_lib_team` (Iskandert's Library)
+
+Team membership/management (create, delete, rename, leader, assistant, invite, accept, leave, info, members, list, invitations). **Not** `iska_utils_team`. Currency admin is under `/iska_utils_shop team …`.
+
+## Player Shop / AutoShop browse filters
+
+Search row (left → right): **search bar** → **scope** (A/B/S/C) → **currency** → **visibility (H/S)**.
+
+| Button | Letters | Meaning |
+|--------|---------|---------|
+| Scope | A / B / S / C | All / Buyable / Sellable / Categories (categories list only) |
+| Currency | symbol or Any | Restrict to one currency |
+| Visibility | **S** (default) / **H** | **S** show all · **H** hide entries you can neither buy nor sell (blocked by stages, player-shop catalog-only fluids/gases, or AutoShop buy/sell limits such as tags) |
+
+Left-click cycles forward; right-click cycles backward (visibility toggles either way).
+
 ## Configuration Files
 
 The system uses three types of JSON files:
@@ -26,7 +72,8 @@ Defines available currencies in the shop system.
     {
       "id": "emerald",
       "name": "shop.currency.emerald",
-      "char_symbol": "💎"
+      "char_symbol": "💎",
+      "priority": 10
     }
   ]
 }
@@ -36,6 +83,7 @@ Defines available currencies in the shop system.
 - `id`: Unique identifier for the currency
 - `name`: Translation key for the currency name
 - `char_symbol`: Symbol displayed next to the name
+- `priority`: Display order (optional, default 0). Higher value = currency shown first in GUIs and cycle buttons.
 
 ### 2. shop_category.json - Categories
 Defines product categories in the shop.
@@ -121,14 +169,94 @@ Defines specific products available in the shop.
 **Fields:**
 - `id`: Unique identifier for the product
 - `in_category`: Category ID this product belongs to
-- `item`: Item ID (supports compound tags)
-- `item_count`: Number of items in the stack
+- `type`: Resource type (`item` | `fluid` | `gas`). Optional, default `item`. **Since 3.12.0.0.0**
+- `item`: Item ID / components / `#item_tag` when `type` is `item` (supports compound tags)
+- `fluid`: Fluid ID or `#fluid_tag` when `type` is `fluid`. **Since 3.12.0.0.0**
+- `gas`: Gas/chemical ID (no tags) when `type` is `gas`. **Since 3.12.0.0.0**
+- `amount`: Quantity (item count, fluid mB, or gas mB). Default 1. **Since 3.12.0.0.0**
+- `item_count`: Legacy alias for `amount` (still accepted)
 - `currency`: Currency ID for this product
 - `buy`: Price to buy the item
 - `sell`: Price to sell the item
 - `priority`: Display order within category (optional, default 0). Higher value = entry shown first.
 - `free`: If true, item can be bought at no cost even when buy is 0; Buy button is shown (optional, default false).
 - `stages`: Array of required stages (optional)
+
+## Since 3.12.0.0.0 — typed entries, tags, AutoShop fluid/gas
+
+### Entry types
+| `type` | Resource field | Tags `#` | Player Shop GUI | AutoShop |
+|--------|----------------|----------|-----------------|----------|
+| `item` (default) | `item` | Yes — **sell only** | Yes | Yes |
+| `fluid` | `fluid` | Yes — **sell only** | Hidden | Yes |
+| `gas` | `gas` | No | Hidden | Yes (requires Mekanism) |
+
+### Tags (`#namespace:path`)
+- Valid on `item` and `fluid` selectors only.
+- Tag entries cannot be bought (`buy` forced to `0`, `free` forced to `false`).
+- Selling matches any inventory stack / tank fluid that belongs to the tag.
+
+### `amount`
+Generic quantity replacing `item_count` for all types. `item_count` remains a legacy alias.
+
+### AutoShop fluid/gas tanks
+Tanks behave like the item encapsulated slot: capacity is one shop unit (`amount`). Auto-buy runs only when the tank is empty; if it already holds fluid/gas, no further purchase. Tooltip shows current amount only (not max capacity). Dump buttons empty tanks (content discarded). Gas dump is disabled for radioactive chemicals.
+
+### Mekanism (optional)
+- Gas entries require Mekanism as an **optional** dependency (reflection bridge).
+- On NeoForge **26.x**, gas support is disabled (`GAS_SUPPORT_ENABLED=false`) until Mekanism ships for that loader; gas entries are skipped at load and the gas bar is masked in the AutoShop GUI.
+- On **1.21.1**, gas is enabled when Mekanism is installed.
+
+### Examples (3.12.0.0.0+)
+
+```json
+{
+  "type": "iska_utils:shop_entry",
+  "overwritable": true,
+  "entries": [
+    {
+      "id": "copper_ingots_tag",
+      "in_category": "000_default",
+      "type": "item",
+      "item": "#c:ingots/copper",
+      "amount": 1,
+      "currency": "null_coin",
+      "buy": 0,
+      "sell": 2.0
+    },
+    {
+      "id": "water",
+      "in_category": "000_default",
+      "type": "fluid",
+      "fluid": "minecraft:water",
+      "amount": 1000,
+      "currency": "null_coin",
+      "buy": 5.0,
+      "sell": 2.0
+    },
+    {
+      "id": "lava_tag",
+      "in_category": "000_default",
+      "type": "fluid",
+      "fluid": "#minecraft:lava",
+      "amount": 1000,
+      "currency": "null_coin",
+      "buy": 0,
+      "sell": 3.0
+    },
+    {
+      "id": "oxygen",
+      "in_category": "000_default",
+      "type": "gas",
+      "gas": "mekanism:oxygen",
+      "amount": 1000,
+      "currency": "null_coin",
+      "buy": 8.0,
+      "sell": 4.0
+    }
+  ]
+}
+```
 
 ## Stages
 
@@ -203,6 +331,8 @@ The `item` field supports compound tags to specify items with custom properties.
 ## Reloading
 
 Reload: `/iska_utils_debug reload` (quick) or `/reload` (full). Also `/iska_utils_shop reload` for shop only.
+
+After using **`/iska_utils_shop edit`**, prefer a full **`/reload`** so the workspace files under `011_shop_edit_work_path` are applied like other datapack/KubeJS shop JSON. The editor autosaves files but does not reload the live shop by itself.
 
 ## Overwritable
 

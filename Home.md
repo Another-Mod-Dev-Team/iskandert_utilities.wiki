@@ -74,35 +74,40 @@
 - `reload` - Reloads all dynamic configs without a full `/reload`: command items, stage actions, stage items, shop, structures, factory recipes, **Suspicious Delivery** loot table, **Ancient Tablet** recipes, **Arcane Dictionary** trait pool. Requires OP level 2.
 - `dump_default` - Generates default configuration files for command items, potion plates and structure monouse items. These files show the internal defaults and can be edited to override them. Requires OP level 2.
 
-### `/iska_utils_shop reload|info|currencies|categories|entries|balance`
+### `/iska_utils_shop reload|info|balance|edit|team …`
+
+Requires OP level 2.
 
 - `reload` - Reloads all shop configurations from files
 - `info` - Shows general information about the shop system
-- `currencies` - Lists all available currencies
-- `categories` - Lists all available categories
-- `entries` - Lists all shop entries (optionally filtered by category)
 - `balance` - Shows the current team's balance
+- `edit` - Opens the in-game shop JSON editor (one editor at a time)
+- `team list` - Lists available shop currencies
+- `team add <currencyId> <amount> [team <name>|player <selector>]` - Adds currency (own team if no target)
+- `team remove <currencyId> <amount> [team <name>|player <selector>]` - Removes currency
+- `team set <currencyId> <amount> [team <name>|player <selector>]` - Sets currency balance
+- `team move <currencyId> <amount> <toTeam> [fromTeam]` - Moves currency between teams (from own team if `fromTeam` omitted; leader/assistant required)
 
-### `/iska_utils_team`
+### `/iska_lib_team`
 
-Team management commands for the shop system:
+Team management (from Iskandert's Library; not `iska_utils_team`):
 
 - `create <teamName>` - Creates a new team
 - `delete [teamName]` - Deletes own team or specified team (admin only)
 - `rename <newName> [teamName]` - Renames own team or specified team
-- `transfer <newLeader> [teamName]` - Transfers team leadership
-- `add <player> [teamName]` - Adds player to team (admin only)
-- `remove <player> [teamName]` - Removes player from team
-- `info [teamName]` - Shows team information
-- `list` - Lists all teams
-- `balance [teamName] [currencyId]` - Shows team balance
-- `addCurrency <currencyId> <amount> [team|player] [target]` - Adds currency to team (admin only)
-- `removeCurrency <currencyId> <amount> [team|player] [target]` - Removes currency from team (admin only)
-- `setCurrency <currencyId> <amount> [team|player] [target]` - Sets team currency balance (admin only)
+- `leader <newLeader> [teamName]` - Transfers team leadership
+- `assistant add|remove <player> [teamName]` - Manages team assistants
+- `assistant_list [teamName]` - Lists team assistants
 - `invite <player> [teamName]` - Invites player to team
+- `cancelInvite <player> [teamName]` - Cancels a pending invite
 - `accept <teamName>` - Accepts team invitation
 - `leave` - Leaves current team
-- `assistant add|remove|list <player> [teamName]` - Manages team assistants
+- `info [teamName]` - Shows team information
+- `members [teamName]` - Lists team members
+- `list` - Lists all teams
+- `invitations` - Lists your pending invitations
+
+Currency admin for teams is under `/iska_utils_shop team …` (see above), not under `/iska_lib_team`.
 
 ## Scripting
 
@@ -251,5 +256,5 @@ Detailed pages for developers:
 | Stage items | [Stage-Items](Stage-Items) |
 | Stage actions | [Stage-Actions](Stage-Actions) |
 | Potion plates | [Potion-Plates](Potion-Plates) |
-| Shop | [Shop](Shop) |
+| Shop | [Shop](Shop) | **3.12.0.0.0+** for typed entries / tags / AutoShop fluid·gas ([Shop](Shop#since-3120000--typed-entries-tags-autoshop-fluidgas)); older entry format still loads |
 | Structures | [Structure-System](Structure-System) |
