@@ -1,4 +1,4 @@
-# Shop Currencies (Iskandert's Library)
+# Currencies (Iskandert's Library)
 
 Team shop currencies are owned by **Iskandert's Library**. The catalog (ids, names, symbols) loads from datapack JSON; balances live on teams via Library (`/iska_lib_team currency …`).
 

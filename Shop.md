@@ -2,7 +2,7 @@
 
 Shop with team support, multiple currencies, categories and stages.
 
-**Currencies** (catalog, defaults, Library types): **[Shop Currencies](Shop-Currencies)**.
+**Currencies** (catalog, defaults, Library types): **[Currencies](Currencies)**.
 
 Starting with version of Iskandert's Utilites 3.1.0.0.1 & Iskandert's Library 1.1.0.0.1, the iska_utils_debug/iska_utils_library hand command provides the exact, working syntax for cases involving NBT/CompoundTag for items.
 
@@ -14,7 +14,7 @@ In-game GUI to edit the three shop JSON workspace files on the **server** (permi
 - **Lock:** only one editor at a time; if busy, the command fails with the holder’s name (no lock steal)
 - **Config:** `011_shop_edit_work_path` (shop section), default `kubejs/data/iska_utils/load/iska_utils_shop` (relative to the game directory)
 - **Files (same names as jar defaults):**
-  - `default_currencies.json` — see [Shop Currencies](Shop-Currencies) (Library-owned)
+  - `default_currencies.json` — see [Currencies](Currencies) (Library-owned)
   - `default_categories.json`
   - `default_entries.json`
 - **Bootstrap:** if missing, categories/entries are copied from Utils jar; currencies from Library jar (`data/iska_utils/load/iska_utils_shop/`). Only if a jar resource is unavailable does the editor fall back to an empty array file.
@@ -37,7 +37,7 @@ The GUI is a single screen with sub-views (categories → entries, currencies, e
 
 Team membership/management (create, delete, rename, leader, assistant, invite, accept, leave, info, members, list, invitations). **Not** `iska_utils_team`.
 
-Currency admin (OP level 2) — full docs: [Shop Currencies](Shop-Currencies):
+Currency admin (OP level 2) — full docs: [Currencies](Currencies):
 
 - `currency list`
 - `currency add|remove|set <currencyId> <amount> [team <name>|player <selector>]`
@@ -45,7 +45,7 @@ Currency admin (OP level 2) — full docs: [Shop Currencies](Shop-Currencies):
 
 ### FTB Quests (optional, Iskandert's Library 1.10+)
 
-When **FTB Quests** is installed, Library registers `iska_lib:iska_stage` and `iska_lib:iska_currency` (task + reward). Currency details: [Shop Currencies](Shop-Currencies).
+When **FTB Quests** is installed, Library registers `iska_lib:iska_stage` and `iska_lib:iska_currency` (task + reward). Currency details: [Currencies](Currencies).
 
 Quick datapack reload for Utils `load/**`: `/iska_lib_debug reload` (requires Utils wired).
 
@@ -65,7 +65,7 @@ Left-click cycles forward; right-click cycles backward (visibility toggles eithe
 
 The shop uses three JSON kinds under `load/iska_utils_shop/`:
 
-1. **Currencies** — owned by Library; see **[Shop Currencies](Shop-Currencies)** (`iska_lib:shop_currency`, aliases `iska_utils:shop_currency` / `shop_valute`).
+1. **Currencies** — owned by Library; see **[Currencies](Currencies)** (`iska_lib:shop_currency`, aliases `iska_utils:shop_currency` / `shop_valute`).
 2. **Categories** — Utilities (`iska_utils:shop_category`).
 3. **Entries** — Utilities (`iska_utils:shop_entry`).
 
