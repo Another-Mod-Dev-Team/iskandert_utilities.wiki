@@ -20,7 +20,7 @@ In-game GUI to edit the three shop JSON workspace files on the **server** (permi
 - **Autosave:** every edit writes the corresponding JSON immediately.
 - **Apply live shop:** closing the editor shows a final screen reminding you to run **`/reload`**. Autosave writes the workspace files but does not reload the live shop by itself. (`/iska_utils_shop reload` alone is only a partial shop reload and is not the primary apply path.)
 
-The GUI is a single screen with sub-views (categories → entries, currencies, edit forms). Resource pickers cycle `id` / `id[components]` / `#tag` (items, fluids, and gases each use their own id/tag variants); JEI ghost slots work on category icons and entry resources; Convert turns a bucket/tank into fluid/gas. Renaming a category or currency id asks whether to propagate references, delete dangling entries, or ignore. Entry rows show quantity as small text under the name (items, fluids mB, gases mB, RF).
+The GUI is a single screen with sub-views (categories → entries, currencies, edit forms). Resource pickers cycle `id` / `id[components]` / `#tag` (items, fluids, and gases each use their own id/tag variants); JEI ghost slots work on category icons and entry resources; Convert turns a bucket/tank into fluid/gas. Renaming a category or currency id asks whether to propagate references, delete dangling entries, or ignore.
 
 ## Commands
 
