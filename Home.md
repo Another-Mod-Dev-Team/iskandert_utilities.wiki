@@ -11,7 +11,7 @@
 | **26.1.2** | Always — core systems use **Iskandert's Library** |
 | **1.21.1** | From **Iskandert's Utilities 3.6.0.0.0** onwards (install **both** mods on 1.21.1 for current releases) |
 
-**Some features may not strictly require Iskandert's Utilities** (Iskandert's Library alone is enough for part of the stack); **installing both mods is still recommended**. Datapack `type` values and JSON syntax always remain **`iska_utils:XXX`** (not renamed to `iska_lib:*`). On **26.1.2**, several commands were renamed to **`iska_lib_*`** (for example `/iska_lib_stage`) but behave the same way.
+**Some features may not strictly require Iskandert's Utilities** (Iskandert's Library alone is enough for part of the stack); **installing both mods is still recommended**. Most datapack `type` values stay **`iska_utils:XXX`**. Exception: shop currencies use canonical **`iska_lib:shop_currency`** (aliases `iska_utils:shop_currency` / `shop_valute` still work — see [Shop Currencies](Shop-Currencies)). On **26.1.2**, several commands were renamed to **`iska_lib_*`** (for example `/iska_lib_stage`) but behave the same way.
 
 **FTB Teams (optional):** Shop team sync with FTB Teams runs only if the **`ftbteams`** mod is installed. FTB Library alone is not enough. If `ftbteams` is absent, internal shop teams still work.
 
@@ -25,6 +25,7 @@
 4. [Internal Stages](#internal-stages)
 5. [Advanced Features](#advanced-features)
 6. [Overridable Content](#overridable-content)
+7. [Shop Currencies](Shop-Currencies) (Library)
 
 ## Commands Added by the Mod
 
@@ -109,7 +110,7 @@ Team management (from Iskandert's Library; not `iska_utils_team`):
 
 ### FTB Quests (Library 1.10+)
 
-Optional types `iska_lib:iska_stage` and `iska_lib:iska_currency` (task + reward). See Shop wiki section.
+Optional types `iska_lib:iska_stage` and `iska_lib:iska_currency` (task + reward). See [Shop Currencies](Shop-Currencies) and [Shop](Shop).
 
 ## Scripting
 
@@ -155,8 +156,9 @@ Files are identified by their `type` parameter:
   * Location: `data/<namespace>/load/iska_utils_arcane_dictionary/`
   * Documentation: [Arcane-Dictionary](Arcane-Dictionary)
 
-- `iska_utils:shop_currency` / `iska_lib:shop_currency` - Shop currencies (both types accepted). Built-in `null_coin` is in Library at `data/iska_utils/load/iska_utils_shop/` (same path; Library jar contributes Utils-namespace data).
-  * Location: `data/<namespace>/load/iska_utils_shop/` (see [Shop](Shop))
+- `iska_lib:shop_currency` - Shop currencies (**Library**; canonical type). Aliases: `iska_utils:shop_currency`, `iska_utils:shop_valute`.
+  * Location: `data/<namespace>/load/iska_utils_shop/`
+  * Documentation: [Shop-Currencies](Shop-Currencies)
 
 - `iska_utils:shop_category` - For declaring categories to organize shop entries.
   * Location: `data/<namespace>/load/…` (see [Shop](Shop))

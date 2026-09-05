@@ -2,6 +2,8 @@
 
 Shop with team support, multiple currencies, categories and stages.
 
+**Currencies** (catalog, defaults, Library types): **[Shop Currencies](Shop-Currencies)**.
+
 Starting with version of Iskandert's Utilites 3.1.0.0.1 & Iskandert's Library 1.1.0.0.1, the iska_utils_debug/iska_utils_library hand command provides the exact, working syntax for cases involving NBT/CompoundTag for items.
 
 ## Shop Editor (`/iska_utils_shop edit`)
@@ -12,10 +14,10 @@ In-game GUI to edit the three shop JSON workspace files on the **server** (permi
 - **Lock:** only one editor at a time; if busy, the command fails with the holder’s name (no lock steal)
 - **Config:** `011_shop_edit_work_path` (shop section), default `kubejs/data/iska_utils/load/iska_utils_shop` (relative to the game directory)
 - **Files (same names as jar defaults):**
-  - `default_currencies.json`
+  - `default_currencies.json` — see [Shop Currencies](Shop-Currencies) (Library-owned)
   - `default_categories.json`
   - `default_entries.json`
-- **Bootstrap:** if missing, categories/entries are copied from Utils jar; currencies from Library jar at the same path `data/iska_utils/load/iska_utils_shop/`. Only if a jar resource is unavailable does the editor fall back to an empty array file.
+- **Bootstrap:** if missing, categories/entries are copied from Utils jar; currencies from Library jar (`data/iska_utils/load/iska_utils_shop/`). Only if a jar resource is unavailable does the editor fall back to an empty array file.
 - **Load:** the editor reads only these three workspace files (not the merged runtime snapshot).
 - **Autosave:** every edit writes the corresponding JSON immediately.
 - **Apply live shop:** closing the editor shows a final screen reminding you to run **`/reload`**. Autosave writes the workspace files but does not reload the live shop by itself. (`/iska_utils_shop reload` alone is only a partial shop reload and is not the primary apply path.)
@@ -35,7 +37,7 @@ The GUI is a single screen with sub-views (categories → entries, currencies, e
 
 Team membership/management (create, delete, rename, leader, assistant, invite, accept, leave, info, members, list, invitations). **Not** `iska_utils_team`.
 
-Currency admin (OP level 2):
+Currency admin (OP level 2) — full docs: [Shop Currencies](Shop-Currencies):
 
 - `currency list`
 - `currency add|remove|set <currencyId> <amount> [team <name>|player <selector>]`
@@ -43,16 +45,10 @@ Currency admin (OP level 2):
 
 ### FTB Quests (optional, Iskandert's Library 1.10+)
 
-When **FTB Quests** is installed, Library registers:
-
-| Type ID | Role |
-|---------|------|
-| `iska_lib:iska_stage` | Task / reward — Iska stages (`player` / `world` / `team` scope; reward can `remove`) |
-| `iska_lib:iska_currency` | Task / reward — team shop currency balance (task checks ≥ amount; reward add/remove) |
-
-Default icons: FTB `CONTROLLER` for stages; `iska_lib` `null_coin` texture for currencies.
+When **FTB Quests** is installed, Library registers `iska_lib:iska_stage` and `iska_lib:iska_currency` (task + reward). Currency details: [Shop Currencies](Shop-Currencies).
 
 Quick datapack reload for Utils `load/**`: `/iska_lib_debug reload` (requires Utils wired).
+
 ## Player Shop / AutoShop browse filters
 
 Search row (left → right): **search bar** → **scope** (A/B/S/C) → **currency** → **visibility (H/S)**.
@@ -67,42 +63,13 @@ Left-click cycles forward; right-click cycles backward (visibility toggles eithe
 
 ## Configuration Files
 
-The system uses three types of JSON files:
+The shop uses three JSON kinds under `load/iska_utils_shop/`:
 
-### 1. shop_currency.json - Currencies
-Defines available currencies in the shop system.
+1. **Currencies** — owned by Library; see **[Shop Currencies](Shop-Currencies)** (`iska_lib:shop_currency`, aliases `iska_utils:shop_currency` / `shop_valute`).
+2. **Categories** — Utilities (`iska_utils:shop_category`).
+3. **Entries** — Utilities (`iska_utils:shop_entry`).
 
-Built-in `null_coin` ships in **Iskandert Library** at the same path as before: `data/iska_utils/load/iska_utils_shop/default_currencies.json` (Library jar may contribute Utils-namespace data). Types `iska_utils:shop_currency` and `iska_lib:shop_currency` are both accepted (legacy `iska_utils:shop_valute` too).
-
-### Note: before version 3.1.0.0.0, type they didn't have the prefix iska_utils
-
-```json
-{
-  "type": "iska_utils:shop_currency",
-  "overwritable": true,
-  "currencies": [
-    {
-      "id": "null_coin",
-      "name": "shop.currency.null_coin",
-      "char_symbol": "∅"
-    },
-    {
-      "id": "emerald",
-      "name": "shop.currency.emerald",
-      "char_symbol": "💎",
-      "priority": 10
-    }
-  ]
-}
-```
-
-**Fields:**
-- `id`: Unique identifier for the currency
-- `name`: Translation key for the currency name
-- `char_symbol`: Symbol displayed next to the name
-- `priority`: Display order (optional, default 0). Higher value = currency shown first in GUIs and cycle buttons.
-
-### 2. shop_category.json - Categories
+### 1. shop_category.json - Categories
 Defines product categories in the shop.
 
 ```json
@@ -142,7 +109,7 @@ Defines product categories in the shop.
 - `item`: Item ID used as icon for the category
 - `priority`: Display order (optional, default 0). Higher value = category shown first.
 
-### 3. shop_entry.json - Shop Products
+### 2. shop_entry.json - Shop Products
 Defines specific products available in the shop.
 
 
