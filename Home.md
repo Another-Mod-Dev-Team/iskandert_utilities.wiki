@@ -155,8 +155,8 @@ Files are identified by their `type` parameter:
   * Location: `data/<namespace>/load/iska_utils_arcane_dictionary/`
   * Documentation: [Arcane-Dictionary](Arcane-Dictionary)
 
-- `iska_utils:shop_currency` - For declaring custom currencies for the shop system.
-  * Location: `data/<namespace>/load/…` (see [Shop](Shop))
+- `iska_utils:shop_currency` / `iska_lib:shop_currency` - Shop currencies (both types accepted). Built-in `null_coin` is in Library at `data/iska_utils/load/iska_utils_shop/` (same path; Library jar contributes Utils-namespace data).
+  * Location: `data/<namespace>/load/iska_utils_shop/` (see [Shop](Shop))
 
 - `iska_utils:shop_category` - For declaring categories to organize shop entries.
   * Location: `data/<namespace>/load/…` (see [Shop](Shop))

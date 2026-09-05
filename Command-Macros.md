@@ -268,12 +268,9 @@ With `DEF_OR` logic, ANY ONE of the specified conditions must be met.
   - If a file has `overwritable: true` or no overwritable field, its macros can be overwritten by later files
   - Files are processed in alphabetical order
 
-## Default Commands Macro
+## Adding Macros
 
-The mod automatically generates a file called `default_commands_macro.json` with some example macros.
-- This file has `overwritable: true` by default, which means it will be regenerated on each start
-- If you want to keep your changes to this file, set `overwritable: false`
-- Best practice: Instead of editing the default file, create your own files with custom macros
+Place your own JSON files under `data/<namespace>/load/iska_utils_macros/` (for example via KubeJS). The jar no longer ships example macros.
 
 ## Example Use Cases
 

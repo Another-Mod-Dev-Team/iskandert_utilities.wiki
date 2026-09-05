@@ -13,7 +13,7 @@ data/<namespace>/load/iska_utils_command_items/
 Or `data/<namespace>/load/<file>.json` with `"type": "iska_utils:command_item"`.
 
 **Reload:** `/iska_lib_debug reload` or `/reload`.  
-**Defaults:** `/iska_utils_debug dump_default` writes example files (OP 2).
+The jar no longer ships example command items; add your own JSON under the path above.
 
 ## Format
 

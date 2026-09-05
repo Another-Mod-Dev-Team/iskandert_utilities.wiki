@@ -31,8 +31,8 @@ Or `data/<namespace>/load/<file>.json` with the correct `"type"` (routed like ot
 
 | Value | Behaviour |
 |-------|-----------|
-| `"overwritable": true` | May be replaced when running `/iska_utils_debug dump_default` |
-| `"overwritable": false` | Protected from dump overwrite — use for pack content |
+| `"overwritable": true` | Later packs / reloads may replace this definition when merging the same id |
+| `"overwritable": false` | Protected from overwrite — use for pack content you want to keep |
 
 ---
 

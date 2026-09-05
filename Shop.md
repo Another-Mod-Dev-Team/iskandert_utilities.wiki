@@ -15,12 +15,12 @@ In-game GUI to edit the three shop JSON workspace files on the **server** (permi
   - `default_currencies.json`
   - `default_categories.json`
   - `default_entries.json`
-- **Bootstrap:** if missing, the three files are copied from the mod’s jar defaults (`data/iska_utils/load/iska_utils_shop/`). Only if a jar resource is unavailable does the editor fall back to an empty array file.
+- **Bootstrap:** if missing, categories/entries are copied from Utils jar; currencies from Library jar at the same path `data/iska_utils/load/iska_utils_shop/`. Only if a jar resource is unavailable does the editor fall back to an empty array file.
 - **Load:** the editor reads only these three workspace files (not the merged runtime snapshot).
 - **Autosave:** every edit writes the corresponding JSON immediately.
 - **Apply live shop:** closing the editor shows a final screen reminding you to run **`/reload`**. Autosave writes the workspace files but does not reload the live shop by itself. (`/iska_utils_shop reload` alone is only a partial shop reload and is not the primary apply path.)
 
-The GUI is a single screen with sub-views (categories → entries, currencies, edit forms). Resource pickers cycle `id` / `id[components]` / `#tag` (items, fluids, and gases each use their own id/tag variants); JEI ghost slots work on category icons and entry resources; Convert turns a bucket/tank into fluid/gas. Renaming a category or currency id asks whether to propagate references, delete dangling entries, or ignore.
+The GUI is a single screen with sub-views (categories → entries, currencies, edit forms). Resource pickers cycle `id` / `id[components]` / `#tag` (items, fluids, and gases each use their own id/tag variants); JEI ghost slots work on category icons and entry resources; Convert turns a bucket/tank into fluid/gas. Renaming a category or currency id asks whether to propagate references, delete dangling entries, or ignore. Entry rows show quantity as small text under the name (items, fluids mB, gases mB, RF).
 
 ## Commands
 
@@ -71,6 +71,8 @@ The system uses three types of JSON files:
 
 ### 1. shop_currency.json - Currencies
 Defines available currencies in the shop system.
+
+Built-in `null_coin` ships in **Iskandert Library** at the same path as before: `data/iska_utils/load/iska_utils_shop/default_currencies.json` (Library jar may contribute Utils-namespace data). Types `iska_utils:shop_currency` and `iska_lib:shop_currency` are both accepted (legacy `iska_utils:shop_valute` too).
 
 ### Note: before version 3.1.0.0.0, type they didn't have the prefix iska_utils
 

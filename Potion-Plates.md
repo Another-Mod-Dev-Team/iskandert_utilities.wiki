@@ -128,7 +128,6 @@ For multiple tooltip lines (e.g., `tooltip_lines: 2`), add both keys:
 ## Default Plates
 
 Default plates (poison, weakness, slowness, damage, improved_damage, lethal_damage, fire, freeze) are registered internally and always available.
-To see the internal defaults as JSON files, run: `/iska_utils_debug dump_default`
 Configuration files in this directory override the internal defaults.
 
 Changes require a game restart to apply.
