@@ -153,19 +153,20 @@ Defines specific products available in the shop.
 **Fields:**
 - `id`: Unique identifier for the product
 - `in_category`: Category ID this product belongs to
-- `type`: Namespaced entry type id. Canonical values: `iska_utils:item` | `iska_utils:fluid` | `iska_utils:gas` | `iska_utils:rf` | `iska_utils:command` | `iska_utils:stage`. Optional; blank or bare legacy `item` → `iska_utils:item`. **Since 3.12.0.0.0** (extensible via addon type handlers)
+- `type`: Namespaced entry type id. Canonical values: `iska_utils:item` | `iska_utils:fluid` | `iska_utils:gas` | `iska_utils:rf` | `iska_utils:command` | `iska_utils:stage` | `iska_utils:currency`. Optional; blank or bare legacy `item` → `iska_utils:item`. **Since 3.12.0.0.0** (extensible via addon type handlers)
 - `item`: Item ID / components / `#item_tag` when type is `iska_utils:item`
 - `fluid`: Fluid ID or `#fluid_tag` when type is `iska_utils:fluid`
 - `gas`: Gas/chemical ID (no tags) when type is `iska_utils:gas`
-- `display`: Lang key for the entry label when type is `iska_utils:command` or `iska_utils:stage` (required). Optional for `iska_utils:rf` (falls back to the RF/FE label).
-- `icon`: Optional file stem under `assets/iska_utils/textures/gui/icons/` (e.g. `command_icon`, `stage_icon`, `rf_icon`, `null_coin`). Omitted = type default. Every PNG in that merged folder is listed (Utils + Library + KubeJS under the same `iska_utils` path).
+- `display`: Lang key for the entry label when type is `iska_utils:command` or `iska_utils:stage` (required). Optional for `iska_utils:rf` and `iska_utils:currency` (currency falls back to `Convert %s into %s`).
+- `icon`: Optional file stem under `assets/iska_utils/textures/gui/icons/` (e.g. `command_icon`, `stage_icon`, `rf_icon`, `currency_icon`). Omitted = type default. Shop icon cycle lists every PNG under the Utils `iska_utils` folder (Utils + KubeJS). Shared Library icons live under `assets/iska_lib/textures/gui/icons/` (e.g. FTB Quests uses `iska_lib:.../currency_icon.png`).
 - `commands`: String array of server commands (player-bound, including `@s`) when type is `iska_utils:command`
 - `stage`: Stage reward object array granted on buy when type is `iska_utils:stage`. Each object uses `stage`, `stage_type` (`player`, `world`, or `team`) and `is` (add when true, remove when false). Legacy string values are still read as player-stage grants.
-- `amount`: Quantity (item count, fluid/gas mB, or RF). Default 1. Not used for command/stage.
+- `amount`: Quantity (item count, fluid/gas mB, RF, or destination currency units for convert). Default 1. Not used for command/stage.
 - `item_count`: Legacy alias for `amount` (still accepted)
-- `currency`: Currency ID for this product
-- `buy`: Price to buy. Command/stage entries support normal prices and `free`, but execute their payload only once per click.
-- `sell`: Price to sell (ignored / forced 0 for command/stage)
+- `currency`: Currency ID paid for this product (source currency for `iska_utils:currency`)
+- `target_currency`: Destination currency ID when type is `iska_utils:currency`
+- `buy`: Price to buy (source units paid for convert). Command/stage entries support normal prices and `free`, but execute their payload only once per click. Convert scales with Ctrl/Shift quantity.
+- `sell`: Price to sell (ignored / forced 0 for command/stage/currency)
 - `priority`: Display order within category (optional, default 0). Higher value = entry shown first.
 - `free`: If true, can be bought at no cost even when buy is 0 (optional, default false).
 - `stages`: Array of required stage **gates** (optional; not the same as type `iska_utils:stage`)
@@ -213,6 +214,7 @@ The entry editor's **Rules** button opens one hub with **Stages Rules** (trade g
 | `iska_utils:rf` | `RF/FE` | optional `display` + `icon` | No | Catalog only | Yes |
 | `iska_utils:command` | `COMMAND` | `display` + `commands[]` | No | **Buy only** (runs commands server-side) | No |
 | `iska_utils:stage` | `STAGE` | `display` + `stage[]` reward objects | No | **Buy only** (set/clear world/player/team stages) | No |
+| `iska_utils:currency` | `CURRENCY` | optional `display` + `icon`; pay `buy` of `currency`, get `amount` of `target_currency` | No | **Buy only** (team currency convert) | No |
 
 **Legacy:** only bare `item` (or omitted `type`) is accepted as an alias for `iska_utils:item` (pre-typed packs). Short `fluid` / `gas` / `other` are **not** accepted.
 
@@ -230,7 +232,15 @@ Generic quantity replacing `item_count` for amount-using types. `item_count` rem
 Tanks behave like the item encapsulated slot: capacity is one shop unit (`amount`). Auto-buy runs only when the tank is empty; if it already holds fluid/gas, no further purchase. Tooltip shows current amount only (not max capacity). Dump buttons empty tanks (content discarded). Gas dump is disabled for radioactive chemicals.
 
 ### AutoShop RF energy
-When an `iska_utils:rf` entry is selected, the RF buffer capacity equals `amount`. Buy only when the buffer is empty (fills `amount` RF); sell when stored ≥ `amount` (extracts `amount`). Energy bar is under the close (X) button (8×32, like other machines); hover shows red `stored / capacity RF`. Default icon: `textures/gui/icons/rf_icon.png` (Utils ships it; Library may also provide shared icons under the same path). Optional `display` / `icon` work like command/stage in the editor (Display field + icon cycle; list button shows the translated name when `display` is set).
+When an `iska_utils:rf` entry is selected, the RF buffer capacity equals `amount`. Buy only when the buffer is empty (fills `amount` RF); sell when stored ≥ `amount` (extracts `amount`). Energy bar is under the close (X) button (8×32, like other machines); hover shows red `stored / capacity RF`. Default icon: `iska_utils:textures/gui/icons/rf_icon.png` (Utils). Library also ships `iska_lib:textures/gui/icons/rf_icon.png` for shared/lib UI. Optional `display` / `icon` work like command/stage in the editor (Display field + icon cycle; list button shows the translated name when `display` is set).
+
+### Currency convert (`iska_utils:currency`)
+- Debits `buy` units of `currency` (source) and credits `amount` units of `target_currency` (destination) to the buyer's shop team.
+- Buy-only; `sell` forced to `0`. Ctrl/Shift quantity scales both sides.
+- Optional `display`; if omitted, default name is `Convert %s into %s` using translated currency names.
+- Default icon stem: `currency_icon` (`iska_utils` for shop cycle; Library FTB Quests uses `iska_lib:textures/gui/icons/currency_icon.png`).
+- Not selectable in AutoShop.
+- Editor: Display + icon cycle; compact **From** / **To** currency buttons; **Pay** (`buy`) / **Get** (`amount`) / priority; Free + Rules.
 
 ### Command / stage purchases
 - Normal `buy` and `free` fields apply. Clicking Buy runs the **entire** `commands` / `stage` list once; Ctrl/Shift multipliers do not scale the payload or price.
@@ -241,10 +251,10 @@ When an `iska_utils:rf` entry is selected, the RF buffer capacity equals `amount
   - **Display** field is the lang key only (no live preview beside it)
   - The **entries list** button shows the **translated** display name
   - Next to Display, an **icon cycle** button (icon drawn on the button itself) cycles every PNG in `assets/iska_utils/textures/gui/icons/`:
-    - Utils ships `command_icon` / `stage_icon` / `rf_icon`
-    - Library may also ship shared icons such as `null_coin` under the same `iska_utils` path
-    - KubeJS can add more PNGs under that same folder
-  - RF entries use the same Display (optional) + icon cycle UI; they keep amount/buy/sell and have no Result list
+    - Utils ships `command_icon` / `stage_icon` / `rf_icon` / `currency_icon`
+    - Library shared icons live under `assets/iska_lib/textures/gui/icons/` (`currency_icon`, `rf_icon`) — not duplicated under `iska_utils`
+    - KubeJS can add more PNGs under the Utils `iska_utils` icons folder
+  - RF / currency entries use Display (optional) + icon cycle; RF keeps amount/buy/sell; currency uses From/To + Pay/Get; neither has a Result list
   - **Result (N)** opens the command list or stage-reward editor (command/stage only)
 
 ### AutoShop trade-limit identity
@@ -326,6 +336,17 @@ Currency list shows **compact** balances (K/M/B…). Hovering a currency line sh
       "currency": "null_coin",
       "buy": 1.0,
       "sell": 0
+    },
+    {
+      "id": "convert_null_to_gem",
+      "in_category": "000_default",
+      "type": "iska_utils:currency",
+      "icon": "currency_icon",
+      "currency": "null_coin",
+      "buy": 10,
+      "target_currency": "gem_coin",
+      "amount": 1,
+      "priority": 0
     },
     {
       "id": "unlock_vip",
