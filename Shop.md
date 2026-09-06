@@ -153,29 +153,70 @@ Defines specific products available in the shop.
 **Fields:**
 - `id`: Unique identifier for the product
 - `in_category`: Category ID this product belongs to
-- `type`: Resource type (`item` | `fluid` | `gas` | `other`). Optional, default `item`. **Since 3.12.0.0.0**
-- `item`: Item ID / components / `#item_tag` when `type` is `item` (supports compound tags)
-- `fluid`: Fluid ID or `#fluid_tag` when `type` is `fluid`. **Since 3.12.0.0.0**
-- `gas`: Gas/chemical ID (no tags) when `type` is `gas`. **Since 3.12.0.0.0**
-- `other`: Other resource ID (e.g. `iska_utils:rf`) when `type` is `other`. No tags. **Since 3.12.0.0.0**
-- `amount`: Quantity (item count, fluid/gas mB, or RF). Default 1. **Since 3.12.0.0.0**
+- `type`: Namespaced entry type id. Canonical values: `iska_utils:item` | `iska_utils:fluid` | `iska_utils:gas` | `iska_utils:rf` | `iska_utils:command` | `iska_utils:stage`. Optional; blank or bare legacy `item` → `iska_utils:item`. **Since 3.12.0.0.0** (extensible via addon type handlers)
+- `item`: Item ID / components / `#item_tag` when type is `iska_utils:item`
+- `fluid`: Fluid ID or `#fluid_tag` when type is `iska_utils:fluid`
+- `gas`: Gas/chemical ID (no tags) when type is `iska_utils:gas`
+- `display`: Lang key for the entry label when type is `iska_utils:command` or `iska_utils:stage` (editor field label: **Display**)
+- `icon`: Optional file stem under `assets/iska_utils/textures/gui/icons/` (e.g. `command_icon`, `null_coin`, `rf_icon`). Omitted = type default (`command_icon` / `stage_icon`). Every PNG in that merged folder is listed (Utils + Library + KubeJS under the same `iska_utils` path).
+- `commands`: String array of server commands (player-bound, including `@s`) when type is `iska_utils:command`
+- `stage`: Stage reward object array granted on buy when type is `iska_utils:stage`. Each object uses `stage`, `stage_type` (`player`, `world`, or `team`) and `is` (add when true, remove when false). Legacy string values are still read as player-stage grants.
+- `amount`: Quantity (item count, fluid/gas mB, or RF). Default 1. Not used for command/stage.
 - `item_count`: Legacy alias for `amount` (still accepted)
 - `currency`: Currency ID for this product
-- `buy`: Price to buy the item
-- `sell`: Price to sell the item
+- `buy`: Price to buy. Command/stage entries support normal prices and `free`, but execute their payload only once per click.
+- `sell`: Price to sell (ignored / forced 0 for command/stage)
 - `priority`: Display order within category (optional, default 0). Higher value = entry shown first.
-- `free`: If true, item can be bought at no cost even when buy is 0; Buy button is shown (optional, default false).
-- `stages`: Array of required stages (optional)
+- `free`: If true, can be bought at no cost even when buy is 0 (optional, default false).
+- `stages`: Array of required stage **gates** (optional; not the same as type `iska_utils:stage`)
+- `repeatable`: Optional side-specific trade-limit rules: `{ "buy": {...}, "sell": {...} }`. Defaults to unlimited trades when omitted. Legacy flat objects are read as buy-only rules.
 
-## Since 3.12.0.0.0 — typed entries, tags, AutoShop fluid/gas/RF
+### Rules editor
 
-### Entry types
-| `type` | Resource field | Tags `#` | Player Shop GUI | AutoShop |
-|--------|----------------|----------|-----------------|----------|
-| `item` (default) | `item` | Yes — **sell only** | Yes (buy/sell) | Yes |
-| `fluid` | `fluid` | Yes — **sell only** | Catalog only (shown; not buy/sell — use AutoShop) | Yes |
-| `gas` | `gas` | No | Catalog only (shown if Mekanism; not buy/sell — use AutoShop) | Yes (requires Mekanism) |
-| `other` | `other` | No | Catalog only (shown; not buy/sell — use AutoShop) | Yes (registered ids only; first: `iska_utils:rf`) |
+The entry editor's **Rules** button opens one hub with **Stages Rules** (trade gates), **Repeatable Buy**, and **Repeatable Sell**. Gate rows are labelled `is true type:id` / `is false type:id`; stage reward rows are labelled `add type:id` / `remove type:id`. Stage entries expose a separate **Result** button whose rows are stage reward objects; command entries use Result for their command list.
+
+### Repeatable purchase limits
+
+```json
+"repeatable": {
+  "buy": {
+    "scope": "player",
+    "when": "weekly",
+    "reset_time": "06:00",
+    "reset_day": 1,
+    "count": 3
+  },
+  "sell": {
+    "scope": "team",
+    "when": "daily",
+    "count": 16
+  }
+}
+```
+
+- `scope`: `team` (default), `player`, or `all`
+- `when`: `always` (default = no limit / unlimited), `daily`, `weekly`, `monthly`, `yearly`, or `only` (lifetime limit)
+- `reset_time`: Server timezone (`ZoneId.systemDefault()`) `HH:mm` period boundary
+- `reset_day`: Monday=1 through Sunday=7 for weekly; day of month for monthly/yearly
+- `reset_month`: Month 1–12 for yearly
+- `count`: Maximum successful trade units on that side in the period (default 1; ignored when `when` is `always`)
+- Omitted fields use defaults; a fully default `repeatable` object is omitted from saved JSON.
+
+## Since 3.12.0.0.0 — typed entries, tags, AutoShop fluid/gas/RF, command/stage
+
+### Entry types (canonical)
+| `type` | Editor label | Resource / payload | Tags `#` | Player Shop GUI | AutoShop |
+|--------|--------------|-------------------|----------|-----------------|----------|
+| `iska_utils:item` | `ITEM` | `item` | Yes — **sell only** | Yes (buy/sell) | Yes |
+| `iska_utils:fluid` | `FLUID` | `fluid` | Yes — **sell only** | Catalog only (trade via AutoShop) | Yes |
+| `iska_utils:gas` | `GAS` | `gas` | No | Catalog only (Mekanism) | Yes (Mekanism) |
+| `iska_utils:rf` | `RF/FE` | *(none — type is the resource)* | No | Catalog only | Yes |
+| `iska_utils:command` | `COMMAND` | `display` + `commands[]` | No | **Buy only** (runs commands server-side) | No |
+| `iska_utils:stage` | `STAGE` | `display` + `stage[]` reward objects | No | **Buy only** (set/clear world/player/team stages) | No |
+
+**Legacy:** only bare `item` (or omitted `type`) is accepted as an alias for `iska_utils:item` (pre-typed packs). Short `fluid` / `gas` / `other` are **not** accepted.
+
+**Extensibility:** addons register new type ids via `ShopEntryTypeRegistry` (handler supplies `editorLabel()`, validation, icons, buy/sell, editor hints) without mixins.
 
 ### Tags (`#namespace:path`)
 - Valid on `item` and `fluid` selectors only.
@@ -183,13 +224,33 @@ Defines specific products available in the shop.
 - Selling matches any inventory stack / tank fluid that belongs to the tag.
 
 ### `amount`
-Generic quantity replacing `item_count` for all types. `item_count` remains a legacy alias. For `other` / RF, `amount` is RF per trade and AutoShop buffer capacity.
+Generic quantity replacing `item_count` for amount-using types. `item_count` remains a legacy alias. For `iska_utils:rf`, `amount` is RF per trade and AutoShop buffer capacity. Command/stage entries do not use `amount`.
 
 ### AutoShop fluid/gas tanks
 Tanks behave like the item encapsulated slot: capacity is one shop unit (`amount`). Auto-buy runs only when the tank is empty; if it already holds fluid/gas, no further purchase. Tooltip shows current amount only (not max capacity). Dump buttons empty tanks (content discarded). Gas dump is disabled for radioactive chemicals.
 
 ### AutoShop RF energy
-When an `other` entry with `iska_utils:rf` is selected, the RF buffer capacity equals `amount`. Buy only when the buffer is empty (fills `amount` RF); sell when stored ≥ `amount` (extracts `amount`). Energy bar is under the close (X) button (8×32, like other machines); hover shows red `stored / capacity RF`. The custom RF icon is only for shop/editor/picker slots. Unknown `other` ids are rejected at load / not selectable.
+When an `iska_utils:rf` entry is selected, the RF buffer capacity equals `amount`. Buy only when the buffer is empty (fills `amount` RF); sell when stored ≥ `amount` (extracts `amount`). Energy bar is under the close (X) button (8×32, like other machines); hover shows red `stored / capacity RF`. Icon: `textures/gui/icons/rf_icon.png` (provided by Iskandert Library under the `iska_utils` namespace).
+
+### Command / stage purchases
+- Normal `buy` and `free` fields apply. Clicking Buy runs the **entire** `commands` / `stage` list once; Ctrl/Shift multipliers do not scale the payload or price.
+- Effects run server-side: commands use a player-bound source; stage rewards apply `stage` / `stage_type` / `is` via `StageRegistry` (world, player, or the buyer's shop team).
+- Not selectable in AutoShop.
+- Editor:
+  - Type button shows `COMMAND` / `STAGE`
+  - **Display** field is the lang key only (no live preview beside it)
+  - The **entries list** button shows the **translated** display name
+  - Next to Display, an **icon cycle** button (icon drawn on the button itself) cycles every PNG in `assets/iska_utils/textures/gui/icons/`:
+    - Utils ships `command_icon` / `stage_icon`
+    - Library ships shared icons such as `null_coin` / `rf_icon` under the same `iska_utils` path (like shared datapacks)
+    - KubeJS can add more PNGs under that same folder
+  - **Result (N)** opens the command list or stage-reward editor
+
+### AutoShop trade-limit identity
+AutoShop persists the placer UUID. Player-scoped repeatable rules use that UUID for manual and automatic item/fluid/gas/RF trades; team-scoped rules use the owner team key. A player-scoped trade is blocked if the AutoShop has no placer UUID.
+
+### Player shop balances
+Currency list shows **compact** balances (K/M/B…). Hovering a currency line shows the **full** value in a tooltip. `/iska_utils_shop balance [extended]` prints compact by default; pass `true` for full numbers.
 
 ### Mekanism (optional)
 - Gas entries require Mekanism as an **optional** dependency (reflection bridge).
@@ -206,7 +267,7 @@ When an `other` entry with `iska_utils:rf` is selected, the RF buffer capacity e
     {
       "id": "copper_ingots_tag",
       "in_category": "000_default",
-      "type": "item",
+      "type": "iska_utils:item",
       "item": "#c:ingots/copper",
       "amount": 1,
       "currency": "null_coin",
@@ -216,7 +277,7 @@ When an `other` entry with `iska_utils:rf` is selected, the RF buffer capacity e
     {
       "id": "water",
       "in_category": "000_default",
-      "type": "fluid",
+      "type": "iska_utils:fluid",
       "fluid": "minecraft:water",
       "amount": 1000,
       "currency": "null_coin",
@@ -226,7 +287,7 @@ When an `other` entry with `iska_utils:rf` is selected, the RF buffer capacity e
     {
       "id": "lava_tag",
       "in_category": "000_default",
-      "type": "fluid",
+      "type": "iska_utils:fluid",
       "fluid": "#minecraft:lava",
       "amount": 1000,
       "currency": "null_coin",
@@ -236,7 +297,7 @@ When an `other` entry with `iska_utils:rf` is selected, the RF buffer capacity e
     {
       "id": "oxygen",
       "in_category": "000_default",
-      "type": "gas",
+      "type": "iska_utils:gas",
       "gas": "mekanism:oxygen",
       "amount": 1000,
       "currency": "null_coin",
@@ -246,12 +307,40 @@ When an `other` entry with `iska_utils:rf` is selected, the RF buffer capacity e
     {
       "id": "rf_pack",
       "in_category": "000_default",
-      "type": "other",
-      "other": "iska_utils:rf",
+      "type": "iska_utils:rf",
       "amount": 10000,
       "currency": "null_coin",
       "buy": 5.0,
       "sell": 2.5
+    },
+    {
+      "id": "welcome_kit",
+      "in_category": "000_default",
+      "type": "iska_utils:command",
+      "display": "shop.entry.welcome_kit",
+      "commands": [
+        "give @s minecraft:bread 16",
+        "say Welcome!"
+      ],
+      "currency": "null_coin",
+      "buy": 1.0,
+      "sell": 0
+    },
+    {
+      "id": "unlock_vip",
+      "in_category": "000_default",
+      "type": "iska_utils:stage",
+      "display": "shop.entry.unlock_vip",
+      "stage": [
+        {
+          "stage": "vip_player",
+          "stage_type": "player",
+          "is": true
+        }
+      ],
+      "currency": "null_coin",
+      "buy": 100.0,
+      "sell": 0
     }
   ]
 }

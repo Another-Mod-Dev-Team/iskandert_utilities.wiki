@@ -39,14 +39,13 @@
 ### `/iska_lib_stage add|remove|list|set|clear`
 
 - `add` - Adds a stage, with parameters:
-  * `world`, `player`, or `team` to indicate the stage type (if `player` or `team`, a target must be specified)
+  * `world`, `player`, `team`, or `team_player` for the stage type
+  * For `player` / `team_player` self: `self <stage> [silent] [hide]` (example: `iska_lib_stage add player self initialized true`)
+  * For other players: `<targets> <stage> [silent] [hide]` (example: `iska_lib_stage add player @s initialized true`)
   * `stage` - The string identifier for the stage (recommended to avoid spaces)
-  * `silent` - Optional boolean (`true|false`, default `false`) to suppress chat feedback
+  * `silent` / `hide` - Optional booleans (default `false`)
 
-- `remove` - Removes a stage, with parameters:
-  * `world`, `player`, or `team` to indicate the stage type (if `player` or `team`, a target must be specified)
-  * `stage` - The string identifier for the stage to remove
-  * `silent` - Optional boolean (`true|false`, default `false`) to suppress chat feedback
+- `remove` - Same shape as `add` (including `self` vs targets for player/team_player)
 
 - `list` - Displays stages, with parameters:
   * `world` - Shows stages saved for the world
@@ -55,15 +54,16 @@
   * `all` - Shows **world**, **player**, and **team** stages for the target (default `@s`; team line includes the resolved team name)
 
 - `set` - Similar to add/remove, with parameters:
-  * `world`, `player`, or `team` to indicate the stage type (if `player` or `team`, a target must be specified)
-  * `stage` - The string identifier for the stage
+  * `world`, `player`, `team`, or `team_player`
+  * For player/team_player: `self <stage> <value> …` or `<targets> <stage> <value> …`
   * `value` - Boolean (`true|false`) where `true` adds the stage and `false` removes it
-  * `silent` - Optional boolean (`true|false`, default `false`) to suppress chat feedback
+  * `silent` / `hide` - Optional booleans (default `false`)
 
 - `clear` - Removes all stages, with parameters:
-  * `world`, `player`, `team`, or `all` to indicate which stages to clear (if `player`, `team`, or `all`, target can be specified, default `@s`)
+  * `world`, `player`, `team`, `team_player`, or `all`
+  * For player/team_player: `self [silent] [hide]` or `<targets> [silent] [hide]`
   * `all` - Clears **player**, **world**, and **team** stages for the target’s team (world stages are global)
-  * `silent` - Optional boolean (`true|false`, default `false`) to suppress chat feedback
+  * `silent` / `hide` - Optional booleans (default `false`)
 
 - `call_action <target> <action_id>` - Runs a stage action for target(s). Target supports @a, @p, @s, @r, @e, @n. Stages are rechecked at execution.
   * `force` - Bypass onCall=false (optional, default false)
@@ -73,6 +73,7 @@
 
 - `hand` - Dumps the item in hand (ID, components, tags) for debugging
 - `reload` - Reloads Utils dynamic configs without a full `/reload` (command items, stage actions, shop, structures, factory, Suspicious Delivery, Ancient Tablet, Arcane Dictionary). Requires Iska Utils + OP level 2.
+- `wiki` - Prints a clickable link to the developers wiki ([Home](https://github.com/unfamily/iskandert_utilities/wiki))
 
 ### `/iska_utils_shop reload|info|balance|edit`
 
@@ -80,7 +81,7 @@ Requires OP level 2.
 
 - `reload` - Reloads all shop configurations from files
 - `info` - Shows general information about the shop system
-- `balance` - Shows the current team's balance
+- `balance [extended]` - Shows the current team's balance (compact by default; `true` = full numbers)
 - `edit` - Opens the in-game shop JSON editor (one editor at a time)
 
 ### `/iska_lib_team`
@@ -107,6 +108,7 @@ Team management (from Iskandert's Library; not `iska_utils_team`):
 
 - `hand` - Dump held item components
 - `reload` - Quick reload of Utils `data/*/load/**` (requires Iska Utils)
+- `wiki` - Clickable developers wiki link ([Home](https://github.com/unfamily/iskandert_utilities/wiki))
 
 ### FTB Quests (Library 1.10+)
 
@@ -260,5 +262,5 @@ Detailed pages for developers:
 | Stage items | [Stage-Items](Stage-Items) |
 | Stage actions | [Stage-Actions](Stage-Actions) |
 | Potion plates | [Potion-Plates](Potion-Plates) |
-| Shop | [Shop](Shop) | **3.12.0.0.0+** for typed entries / tags / AutoShop fluid·gas ([Shop](Shop#since-3120000--typed-entries-tags-autoshop-fluidgas)); older entry format still loads |
+| Shop | [Shop](Shop) | **3.12.0.0.0+** for namespaced types / tags / AutoShop fluid·gas·RF / command·stage ([Shop](Shop#since-3120000--typed-entries-tags-autoshop-fluidgasrf-commandstage)); legacy bare `item` still loads |
 | Structures | [Structure-System](Structure-System) |

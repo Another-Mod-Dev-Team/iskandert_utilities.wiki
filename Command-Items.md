@@ -91,7 +91,7 @@ When using `stages_logic: "DEF_AND"` or `stages_logic: "DEF_OR"`, you can create
 ```json
 {
   "onTick": [
-    {"execute": "iska_lib_stage add player initialized true"}
+    {"execute": "iska_lib_stage add player self initialized true"}
   ]
 }
 ```
