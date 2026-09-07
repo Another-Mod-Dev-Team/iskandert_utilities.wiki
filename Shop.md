@@ -22,7 +22,14 @@ In-game GUI to edit the three shop JSON workspace files on the **server** (permi
 - **Autosave:** every edit writes the corresponding JSON immediately.
 - **Apply live shop:** closing the editor shows a final screen reminding you to run **`/reload`**. Autosave writes the workspace files but does not reload the live shop by itself. (`/iska_utils_shop reload` alone is only a partial shop reload and is not the primary apply path.)
 
-The GUI is a single screen with sub-views (categories → entries, currencies, edit forms). Resource pickers cycle `id` / `id[components]` / `#tag` (items, fluids, and gases each use their own id/tag variants); JEI ghost slots work on category icons and entry resources; Convert turns a bucket/tank into fluid/gas. Renaming a category or currency id asks whether to propagate references, delete dangling entries, or ignore.
+The GUI is a single screen with sub-views (nested browse of categories+entries, currencies, edit forms, Move). Resource pickers cycle `id` / `id[components]` / `#tag` (items, fluids, and gases each use their own id/tag variants); JEI ghost slots work on category icons and entry resources; Convert turns a bucket/tank into fluid/gas. Renaming a category or currency id asks whether to propagate references, delete dangling entries, or ignore.
+
+**Editor browse:** each level shows **child categories then entries** for the current parent (`in_category`). **Root** is the opening screen of the shop/editor (everything with no parent) — it is **not** a category you create. Footer has **Add category** and **Add entry**. Click a category to enter it; Done/back goes to the parent (root Done closes with reload hint). Row actions: Edit (✎), **Move (M)**, Delete (D).
+
+**Move:** opens a category-only navigator. First row is **Place here**. Does not list the category being moved or its descendants. Confirm before placing; confirm before cancelling from the Move root (Done / X / Esc).
+
+**Category validation:** `id` and `name` are required in the editor (live warning next to priority; autosave blocked while invalid).
+
 
 ## Commands
 
@@ -92,6 +99,14 @@ Defines product categories in the shop.
       "priority": 10
     },
     {
+      "id": "tools_advanced",
+      "name": "Advanced Tools",
+      "description": "Nested under tools",
+      "item": "minecraft:netherite_pickaxe",
+      "in_category": "tools",
+      "priority": 5
+    },
+    {
       "id": "ores",
       "name": "Ores & Minerals",
       "description": "Sell/Buy Ores & Minerals",
@@ -102,12 +117,15 @@ Defines product categories in the shop.
 }
 ```
 
-**Fields:**
-- `id`: Unique identifier for the category
-- `name`: Translation key (also work direcly string) for the category name
-- `description`: Translation key (also work direcly string) for the category description
-- `item`: Item ID used as icon for the category
-- `priority`: Display order (optional, default 0). Higher value = category shown first.
+**Category fields:**
+- `id`: Unique identifier for the category (**required** in editor)
+- `name`: Translation key (or plain string) for the category name (**required** in editor)
+- `description`: Translation key (or plain string) for the category description (optional)
+- `item`: Item ID used as icon for the category (optional)
+- `priority`: Display order (optional, default 0). Higher value = category shown first within its parent.
+- `in_category`: Parent category id (**optional**). Omit or null = **root** — meaning the shop’s **first / top-level screen** (all root children), **not** a real category id. Missing parent → treated as root (with a load warning).
+
+> **Note:** Before **3.12.0.0.0**, the editor forced entry `in_category` to `"000_default"` when omitted. From **3.12.0.0.0** onward that is no longer required: both **categories and entries** may omit `in_category` to sit at **root** (top-level screen, not a category), and categories may nest under other categories.
 
 ### 2. shop_entry.json - Shop Products
 Defines specific products available in the shop.
@@ -152,7 +170,7 @@ Defines specific products available in the shop.
 
 **Fields:**
 - `id`: Unique identifier for the product
-- `in_category`: Category ID this product belongs to
+- `in_category`: Parent category id (**optional**). Omit or null = **root** — the shop’s **first / top-level screen**, **not** a real category (same as categories). Before **3.12.0.0.0** the editor defaulted omitted values to `"000_default"`; from **3.12.0.0.0** that is no longer required.
 - `type`: Namespaced entry type id. Canonical values: `iska_utils:item` | `iska_utils:fluid` | `iska_utils:gas` | `iska_utils:rf` | `iska_utils:command` | `iska_utils:stage` | `iska_utils:currency`. Optional; blank or bare legacy `item` → `iska_utils:item`. **Since 3.12.0.0.0** (extensible via addon type handlers)
 - `item`: Item ID / components / `#item_tag` when type is `iska_utils:item`
 - `fluid`: Fluid ID or `#fluid_tag` when type is `iska_utils:fluid`
