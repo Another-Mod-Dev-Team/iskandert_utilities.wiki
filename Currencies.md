@@ -67,7 +67,7 @@ Before Utilities **3.1.0.0.0**, some files used an unprefixed type; loaders stil
 | Shop prices using `currency` ids | Utilities |
 | `/iska_utils_shop edit` currencies tab | Utilities (writes `iska_lib:shop_currency`; reads old aliases) |
 | Bootstrap `default_currencies.json` | From Library jar into editor work path |
-| Live apply | `/reload` (or `/iska_lib_debug reload` / shop reload as documented on [Shop](Shop)) |
+| Live apply | `/reload` (or `/iska_lib_dev reload` / shop reload as documented on [Shop](Shop)) |
 
 When Utils is present it registers as the `ShopCurrencyHooks` listener so team UI and FTB see the same catalog the shop uses.
 

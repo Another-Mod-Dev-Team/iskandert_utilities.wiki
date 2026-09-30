@@ -20,11 +20,13 @@ In-game GUI to edit the three shop JSON workspace files on the **server** (permi
 - **Bootstrap:** if missing, categories/entries are copied from Utils jar; currencies from Library jar (`data/iska_utils/load/iska_utils_shop/`). Only if a jar resource is unavailable does the editor fall back to an empty array file.
 - **Load:** the editor reads only these three workspace files (not the merged runtime snapshot).
 - **Autosave:** every edit writes the corresponding JSON immediately.
-- **Apply live shop:** closing the editor shows a final screen reminding you to run **`/reload`**. Autosave writes the workspace files but does not reload the live shop by itself. (`/iska_utils_shop reload` alone is only a partial shop reload and is not the primary apply path.)
+- **Apply live shop:** closing the editor shows a final screen explaining reload options. Autosave writes the workspace files but does not reload the live shop by itself. Prefer **`/reload`** for a full datapack reload (also picks up new files). **`/iska_utils_shop reload`** / **`/iska_lib_dev reload`** refresh shop data already known to the loader. Save before leaving if you still have edits open.
 
-The GUI is a single screen with sub-views (nested browse of categories+entries, currencies, edit forms, Move). Resource pickers cycle `id` / `id[components]` / `#tag` (items, fluids, and gases each use their own id/tag variants); JEI ghost slots work on category icons and entry resources; Convert turns a bucket/tank into fluid/gas. Renaming a category or currency id asks whether to propagate references, delete dangling entries, or ignore.
+The GUI is a single screen with sub-views (nested browse of categories+entries, currencies, edit forms, Move). Resource pickers cycle `id` / `id[components]` / `#tag` (items, fluids, and gases each use their own id/tag variants); JEI ghost slots work on category icons and entry resources; Convert turns a bucket/tank into fluid/gas. Renaming a category or currency id asks whether to propagate references, delete dangling entries, or ignore. Creating or renaming an id that collides with an existing one appends `_XXXX` (4 random alphanumeric characters) instead of overwriting.
 
-**Editor browse:** each level shows **child categories then entries** for the current parent (`in_category`). **Root** is the opening screen of the shop/editor (everything with no parent) — it is **not** a category you create. Footer has **Add category** and **Add entry**. Click a category to enter it; Done/back goes to the parent (root Done closes with reload hint). Row actions: Edit (✎), **Move (M)**, Delete (D).
+**Editor browse:** each level shows **child categories and entries interleaved by `priority`** (higher first, then id) for the current parent (`in_category`) — same mix rule as the player shop. **Root** is the opening screen of the shop/editor (everything with no parent) — it is **not** a category you create. Footer has **Add category** and **Add entry**. Click a category to enter it; Done/back goes to the parent (root Done closes with reload hint). Row actions: Edit (✎), **Move (M)**, Delete (D).
+
+**Category edit:** id / name / description / priority / **Hide locked** toggle / **Stages** button / icon. Category stages use the same gate editor as entry stages and are written on save (no longer wiped by upsert).
 
 **Move:** opens a category-only navigator. First row is **Place here**. Does not list the category being moved or its descendants. Confirm before placing; confirm before cancelling from the Move root (Done / X / Esc).
 
@@ -54,19 +56,31 @@ Currency admin (OP level 2) — full docs: [Currencies](Currencies):
 
 When **FTB Quests** is installed, Library registers `iska_lib:iska_stage` and `iska_lib:iska_currency` (task + reward). Currency details: [Currencies](Currencies).
 
-Quick datapack reload for Utils `load/**`: `/iska_lib_debug reload` (requires Utils wired).
+Quick datapack reload for Utils `load/**`: `/iska_lib_dev reload` (requires Utils wired).
 
 ## Player Shop / AutoShop browse filters
 
-Search row (left → right): **search bar** → **scope** (A/B/S/C) → **currency** → **visibility (H/S)**.
+Search row (left → right): **search bar** → **scope** (A/B/S/C) → **currency** → **visibility (H/S)** → **sort**.
 
 | Button | Letters | Meaning |
 |--------|---------|---------|
 | Scope | A / B / S / C | All / Buyable / Sellable / Categories (categories list only) |
 | Currency | symbol or Any | Restrict to one currency |
-| Visibility | **S** (default) / **H** | **S** show all browsable entries · **H** hide entries you can neither buy nor sell |
+| Visibility | **S** (default) / **H** | **S** show all browsable entries · **H** hide entries you can neither buy nor sell (also hides stage-locked) |
+| Sort | cycles | **Priority** (default: categories+entries mixed by `priority`) · Buy price ↑/↓ · Sell price ↑/↓ |
 
 Left-click cycles forward; right-click cycles backward (visibility toggles either way).
+
+**Persisted prefs:** scope, currency filter, visibility, and sort are saved on the player (`iska_utils_shop_ui` NBT) and restored when opening the shop / portable shop / AutoShop picker.
+
+**Overlays (player shop rows):**
+- **Red** — stage locked, or every trade side the entry supports is blocked by limits
+- **Yellow** — buy-only or sell-only by definition, or both sides exist but limits block exactly one side
+- Stage lock is always red (never yellow)
+
+**Buy / Sell tooltips:** when a non-`always` repeatable rule applies, show **Used: Y/X** and **resets at** (local time). Same info appears in the AutoShop item picker tooltips.
+
+`hide_when_locked` on an entry or category (JSON / editor) hides that row when stage requirements fail, independent of the H/S visibility button.
 
 ## Configuration Files
 
@@ -122,8 +136,10 @@ Defines product categories in the shop.
 - `name`: Translation key (or plain string) for the category name (**required** in editor)
 - `description`: Translation key (or plain string) for the category description (optional)
 - `item`: Item ID used as icon for the category (optional)
-- `priority`: Display order (optional, default 0). Higher value = category shown first within its parent.
+- `priority`: Display order (optional, default 0). Higher value = shown first when mixed with sibling entries (same mix as player shop).
 - `in_category`: Parent category id (**optional**). Omit or null = **root** — meaning the shop’s **first / top-level screen** (all root children), **not** a real category id. Missing parent → treated as root (with a load warning).
+- `stages`: Array of required stage **gates** (optional). Same shape as entry gates (`stage` / `stage_type` / `is`). If any fail, the category (and browsing into it) is locked for that player.
+- `hide_when_locked`: If true, a stage-locked category is **hidden** from browse instead of only showing a red overlay (optional, default false).
 
 > **Note:** Before **3.12.0.0.0**, the editor forced entry `in_category` to `"000_default"` when omitted. From **3.12.0.0.0** onward that is no longer required: both **categories and entries** may omit `in_category` to sit at **root** (top-level screen, not a category), and categories may nest under other categories.
 
@@ -185,14 +201,15 @@ Defines specific products available in the shop.
 - `target_currency`: Destination currency ID when type is `iska_utils:currency`
 - `buy`: Price to buy (source units paid for convert). Command/stage entries support normal prices and `free`, but execute their payload only once per click. Convert scales with Ctrl/Shift quantity.
 - `sell`: Price to sell (ignored / forced 0 for command/stage/currency)
-- `priority`: Display order within category (optional, default 0). Higher value = entry shown first.
+- `priority`: Display order mixed with sibling categories (optional, default 0). Higher value = shown first.
 - `free`: If true, can be bought at no cost even when buy is 0 (optional, default false).
 - `stages`: Array of required stage **gates** (optional; not the same as type `iska_utils:stage`)
+- `hide_when_locked`: If true, a stage-locked entry is **hidden** from browse instead of only showing a red overlay (optional, default false). Editable under **Rules**.
 - `repeatable`: Optional side-specific trade-limit rules: `{ "buy": {...}, "sell": {...} }`. Defaults to unlimited trades when omitted. Legacy flat objects are read as buy-only rules.
 
 ### Rules editor
 
-The entry editor's **Rules** button opens one hub with **Stages Rules** (trade gates), **Repeatable Buy**, and **Repeatable Sell**. Gate rows are labelled `is true type:id` / `is false type:id`; stage reward rows are labelled `add type:id` / `remove type:id`. Stage entries expose a separate **Result** button whose rows are stage reward objects; command entries use Result for their command list.
+The entry editor's **Rules** button opens one hub with **Hide locked**, **Stages Rules** (trade gates), **Repeatable Buy**, and **Repeatable Sell**. Gate rows are labelled `is true type:id` / `is false type:id`; stage reward rows are labelled `add type:id` / `remove type:id`. Stage entries expose a separate **Result** button whose rows are stage reward objects; command entries use Result for their command list. Categories expose their own **Stages** button on the category form (same gate editor).
 
 ### Repeatable purchase limits
 
@@ -207,18 +224,22 @@ The entry editor's **Rules** button opens one hub with **Stages Rules** (trade g
   },
   "sell": {
     "scope": "team",
-    "when": "daily",
+    "when": "timed",
+    "duration_ticks": 72000,
+    "reset_on_saturate": false,
     "count": 16
   }
 }
 ```
 
 - `scope`: `team` (default), `player`, or `all`
-- `when`: `always` (default = no limit / unlimited), `daily`, `weekly`, `monthly`, `yearly`, or `only` (lifetime limit)
-- `reset_time`: Server timezone (`ZoneId.systemDefault()`) `HH:mm` period boundary
+- `when`: `always` (default = no limit / unlimited), `daily`, `weekly`, `monthly`, `yearly`, `only` (lifetime limit), or **`timed`** (rolling window of `duration_ticks`)
+- `reset_time`: Server timezone (`ZoneId.systemDefault()`) `HH:mm` period boundary (calendar modes only)
 - `reset_day`: Monday=1 through Sunday=7 for weekly; day of month for monthly/yearly
 - `reset_month`: Month 1–12 for yearly
 - `count`: Maximum successful trade units on that side in the period (default 1; ignored when `when` is `always`)
+- `duration_ticks`: Window length in game ticks when `when` is `timed` (editor exposes hours / minutes / seconds / ticks that convert automatically)
+- `reset_on_saturate`: Only for `timed` (default **false**). **true** = start a new window as soon as the count saturates. **false** = timer starts on the **first** trade of that side (buy and sell windows are independent)
 - Omitted fields use defaults; a fully default `repeatable` object is omitted from saved JSON.
 
 ## Since 3.12.0.0.0 — typed entries, tags, AutoShop fluid/gas/RF, command/stage
@@ -388,7 +409,9 @@ Currency list shows **compact** balances (K/M/B…). Hovering a currency line sh
 
 ## Stages
 
-Stages allow unlocking products based on player/world progress.
+Stages allow unlocking products **and categories** based on player/world/team progress.
+
+Gates may appear on **entries** (`stages` on `shop_entry`) and **categories** (`stages` on `shop_category`). Buying/selling an entry also walks ancestor category gates. Use `hide_when_locked` on the entry or category to hide locked rows from browse.
 
 ```json
 "stages": [
@@ -458,7 +481,7 @@ The `item` field supports compound tags to specify items with custom properties.
 
 ## Reloading
 
-Reload: `/iska_lib_debug reload` (quick) or `/reload` (full). Also `/iska_utils_shop reload` for shop only.
+Reload: `/iska_lib_dev reload` (quick) or `/reload` (full). Also `/iska_utils_shop reload` for shop only.
 
 After using **`/iska_utils_shop edit`**, prefer a full **`/reload`** so the workspace files under `011_shop_edit_work_path` are applied like other datapack/KubeJS shop JSON. The editor autosaves files but does not reload the live shop by itself.
 

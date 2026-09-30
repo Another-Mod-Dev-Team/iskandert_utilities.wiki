@@ -171,7 +171,7 @@ When both `conditions` and `mod_conditions` are present in an `if` branch, both 
 
 ## Reloading Configurations
 
-Configurations are loaded at server startup. Reload: `/iska_lib_debug reload` (quick) or `/reload` (full).
+Configurations are loaded at server startup. Reload: `/iska_lib_dev reload` (quick) or `/reload` (full).
 
 ## Messages
 

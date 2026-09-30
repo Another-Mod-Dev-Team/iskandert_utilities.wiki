@@ -49,7 +49,7 @@ data/<namespace>/load/<any_subdirectory>/
 
 Every JSON file anywhere under `data/<namespace>/load/` whose root `"type"` is `iska_utils:arcane_dictionary` is loaded. You can split pools across folders (e.g. `load/iska_utils_arcane_dictionary/`, `load/my_pack_arcane/`, or flat `load/traits.json`).
 
-**Reload:** `/reload` or `/iska_lib_debug reload` (Arcane Dictionary pool is included).
+**Reload:** `/reload` or `/iska_lib_dev reload` (Arcane Dictionary pool is included).
 
 **Merge behaviour:** All matching files from all namespaces and subfolders are merged; every `entries[]` array is **appended** into one runtime pool (same pattern as Factory / Ancient Tablet — **not** last-wins per trait ID).
 

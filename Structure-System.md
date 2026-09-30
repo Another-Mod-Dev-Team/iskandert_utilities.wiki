@@ -25,7 +25,7 @@ Or `data/<namespace>/load/<file>.json` with the correct `"type"` (routed like ot
 - **One file, many structures:** the `structure` array can hold several definitions in the same JSON file.
 - **Many files:** all definitions from all matching files are loaded and merged.
 
-**Reload:** `/reload`, `/iska_lib_debug reload`, or `/iska_utils_structure reload`.
+**Reload:** `/reload`, `/iska_lib_dev reload`, or `/iska_utils_structure reload`.
 
 ### Overwritable
 
@@ -409,4 +409,4 @@ Right-click consumable: gives items, places a structure, consumes the stack.
 | “Cannot place” with stages | Player missing a stage in `stages` |
 | `force` command fails | Structure lacks `can_force: true` |
 
-After editing datapacks: `/iska_lib_debug reload` or `/iska_utils_structure reload`.
+After editing datapacks: `/iska_lib_dev reload` or `/iska_utils_structure reload`.

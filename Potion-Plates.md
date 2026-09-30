@@ -79,8 +79,10 @@ This directory contains configuration files for custom potion effect plates.
 - `damage`: The amount of damage to apply [required]
 
 ### Special Plate Fields
-- `apply`: Special effect type (`fire`, `freeze`) [required]
-- `duration`: Duration in ticks (20 ticks = 1 second) [required]
+- `apply`: Special effect type (`fire`, `freeze`, `slow`; deprecated alias `no_move`) [required]
+- `duration`: Duration in ticks (20 ticks = 1 second) [required for fire/freeze; optional for `slow`]
+- For `slow`, `delay` may be `1` (continuous cobweb-like slow on horizontal velocity); other specials use a minimum delay of 40
+- `no_move` remains accepted as an alias for `slow` (legacy configs)
 
 ## Notes
 
@@ -127,7 +129,19 @@ For multiple tooltip lines (e.g., `tooltip_lines: 2`), add both keys:
 
 ## Default Plates
 
-Default plates (poison, weakness, slowness, damage, improved_damage, lethal_damage, fire, freeze) are registered internally and always available.
+Default plates (poison, weakness, slowness, damage, improved_damage, lethal_damage, fire, freeze, cobweb) are registered internally and always available.
+Configuration files in this directory override the internal defaults.
+
+Changes require a game restart to apply.}
+```
+
+## Example File Locations
+
+- KubeJS: `kubejs/external_scripts/iska_utils_plates/custom_plates.json`
+
+## Default Plates
+
+Default plates (poison, weakness, slowness, damage, improved_damage, lethal_damage, fire, freeze, cobweb) are registered internally and always available.
 Configuration files in this directory override the internal defaults.
 
 Changes require a game restart to apply.

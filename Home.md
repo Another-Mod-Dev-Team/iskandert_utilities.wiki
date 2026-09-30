@@ -69,7 +69,7 @@
   * `force` - Bypass onCall=false (optional, default false)
   * `silent`, `hide` - Suppress feedback (optional)
 
-### `/iska_lib_debug`
+### `/iska_lib_dev`
 
 - `hand` - Dumps the item in hand (ID, components, tags) for debugging
 - `reload` - Reloads Utils dynamic configs without a full `/reload` (command items, stage actions, shop, structures, factory, Suspicious Delivery, Ancient Tablet, Arcane Dictionary). Requires Iska Utils + OP level 2.
@@ -104,7 +104,7 @@ Team management (from Iskandert's Library; not `iska_utils_team`):
 - `invitations` - Lists your pending invitations
 - `currency list|add|remove|set|move …` - Admin team currency (Library 1.10+; was under `/iska_utils_shop team`)
 
-### `/iska_lib_debug`
+### `/iska_lib_dev`
 
 - `hand` - Dump held item components
 - `reload` - Quick reload of Utils `data/*/load/**` (requires Iska Utils)
@@ -238,7 +238,7 @@ See the README.md file in the iska_utils_macros folder for a complete example an
 
 ### Command Reloading
 
-For a **quick reload** without restarting, use `/iska_lib_debug reload` (OP level 2). This reloads: command items, stage actions, stage items, shop, structures, factory recipes, Suspicious Delivery loot table, Ancient Tablet recipes, **Arcane Dictionary** trait pool. It does not reload macros.
+For a **quick reload** without restarting, use `/iska_lib_dev reload` (OP level 2). This reloads: command items, stage actions, stage items, shop, structures, factory recipes, Suspicious Delivery loot table, Ancient Tablet recipes, **Arcane Dictionary** trait pool. It does not reload macros.
 
 For a **full reload**, use the standard `/reload` command or the mod's `/reloader` macro. This reloads all configs including macros.
 

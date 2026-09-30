@@ -73,4 +73,4 @@ Same semantics as [Suspicious Delivery — Mod conditions](Suspicious-Delivery#m
 }
 ```
 
-Configurations are loaded at server startup. Reload: `/iska_lib_debug reload` (quick) or `/reload` (full).
+Configurations are loaded at server startup. Reload: `/iska_lib_dev reload` (quick) or `/reload` (full).
