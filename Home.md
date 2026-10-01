@@ -147,6 +147,14 @@ Files are identified by their `type` parameter:
   * Location: any `data/<namespace>/load/…` with this `type` (recommended `load/iska_lib_tools/`; sidecar `iska_lib/tools/`)
   * Documentation: [Tools-Declare](Tools-Declare)
 
+- `iska_lib:liquid` - Liquid definitions / overlays (**Library `1.12.0.0.0+`**).
+  * Location: `data/<namespace>/iska_lib/liquids/<id>.json`
+  * Documentation: [Liquid-Declare](Liquid-Declare)
+
+- `iska_lib:gas` - Gas definitions (**Library `1.12.0.0.0+`**).
+  * Location: `data/<namespace>/iska_lib/gases/<id>.json`
+  * Documentation: [Gas-Declare](Gas-Declare)
+
 - `iska_utils:plates` - For declaring custom plates that apply potion effects, direct damage, or predefined statuses like fire and freeze.
   * Location: `data/<namespace>/load/…` (see [Potion-Plates](Potion-Plates))
 
@@ -271,7 +279,8 @@ Detailed pages for developers:
 | Mod conditions in load JSON (`mods`, `mods_logic`, `mod_conditions`) | [Command-Items](Command-Items#mod-conditions-3500000), [Command-Macros](Command-Macros#mod-conditions-3500000), [Stage-Actions](Stage-Actions#mod-conditions-3500000), [Stage-Items](Stage-Items#mod-conditions-3500000) | **3.5.0.0.0+** |
 | Stage items | [Stage-Items](Stage-Items) | Any `load/…` + type / `iska_lib:` alias: **Library `1.12.0.0.0+`** |
 | Stage actions | [Stage-Actions](Stage-Actions) | Any `load/…` + type / `iska_lib:` alias: **Library `1.12.0.0.0+`** |
-| Liquid JSON (Library) | [Liquid-Declare](Liquid-Declare) | **Library `1.12.0.0.0+`** |
+| Liquid JSON (Library) | [Liquid-Declare](Liquid-Declare) | **Library `1.12.0.0.0+`** (`iska_lib:liquid`) |
+| Gas JSON (Library) | [Gas-Declare](Gas-Declare) | **Library `1.12.0.0.0+`** (`iska_lib:gas`) |
 | Tool AOE behaviors (Library) | [Tools-Declare](Tools-Declare) | **Library `1.12.0.0.0+`** (`iska_lib:tools`) |
 | Potion plates | [Potion-Plates](Potion-Plates) |
 | Shop | [Shop](Shop) | **3.12.0.0.0+** for namespaced types / tags / AutoShop fluid·gas·RF / command·stage ([Shop](Shop#since-3120000--typed-entries-tags-autoshop-fluidgasrf-commandstage)); legacy bare `item` still loads |

@@ -6,13 +6,20 @@ Define or overlay liquid behavior via datapack JSON.
 
 **Path:** `data/<namespace>/iska_lib/liquids/<id>.json`
 
-Fluid id becomes `<namespace>:<name>` (`name` defaults to the file name without `.json`).
+Fluid id becomes `<namespace>:<id>` (`id` defaults to the file name without `.json`).
+
+## Type
+
+Root field: `"type": "iska_lib:liquid"`
+
+Legacy packs that omit `type`, or use a `type` **object** as fluid type properties, still load for compatibility. Prefer the string type plus `type_properties`.
 
 ## Example
 
 ```json
 {
-  "name": "example_gel",
+  "type": "iska_lib:liquid",
+  "id": "example_gel",
   "tint": "#3A8CFF",
   "light": 0,
   "bucket": true,
@@ -20,7 +27,7 @@ Fluid id becomes `<namespace>:<name>` (`name` defaults to the file name without 
   "loggable": true,
   "still": "minecraft:block/water_still",
   "flow": "minecraft:block/water_flow",
-  "type": {
+  "type_properties": {
     "can_convert_to_source": false,
     "supports_boating": true,
     "can_hydrate": true,
@@ -51,7 +58,8 @@ Fluid id becomes `<namespace>:<name>` (`name` defaults to the file name without 
 
 | Field | Notes |
 |-------|--------|
-| `name` | Fluid / block id path (default: file name) |
+| `type` | `iska_lib:liquid` |
+| `id` | Fluid / block id path (default: file name). Alias: `name` (legacy) |
 | `tint` | `#RRGGBB` / `#AARRGGBB` or int |
 | `description_id` | Lang key (optional) |
 | `light` | 0–15 |
@@ -59,7 +67,7 @@ Fluid id becomes `<namespace>:<name>` (`name` defaults to the file name without 
 | `infinity` / `can_convert_to_source` | Infinite source behavior |
 | `loggable` | Water-like hydrate / boat / extinguish (not vanilla `WATERLOGGED`) — **1.12.0.0.0+** |
 | `still` / `flow` / `overlay` | Texture ids (`still_texture` / `flowing_texture` / `overlay_texture` aliases) |
-| `type` / `type_properties` | Subset of fluid type flags (see example) |
+| `type_properties` | Subset of fluid type flags (see example). Legacy: root `type` as object |
 | `flow_properties` / `flow_props` | Flow tick / slope / level / blast resistance |
 | `dimension_ticks` | Periodic transforms per dimension |
 
@@ -81,7 +89,8 @@ Fluid id becomes `<namespace>:<name>` (`name` defaults to the file name without 
 ## Notes
 
 - JSON path folder is `iska_lib/liquids`; **fluid id namespace** is the datapack namespace (hosting mod / pack).
-- `loggable: true` applies water-like type defaults unless overridden in `type`.
+- `loggable: true` applies water-like type defaults unless overridden in `type_properties`.
+- Gases use a separate path and type — see [Gas-Declare](Gas-Declare).
 
 ## Java API
 
