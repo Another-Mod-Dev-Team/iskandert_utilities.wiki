@@ -118,7 +118,7 @@ Optional types `iska_lib:iska_stage` and `iska_lib:iska_currency` (task + reward
 
 Starting with version 3.0.0.0.0, configs are **datapacks**, not external scripts under KubeJS.
 
-All files are JSON. **Rule:** `data/<any_namespace>/load/<any_subdir>/…` — namespace and folder under `load/` are free; loaders match the root **`type`**. Recommended folder names below are conventions only.
+All files are JSON. **Rule (Library `1.12.0.0.0+`):** `data/<any_namespace>/load/<any_subdir>/…` — namespace and folder under `load/` are free; loaders match the root **`type`**. Recommended folder names below are conventions only.
 
 Before version 3.0.0.0.0 the default base directory (can be changed in the mod's config file) was `kubejs/external_scripts`.
 
@@ -136,16 +136,16 @@ Files are identified by their `type` parameter:
   * Documentation: [Suspicious-Delivery](Suspicious-Delivery)
 
 - `iska_utils:stage_item` - For declaring stages that limit items, allowing filtering by inventory. For example, this can block items that go into curios slots.
-  * Location: any `data/<namespace>/load/**` with this `type` (recommended `load/iska_utils_stage_items/`; alias type `iska_lib:stage_item`)
+  * Location: any `data/<namespace>/load/…` with this `type` (recommended `load/iska_utils_stage_items/`; alias type `iska_lib:stage_item` — **Library `1.12.0.0.0+`**)
   * Documentation: [Stage-Items](Stage-Items)
 
 - `iska_utils:stage_actions` - Commands when stages are added/removed.
-  * Location: any `data/<namespace>/load/**` with this `type` (recommended `load/iska_utils_stage_actions/`; alias type `iska_lib:stage_actions`)
+  * Location: any `data/<namespace>/load/…` with this `type` (recommended `load/iska_utils_stage_actions/`; alias type `iska_lib:stage_actions` — **Library `1.12.0.0.0+`**)
   * Documentation: [Stage-Actions](Stage-Actions)
 
-- `iska_lib:tools` - AOE tool behaviors on existing items (**Library**; alias `iska_utils:tools`).
-  * Location: any `data/<namespace>/load/**` with this `type` (recommended `load/iska_lib_tools/` / `iska_utils_tools/`; sidecar `iska_lib/tools/` / `iska_utils/tools/`)
-  * Documentation: [Tool-JSON](Tool-JSON)
+- `iska_lib:tools` - AOE tool behaviors on existing items (**Library `1.12.0.0.0+`**; alias `iska_utils:tools`).
+  * Location: any `data/<namespace>/load/…` with this `type` (recommended `load/iska_lib_tools/` / `iska_utils_tools/`; sidecar `iska_lib/tools/` / `iska_utils/tools/`)
+  * Documentation: [Tools-Declare](Tools-Declare)
 
 - `iska_utils:plates` - For declaring custom plates that apply potion effects, direct damage, or predefined statuses like fire and freeze.
   * Location: `data/<namespace>/load/…` (see [Potion-Plates](Potion-Plates))
@@ -269,10 +269,10 @@ Detailed pages for developers:
 | Arcane Dictionary / Arcane Tome (trait pool, catalysts, consume) | [Arcane-Dictionary](Arcane-Dictionary) | **3.5.0.0.0+** |
 | Entry gates on crafting/load JSON (`mods`, `stages`, `if[]`) | [Suspicious-Delivery](Suspicious-Delivery#mod-and-stage-gates-3500000), [Ancient-Tablet-and-Table](Ancient-Tablet-and-Table#mod-and-stage-gates-3500000), [Factory](Factory#mod-and-stage-gates-3500000), [Arcane-Dictionary](Arcane-Dictionary#mod-and-stage-gates-3500000) | **3.5.0.0.0+** (per-page gate sections; base features keep their own min version) |
 | Mod conditions in load JSON (`mods`, `mods_logic`, `mod_conditions`) | [Command-Items](Command-Items#mod-conditions-3500000), [Command-Macros](Command-Macros#mod-conditions-3500000), [Stage-Actions](Stage-Actions#mod-conditions-3500000), [Stage-Items](Stage-Items#mod-conditions-3500000) | **3.5.0.0.0+** |
-| Stage items | [Stage-Items](Stage-Items) | Any `load/**` + type; recommended `iska_utils_stage_items/` |
-| Stage actions | [Stage-Actions](Stage-Actions) | Any `load/**` + type; recommended `iska_utils_stage_actions/` |
-| Liquid JSON (Library) | [Liquid-JSON](Liquid-JSON) | `data/<namespace>/iska_lib/liquids/` |
-| Tool AOE behaviors (Library) | [Tool-JSON](Tool-JSON) | type `iska_lib:tools` (alias `iska_utils:tools`) |
+| Stage items | [Stage-Items](Stage-Items) | Any `load/…` + type / `iska_lib:` alias: **Library `1.12.0.0.0+`** |
+| Stage actions | [Stage-Actions](Stage-Actions) | Any `load/…` + type / `iska_lib:` alias: **Library `1.12.0.0.0+`** |
+| Liquid JSON (Library) | [Liquid-Declare](Liquid-Declare) | **Library `1.12.0.0.0+`** |
+| Tool AOE behaviors (Library) | [Tools-Declare](Tools-Declare) | **Library `1.12.0.0.0+`** (type `iska_lib:tools` / alias `iska_utils:tools`) |
 | Potion plates | [Potion-Plates](Potion-Plates) |
 | Shop | [Shop](Shop) | **3.12.0.0.0+** for namespaced types / tags / AutoShop fluid·gas·RF / command·stage ([Shop](Shop#since-3120000--typed-entries-tags-autoshop-fluidgasrf-commandstage)); legacy bare `item` still loads |
 | Structures | [Structure-System](Structure-System) |

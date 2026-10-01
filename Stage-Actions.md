@@ -2,9 +2,9 @@
 
 When a stage is added or removed, actions in this directory can run commands.
 
-**Path:** any `data/<namespace>/load/**` file with matching `type` (namespace and subfolder are free). Recommended: `load/iska_utils_stage_actions/`.
+**Path:** any `data/<namespace>/load/…` file with matching `type` (namespace and subfolder are free) — **Library `1.12.0.0.0+`**. Recommended: `load/iska_utils_stage_actions/`.
 
-**Type:** canonical `iska_utils:stage_actions` (alias `iska_lib:stage_actions` also accepted).
+**Type:** canonical `iska_utils:stage_actions` (alias `iska_lib:stage_actions` also accepted — **Library `1.12.0.0.0+`**).
 
 ## File format
 

@@ -1,5 +1,7 @@
 # Liquid JSON (Iskandert's Library)
 
+**Requires: Iskandert's Library `1.12.0.0.0+`**
+
 Define or overlay liquid behavior via datapack JSON.
 
 **Path:** `data/<namespace>/iska_lib/liquids/<id>.json`
@@ -55,7 +57,7 @@ Fluid id becomes `<namespace>:<name>` (`name` defaults to the file name without 
 | `light` | 0–15 |
 | `bucket` | Register bucket (default `true`) |
 | `infinity` / `can_convert_to_source` | Infinite source behavior |
-| `loggable` | Water-like hydrate / boat / extinguish (not vanilla `WATERLOGGED`) |
+| `loggable` | Water-like hydrate / boat / extinguish (not vanilla `WATERLOGGED`) — **1.12.0.0.0+** |
 | `still` / `flow` / `overlay` | Texture ids (`still_texture` / `flowing_texture` / `overlay_texture` aliases) |
 | `type` / `type_properties` | Subset of fluid type flags (see example) |
 | `flow_properties` / `flow_props` | Flow tick / slope / level / blast resistance |

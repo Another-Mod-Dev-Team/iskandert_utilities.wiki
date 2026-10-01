@@ -1,18 +1,20 @@
 # Tool JSON (Iskandert's Library)
 
+**Requires: Iskandert's Library `1.12.0.0.0+`** (Utilities `3.13.0.0.0+` if you ship Utils datapacks that reference tools).
+
 Bind AOE break behaviors to **existing items** (no new items required).
 
 **Owner:** Iskandert's Library. **Item id** may use any mod namespace.
 
 ## Path
 
-- Any `data/<namespace>/load/…` with matching `type` (namespace and subfolder free)
+- Any `data/<namespace>/load/…` with matching `type` (namespace and subfolder free) — **1.12.0.0.0+**
 - Recommended: `load/iska_lib_tools/` or `load/iska_utils_tools/`
 - Sidecar (one tool per file, `type` optional): `iska_lib/tools/` or `iska_utils/tools/`
 
 ## Type
 
-Canonical: `iska_lib:tools`  
+Canonical: `iska_lib:tools` (**1.12.0.0.0+**)  
 Alias: `iska_utils:tools`
 
 ## Batch example
@@ -58,6 +60,8 @@ Alias: `iska_utils:tools`
 - **scythe** — horizontal disk (crops/flowers/hoe tags by default)
 
 ## Java API
+
+**Library `1.12.0.0.0+`**
 
 ```java
 ToolBehaviorLoader.register(itemId, ToolBehaviorType.PAXEL, 1);

@@ -2,9 +2,9 @@
 
 Restrict items based on player or world stages.
 
-**Path:** any `data/<namespace>/load/**` file with matching `type` (namespace and subfolder are free). Recommended: `load/iska_utils_stage_items/`.
+**Path:** any `data/<namespace>/load/…` file with matching `type` (namespace and subfolder are free) — **Library `1.12.0.0.0+`**. Recommended: `load/iska_utils_stage_items/`.
 
-**Type:** canonical `iska_utils:stage_item` (alias `iska_lib:stage_item` also accepted).
+**Type:** canonical `iska_utils:stage_item` (alias `iska_lib:stage_item` also accepted — **Library `1.12.0.0.0+`**).
 
 ## JSON File Format
 
