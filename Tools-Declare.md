@@ -23,7 +23,7 @@ Bind AOE break behaviors to **existing items** (no new items required).
   "type": "iska_lib:tools",
   "tools": [
     {
-      "item": "iska_utils:entropic_paxel",
+      "item": "my_mod:super_pick",
       "behavior": "paxel",
       "range": 1,
       "harvest_tags": ["minecraft:mineable/pickaxe"]
