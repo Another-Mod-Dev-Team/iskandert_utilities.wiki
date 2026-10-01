@@ -93,7 +93,7 @@ Horizontal flowing fluid (water-like). Fluid id = `<namespace>:<id>`.
 }
 ```
 
-### `dimension_ticks[]` (liquids only)
+### `dimension_ticks[]` (liquids and gases)
 
 | Field | Notes |
 |-------|--------|
@@ -138,13 +138,16 @@ Rising fluid that dissipates instead of spreading. Registered ids:
 
 World rendering uses the shared Library gas block model (`iska_lib:block/gas`) + tint — **no** `still` / `flow` / `overlay` JSON.
 
-**Do not use** liquid-only fields on gases: `flow_properties`, `still` / `flow` / `overlay`, `loggable`, `infinity`, `dimension_ticks`, `bucket`. If `flow_properties` is present it is **ignored** (warned in log).
+**Do not use** liquid-only fields on gases: `flow_properties`, `still` / `flow` / `overlay`, `loggable`, `infinity`, `bucket`. If `flow_properties` is present it is **ignored** (warned in log).
+
+`dimension_ticks` **are** supported (same schema as liquids) and take priority over rising while a matching dimension transform is active.
 
 ### Gas-only fields
 
 | Field | Notes |
 |-------|--------|
-| `tick_interval` | How often the gas column rises / dissipates (default `10`) |
+| `tick_interval` | How often the gas column rises / dissipates when no dimension transform applies (default `10`) |
+| `dimension_ticks` | Periodic transforms per dimension (same as liquids) |
 
 ### Gas example
 
@@ -168,14 +171,21 @@ World rendering uses the shared Library gas block model (`iska_lib:block/gas`) +
     "density": -1000,
     "temperature": 300,
     "viscosity": 100
-  }
+  },
+  "dimension_ticks": [
+    {
+      "dimension": "minecraft:the_nether",
+      "interval": 20,
+      "effect": "evaporate"
+    }
+  ]
 }
 ```
 
 ### Gas reload
 
 - Jar JSON under `data/iska_lib/iska_lib/gases/` registers at Library init via `registerLibraryGas`.
-- **`/reload`:** re-parses / validates; **new gas ids still need a restart**.
+- **`/reload`:** updates `dimension_ticks` overlays; **new gas ids still need a restart**.
 
 ### Gas Java API
 
