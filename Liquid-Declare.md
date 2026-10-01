@@ -85,7 +85,7 @@ Fluid id becomes `<namespace>:<name>` (`name` defaults to the file name without 
 
 ## Java API
 
-**Library `1.12.0.0.0+`**. {@code LiquidSpec} / registers use the **hosting mod** id (not `iska_lib`).
+**Library `1.12.0.0.0+`**. `LiquidSpec` / registers use the **hosting mod** id (not `iska_lib`).
 
 ```java
 CONDENSED = IskaLibLiquids.registerLiquid(
