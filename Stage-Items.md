@@ -2,6 +2,10 @@
 
 Restrict items based on player or world stages.
 
+**Path:** any `data/<namespace>/load/**` file with matching `type` (namespace and subfolder are free). Recommended: `load/iska_utils_stage_items/`.
+
+**Type:** canonical `iska_utils:stage_item` (alias `iska_lib:stage_item` also accepted).
+
 ## JSON File Format
 
 JSON files should follow this format:

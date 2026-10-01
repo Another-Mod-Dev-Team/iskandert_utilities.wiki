@@ -2,6 +2,10 @@
 
 When a stage is added or removed, actions in this directory can run commands.
 
+**Path:** any `data/<namespace>/load/**` file with matching `type` (namespace and subfolder are free). Recommended: `load/iska_utils_stage_actions/`.
+
+**Type:** canonical `iska_utils:stage_actions` (alias `iska_lib:stage_actions` also accepted).
+
 ## File format
 
 ```json
@@ -39,7 +43,7 @@ When a stage is added or removed, actions in this directory can run commands.
 
 ## Fields
 
-- `type`: Must be **iska_utils:stage_actions** [required]
+- `type`: Must be **iska_utils:stage_actions** [required] (alias `iska_lib:stage_actions` accepted)
 - `overwritable`: Reserved for future use (optional)
 - `actions`: Array of action definitions [required]
 
