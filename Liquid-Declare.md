@@ -21,6 +21,7 @@ Define fluids via datapack JSON. **Gases are a special kind of liquid**: they do
 | `description_id` | Lang key (optional) |
 | `light` | 0–15 |
 | `type_properties` | FluidType flags (same keys for both; defaults differ) |
+| `dimension_ticks` | Periodic transforms per dimension (liquids and gases) |
 
 ### Shared `type_properties`
 
@@ -51,7 +52,6 @@ Horizontal flowing fluid (water-like). Fluid id = `<namespace>:<id>`.
 | `loggable` | Water-like hydrate / boat / extinguish defaults (not vanilla `WATERLOGGED`) |
 | `still` / `flow` / `overlay` | Texture ids |
 | `flow_properties` | Horizontal flow: tick / slope / level / blast resistance |
-| `dimension_ticks` | Periodic transforms per dimension |
 
 ### Liquid example
 
@@ -147,7 +147,6 @@ World rendering uses the shared Library gas block model (`iska_lib:block/gas`) +
 | Field | Notes |
 |-------|--------|
 | `tick_interval` | How often the gas column rises / dissipates when no dimension transform applies (default `10`) |
-| `dimension_ticks` | Periodic transforms per dimension (same as liquids) |
 
 ### Gas example
 
