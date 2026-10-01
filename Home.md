@@ -143,8 +143,8 @@ Files are identified by their `type` parameter:
   * Location: any `data/<namespace>/load/…` with this `type` (recommended `load/iska_utils_stage_actions/`; alias type `iska_lib:stage_actions` — **Library `1.12.0.0.0+`**)
   * Documentation: [Stage-Actions](Stage-Actions)
 
-- `iska_lib:tools` - AOE tool behaviors on existing items (**Library `1.12.0.0.0+`**; alias `iska_utils:tools`).
-  * Location: any `data/<namespace>/load/…` with this `type` (recommended `load/iska_lib_tools/` / `iska_utils_tools/`; sidecar `iska_lib/tools/` / `iska_utils/tools/`)
+- `iska_lib:tools` - AOE tool behaviors on existing items (**Library `1.12.0.0.0+`**).
+  * Location: any `data/<namespace>/load/…` with this `type` (recommended `load/iska_lib_tools/`; sidecar `iska_lib/tools/`)
   * Documentation: [Tools-Declare](Tools-Declare)
 
 - `iska_utils:plates` - For declaring custom plates that apply potion effects, direct damage, or predefined statuses like fire and freeze.
@@ -272,7 +272,7 @@ Detailed pages for developers:
 | Stage items | [Stage-Items](Stage-Items) | Any `load/…` + type / `iska_lib:` alias: **Library `1.12.0.0.0+`** |
 | Stage actions | [Stage-Actions](Stage-Actions) | Any `load/…` + type / `iska_lib:` alias: **Library `1.12.0.0.0+`** |
 | Liquid JSON (Library) | [Liquid-Declare](Liquid-Declare) | **Library `1.12.0.0.0+`** |
-| Tool AOE behaviors (Library) | [Tools-Declare](Tools-Declare) | **Library `1.12.0.0.0+`** (type `iska_lib:tools` / alias `iska_utils:tools`) |
+| Tool AOE behaviors (Library) | [Tools-Declare](Tools-Declare) | **Library `1.12.0.0.0+`** (`iska_lib:tools`) |
 | Potion plates | [Potion-Plates](Potion-Plates) |
 | Shop | [Shop](Shop) | **3.12.0.0.0+** for namespaced types / tags / AutoShop fluid·gas·RF / command·stage ([Shop](Shop#since-3120000--typed-entries-tags-autoshop-fluidgasrf-commandstage)); legacy bare `item` still loads |
 | Structures | [Structure-System](Structure-System) |

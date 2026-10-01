@@ -9,13 +9,12 @@ Bind AOE break behaviors to **existing items** (no new items required).
 ## Path
 
 - Any `data/<namespace>/load/…` with matching `type` (namespace and subfolder free) — **1.12.0.0.0+**
-- Recommended: `load/iska_lib_tools/` or `load/iska_utils_tools/`
-- Sidecar (one tool per file, `type` optional): `iska_lib/tools/` or `iska_utils/tools/`
+- Recommended: `load/iska_lib_tools/`
+- Sidecar (one tool per file, `type` optional): `iska_lib/tools/`
 
 ## Type
 
-Canonical: `iska_lib:tools` (**1.12.0.0.0+**)  
-Alias: `iska_utils:tools`
+`iska_lib:tools`
 
 ## Batch example
 
