@@ -1,6 +1,6 @@
 # Tool JSON (Iskandert's Library)
 
-**Requires: Iskandert's Library `1.12.0.0.0+`** (Utilities `3.13.0.0.0+` if you ship Utils datapacks that reference tools).
+**Requires: Iskandert's Library `1.12.0.0.0+`**
 
 Bind AOE break behaviors to **existing items** (no new items required).
 
@@ -72,4 +72,4 @@ Java registrations survive datapack reload and override JSON for the same item i
 
 ## Reload
 
-`/reload`, Library reload listeners, or Utils `/iska_lib_dev reload` (re-invokes Library loader).
+`/reload` or Library server reload listeners.
