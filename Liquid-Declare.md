@@ -80,5 +80,24 @@ Fluid id becomes `<namespace>:<name>` (`name` defaults to the file name without 
 
 ## Notes
 
-- Owned by **Iskandert's Library** (Utils fluids can still register in Java and use the same overlay path).
+- JSON path folder is `iska_lib/liquids`; **fluid id namespace** is the datapack namespace (hosting mod / pack).
 - `loggable: true` applies water-like type defaults unless overridden in `type`.
+
+## Java API
+
+**Library `1.12.0.0.0+`**. {@code LiquidSpec} / registers use the **hosting mod** id (not `iska_lib`).
+
+```java
+CONDENSED = IskaLibLiquids.registerLiquid(
+        modEventBus,
+        new LiquidRegistrationRegisters(FLUID_TYPES, FLUIDS, BLOCKS, ITEMS),
+        LiquidSpec.withThinVanillaWaterSprites(
+                YourMod.MOD_ID,           // host modid
+                "condensed_knowledge",
+                0xFF55FF88,
+                "fluid.your_mod.condensed_knowledge",
+                10,
+                true));
+```
+
+Only Library-owned jar fluids use `registerLibraryLiquid` / `iska_lib` registers.

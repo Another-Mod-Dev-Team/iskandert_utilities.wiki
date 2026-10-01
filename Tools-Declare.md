@@ -60,11 +60,19 @@ Bind AOE break behaviors to **existing items** (no new items required).
 
 ## Java API
 
-**Library `1.12.0.0.0+`**
+**Library `1.12.0.0.0+`**. Item id namespace = **hosting mod** (not `iska_lib`).
 
 ```java
-ToolBehaviorLoader.register(itemId, ToolBehaviorType.PAXEL, 1);
-ToolBehaviorLoader.register(itemId, ToolBehaviorType.EXCAVATOR, 1, List.of(BlockTags.MINEABLE_WITH_PICKAXE));
+// e.g. YourMod.MOD_ID + ":my_paxel"
+ToolBehaviorLoader.register(
+        ResourceLocation.fromNamespaceAndPath(YourMod.MOD_ID, "my_paxel"),
+        ToolBehaviorType.PAXEL,
+        1);
+ToolBehaviorLoader.register(
+        ResourceLocation.fromNamespaceAndPath(YourMod.MOD_ID, "my_hammer"),
+        ToolBehaviorType.EXCAVATOR,
+        1,
+        List.of(BlockTags.MINEABLE_WITH_PICKAXE));
 ```
 
 Java registrations survive datapack reload and override JSON for the same item id.
