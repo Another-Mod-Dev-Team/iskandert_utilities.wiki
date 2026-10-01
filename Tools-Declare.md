@@ -10,11 +10,11 @@ Bind AOE break behaviors to **existing items** (no new items required).
 
 - Any `data/<namespace>/load/…` with matching `type` (namespace and subfolder free) — **1.12.0.0.0+**
 - Recommended: `load/iska_lib_tools/`
-- Sidecar (one tool per file, `type` optional): `iska_lib/tools/`
+- Sidecar (one tool per file): `iska_lib/tools/`
 
 ## Type
 
-`iska_lib:tools`
+Root field (required): `"type": "iska_lib:tools"`
 
 ## Batch example
 
@@ -36,6 +36,7 @@ Bind AOE break behaviors to **existing items** (no new items required).
 
 ```json
 {
+  "type": "iska_lib:tools",
   "item": "my_mod:super_pick",
   "behavior": "excavator",
   "range": 1
@@ -46,8 +47,9 @@ Bind AOE break behaviors to **existing items** (no new items required).
 
 | Field | Description |
 |-------|-------------|
+| `type` | `iska_lib:tools` (required) |
 | `item` | Item id to attach behavior to (required) |
-| `behavior` | `lumberjack`, `excavator`, `scythe`, or `paxel` (aliases: `tree`/`log`, `hammer`/`drill`, `harvest`) |
+| `behavior` | `lumberjack`, `excavator`, `scythe`, or `paxel` |
 | `range` | AOE radius; default `1` |
 | `harvest_tags` | Optional block tag ids (`#` prefix optional); if omitted, defaults per behavior |
 
