@@ -25,9 +25,14 @@ Required root field (canonical):
 The mod registers a real Minecraft `RecipeType` / serializer (`iska_utils:factory`). Bundle files with a `recipes` (or legacy `sources`) array are **split by Iskandert's Library** into one RecipeManager entry per row **before** KubeJS/CraftTweaker see them, so each mapping has its own recipe id and can be removed/overridden natively.
 
 - **Bundle still allowed:** keep several rows in one JSON; Library expands them at load.
-- **Stable ids:** optional `"id"` on each row → recipe id `namespace:path_<id>` (e.g. `iska_utils:factory/factory_sources_dye_berry`). Without `"id"`, the suffix is the array index (`_0`, `_1`, …). Prefer `"id"` so removing a middle row does not renumber later recipes.
-- **KubeJS:** `event.remove({ id: 'iska_utils:factory/factory_sources_dye_berry' })` or override the same id via datapack / `event.custom`.
-- **Single-entry files:** a flat JSON (no `recipes` array) with `input` / `select` is also valid after split (or authored that way).
+- **Child ids:** always `namespace:path_N` (continuous array index: `_0`, `_1`, …). Optional row `"id"` stays as JSON metadata only and is **not** used in the ResourceLocation.
+- **KubeJS mirrors:** after split, each child gets injected `results` / `ingredients` (from `select` / `input`) plus datapack `kubejs/recipe_schema` so generic filters work. Prefer those over relying on a single `getResultItem()`.
+- **KubeJS examples:**
+  - `event.remove({ id: 'iska_utils:factory/factory_sources_0' })`
+  - `event.remove({ output: 'iska_utils:drop_of_entropy' })`
+  - `event.replaceOutput({ type: 'iska_utils:factory' }, 'minecraft:white_dye', 'minecraft:blue_dye')`
+  - override / add via datapack or `event.custom`
+- **Single-entry files:** a flat JSON (no `recipes` array) with `input` / `select` is also valid (mirrors injected in place).
 
 Mod convention: `data/iska_utils/recipe/factory/` (mappings + shaped crafting for the block).
 
@@ -63,7 +68,7 @@ Mod convention: `data/iska_utils/recipe/factory/` (mappings + shaped crafting fo
 
 | Field | Default | Description |
 |-------|---------|-------------|
-| `id` | (index) | Optional stable suffix for the split recipe id (`path_<id>`). Prefer this over relying on array indices. |
+| `id` | — | Optional metadata label only (does **not** change the RecipeManager id; children are always `path_N`) |
 | `input` | — | Item id (`namespace:path`) or tag (`#namespace:path`) |
 | `amount` | `1` | Input items consumed **per operation** |
 | `select` | — | Output variants; player picks one in the GUI |
