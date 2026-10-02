@@ -275,8 +275,8 @@ Detailed pages for developers:
 | Mod conditions in load JSON (`mods`, `mods_logic`, `mod_conditions`) | [Command-Items](Command-Items#mod-conditions-3500000), [Command-Macros](Command-Macros#mod-conditions-3500000), [Stage-Actions](Stage-Actions#mod-conditions-3500000), [Stage-Items](Stage-Items#mod-conditions-3500000) | **3.5.0.0.0+** |
 | Stage items | [Stage-Items](Stage-Items) | Any `load/…` + type / `iska_lib:` alias: **Library `1.12.0.0.0+`** |
 | Stage actions | [Stage-Actions](Stage-Actions) | Any `load/…` + type / `iska_lib:` alias: **Library `1.12.0.0.0+`** |
-| Liquid & Gas JSON (Library) | [Liquid-Declare](Liquid-Declare) | **Library `1.12.0.0.0+`** (`iska_lib:liquid` / `iska_lib:gas`) |
-| Tool AOE behaviors (Library) | [Tools-Declare](Tools-Declare) | **Library `1.12.0.0.0+`** (`iska_lib:tools`) |
+| Liquid & Gas JSON (Library) | [Liquid-Declare](Liquid-Declare) | **Library `1.12.0.0.0+`** (`iska_lib:liquid` / `iska_lib:gas`; bootstrap paths in Library config) |
+| Tool AOE behaviors (Library) | [Tools-Declare](Tools-Declare) | **Library `1.12.0.0.0+`** (`iska_lib:tools`; JSON id → `iska_lib:<id>`; durability `-1` = infinite) |
 | Potion plates | [Potion-Plates](Potion-Plates) |
 | Shop | [Shop](Shop) | **3.12.0.0.0+** for namespaced types / tags / AutoShop fluid·gas·RF / command·stage ([Shop](Shop#since-3120000--typed-entries-tags-autoshop-fluidgasrf-commandstage)); legacy bare `item` still loads |
 | Structures | [Structure-System](Structure-System) |

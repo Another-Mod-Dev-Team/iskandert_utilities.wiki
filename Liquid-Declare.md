@@ -6,10 +6,14 @@ Define fluids via datapack JSON. **Gases are a special kind of liquid**: they do
 
 | Kind | Type | Path |
 |------|------|------|
-| Liquid | `iska_lib:liquid` | `data/<namespace>/iska_lib/liquids/<id>.json` |
-| Gas | `iska_lib:gas` | `data/<namespace>/iska_lib/gases/<id>.json` |
+| Liquid | `iska_lib:liquid` | `data/<namespace>/iska_lib/liquids/<id>.json` **or** any `data/<namespace>/load/…` with matching `type` |
+| Gas | `iska_lib:gas` | `data/<namespace>/iska_lib/gases/<id>.json` **or** any `data/<namespace>/load/…` with matching `type` |
 
-`id` defaults to the file name without `.json`. Fluid id namespace = datapack namespace.
+KubeJS / Open Loader / Global Packs / instance datapacks are scanned from disk at Library init
+(config `bootstrap.datapack_paths`; zip packs are read without extraction) so new fluids can register
+before registries freeze. Fluid ids are always **`iska_lib:<id>`**.
+
+If at least one Library JSON bucket exists, a creative tab **Iskandert's Library Fluids** is created (icon = first bucket found).
 
 ## Shared root fields
 
@@ -41,7 +45,7 @@ Define fluids via datapack JSON. **Gases are a special kind of liquid**: they do
 
 ## Liquids (`iska_lib:liquid`)
 
-Horizontal flowing fluid (water-like). Fluid id = `<namespace>:<id>`.
+Horizontal flowing fluid (water-like). Fluid id = always `iska_lib:<id>`.
 
 ### Liquid-only fields
 
@@ -50,7 +54,7 @@ Horizontal flowing fluid (water-like). Fluid id = `<namespace>:<id>`.
 | `bucket` | Register bucket (default `true`) |
 | `infinity` | Infinite source overlay |
 | `loggable` | Water-like hydrate / boat / extinguish defaults (not vanilla `WATERLOGGED`) |
-| `still` / `flow` / `overlay` | Texture ids |
+| `still` / `flow` / `overlay` | Texture ids (default `still`/`flow`: vanilla water sprites + tint) |
 | `flow_properties` | Horizontal flow: tick / slope / level / blast resistance |
 
 ### Liquid example
