@@ -24,8 +24,7 @@ Root field (required): `"type": "iska_lib:tools"`
   "id": "super_pick",
   "behavior": "paxel",
   "range": 1,
-  "tier": "netherite",
-  "durability": -1,
+  "durability": 1000,
   "mining_speed": 12.0,
   "attack_damage": 7.0,
   "attack_speed": -2.8,
@@ -40,6 +39,8 @@ Root field (required): `"type": "iska_lib:tools"`
 
 Creates `iska_lib:super_pick`. Provide client assets under `assets/iska_lib/` (26+: also `items/<id>.json`).
 
+There is **no `tier` field**. Harvest level is the block tag `incorrect_for_drops` (vanilla examples: `minecraft:incorrect_for_wooden_tool`, `…_stone_tool`, `…_iron_tool`, `…_diamond_tool`, `…_netherite_tool`, and on 26+ `…_copper_tool` / `…_gold_tool`).
+
 ## Fields
 
 | Field | Description |
@@ -49,19 +50,16 @@ Creates `iska_lib:super_pick`. Provide client assets under `assets/iska_lib/` (2
 | `behavior` | `lumberjack`, `excavator`, `scythe`, or `paxel` (required) |
 | `range` | AOE radius; default `1` |
 | `harvest_tags` | Optional block tags for AOE filter (`#` optional) |
-| `durability` | Max damage the item can take (vanilla max durability). Omit = tier default. `-1` = unbreakable. Example: `1000` survives 1000 damage points |
-| `tier` | Preset base stats: `wood`, `stone`, `copper` (26+), `iron`, `gold`, `diamond`, `netherite`. Default `iron` |
-| `mining_speed` | Override mining speed |
-| `attack_damage` | Total mainhand attack damage |
-| `attack_speed` | Attack speed modifier (e.g. `-2.8`) |
-| `enchantability` | Enchantability |
-| `incorrect_for_drops` | Block tag for harvest level (`minecraft:incorrect_for_*_tool`) |
-| `repair` | `#namespace:tag` or `namespace:item` |
-| `disable_blocking` | Seconds shields are disabled on hit (26+) |
-| `fire_resistant` | `true` / `false` |
+| `durability` | Max damage the item can take (vanilla max durability). Omit = `250`. `-1` = unbreakable. Example: `1000` = 1000 damage points. AOE extras cost 1 damage each (vanilla); unbreakable skips AOE wear |
+| `incorrect_for_drops` | Block tag for harvest level (required for meaningful mining). Omit = `minecraft:incorrect_for_iron_tool` |
+| `mining_speed` | Mining speed. Omit = `6.0` |
+| `attack_damage` | Total mainhand attack damage. Omit = behavior default |
+| `attack_speed` | Attack speed modifier (e.g. `-2.8`). Omit = behavior default |
+| `enchantability` | Enchantability. Omit = `14` |
+| `repair` | `#namespace:tag` or `namespace:item`. Omit = iron ingot / iron tool materials |
+| `disable_blocking` | Seconds shields are disabled on hit (26+). Omit = `0` |
+| `fire_resistant` | `true` / `false`. Omit = `false` |
 | `rarity` | `common`, `uncommon`, `rare`, `epic` |
-
-Omitted item-stat fields inherit from `tier` (and behavior defaults for attack baseline/speed).
 
 ## Behaviors
 
@@ -72,7 +70,7 @@ Omitted item-stat fields inherit from `tier` (and behavior defaults for attack b
 
 ## Java API
 
-Binds AOE to **any existing item id** (any mod) without creating an item. Item stats fields do not apply.
+Binds AOE to **any existing item id** (any mod) without creating an item. Item-stat fields do not apply.
 
 ```java
 ToolBehaviorLoader.register(
