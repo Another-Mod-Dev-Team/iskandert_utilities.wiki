@@ -2,7 +2,7 @@
 
 **Requires: Iskandert's Library `1.12.0.0.0+`**
 
-JSON tools are **startup scripts**: each entry creates a Library item `iska_lib:<id>` and binds AOE behavior. **New ids require a full game restart** — `/reload` only refreshes AOE overlays for items already registered.
+JSON tools are **startup scripts**: each entry creates a Library item `iska_lib:<id>` and binds AOE behavior. **New ids require a full game restart** — `/reload` only refreshes AOE overlays for items already registered. Item stats are applied at registration (startup); changing them needs a restart.
 
 **Owner:** Iskandert's Library.
 
@@ -16,76 +16,75 @@ JSON tools are **startup scripts**: each entry creates a Library item `iska_lib:
 
 Root field (required): `"type": "iska_lib:tools"`
 
-## Batch example
-
-```json
-{
-  "type": "iska_lib:tools",
-  "tools": [
-    {
-      "id": "super_pick",
-      "behavior": "paxel",
-      "range": 1,
-      "durability": -1,
-      "harvest_tags": ["minecraft:mineable/pickaxe"]
-    }
-  ]
-}
-```
-
-Creates item `iska_lib:super_pick` (iron-tier digger + AOE). Provide client assets under `assets/iska_lib/` as for any other item (26+: also `items/<id>.json`).
-
-## Single-tool example
+## Example
 
 ```json
 {
   "type": "iska_lib:tools",
   "id": "super_pick",
-  "behavior": "excavator",
+  "behavior": "paxel",
   "range": 1,
-  "durability": 1
+  "tier": "netherite",
+  "durability": -1,
+  "mining_speed": 12.0,
+  "attack_damage": 7.0,
+  "attack_speed": -2.8,
+  "enchantability": 22,
+  "incorrect_for_drops": "minecraft:incorrect_for_netherite_tool",
+  "repair": "#minecraft:netherite_tool_materials",
+  "fire_resistant": true,
+  "rarity": "epic",
+  "harvest_tags": ["minecraft:mineable/pickaxe", "minecraft:mineable/axe", "minecraft:mineable/shovel"]
 }
 ```
+
+Creates `iska_lib:super_pick`. Provide client assets under `assets/iska_lib/` (26+: also `items/<id>.json`).
 
 ## Fields
 
 | Field | Description |
 |-------|-------------|
 | `type` | `iska_lib:tools` (required) |
-| `id` | Tool id path (required). Path-only → `iska_lib:<path>`. Full `iska_lib:<path>` also accepted. **Other mod namespaces are not allowed in JSON** |
-| `behavior` | `lumberjack`, `excavator`, `scythe`, or `paxel` |
+| `id` | Path-only or `iska_lib:<path>` (required). **Other mod namespaces are Java-only** |
+| `behavior` | `lumberjack`, `excavator`, `scythe`, or `paxel` (required) |
 | `range` | AOE radius; default `1` |
-| `durability` | Optional. Omit = vanilla per-block AOE damage. `-1` = unbreakable item + no AOE extra damage. `>= 0` = item durability; AOE extras use flat damage once (`0` = extras free) |
-| `harvest_tags` | Optional block tag ids (`#` prefix optional); if omitted, defaults per behavior |
+| `harvest_tags` | Optional block tags for AOE filter (`#` optional) |
+| `durability` | Max damage the item can take (vanilla max durability). Omit = tier default. `-1` = unbreakable. Example: `1000` survives 1000 damage points |
+| `tier` | Preset base stats: `wood`, `stone`, `copper` (26+), `iron`, `gold`, `diamond`, `netherite`. Default `iron` |
+| `mining_speed` | Override mining speed |
+| `attack_damage` | Total mainhand attack damage |
+| `attack_speed` | Attack speed modifier (e.g. `-2.8`) |
+| `enchantability` | Enchantability |
+| `incorrect_for_drops` | Block tag for harvest level (`minecraft:incorrect_for_*_tool`) |
+| `repair` | `#namespace:tag` or `namespace:item` |
+| `disable_blocking` | Seconds shields are disabled on hit (26+) |
+| `fire_resistant` | `true` / `false` |
+| `rarity` | `common`, `uncommon`, `rare`, `epic` |
+
+Omitted item-stat fields inherit from `tier` (and behavior defaults for attack baseline/speed).
 
 ## Behaviors
 
 - **lumberjack** — connected logs above the broken block
-- **excavator** — cube (pickaxe/shovel tags by default)
-- **paxel** — cube (pickaxe/axe/shovel tags by default)
-- **scythe** — horizontal disk (crops/flowers/hoe tags by default)
+- **excavator** — cube (pickaxe/shovel by default)
+- **paxel** — cube (pickaxe/axe/shovel by default)
+- **scythe** — horizontal disk (crops/flowers/hoe by default)
 
 ## Java API
 
-Binds AOE to **any existing item id** (any mod) without creating an item. Survives datapack reload and overrides JSON for the same item id.
+Binds AOE to **any existing item id** (any mod) without creating an item. Item stats fields do not apply.
 
 ```java
 ToolBehaviorLoader.register(
         ResourceLocation.fromNamespaceAndPath(YourMod.MOD_ID, "my_paxel"),
         ToolBehaviorType.PAXEL,
         1);
-ToolBehaviorLoader.register(
-        ResourceLocation.fromNamespaceAndPath(YourMod.MOD_ID, "my_hammer"),
-        ToolBehaviorType.EXCAVATOR,
-        1,
-        List.of(BlockTags.MINEABLE_WITH_PICKAXE),
-        ToolBehaviorDefinition.DURABILITY_INFINITE);
 ```
 
 ## Bootstrap paths
 
-External JSON is merged at **mod construction** from paths listed in Library config `bootstrap.datapack_paths` (KubeJS, Open Loader, Global Packs, instance datapacks). Zip packs are read without extraction. This is what makes startup registration work for pack-folder JSON.
+External JSON is merged at **mod construction** from Library config `bootstrap.datapack_paths` (KubeJS, Open Loader, Global Packs, datapacks). Zip packs are read in place.
 
 ## Reload
 
-`/reload` refreshes AOE overlays only for tools already registered at startup. **Adding a new `id` in JSON does nothing until restart.**
+`/reload` refreshes AOE overlays only. **New ids or item-stat changes need a restart.**
