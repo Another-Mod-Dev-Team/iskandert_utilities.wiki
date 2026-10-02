@@ -22,10 +22,12 @@ Required root field (canonical):
 "type": "iska_utils:factory"
 ```
 
-The mod scans **all** `recipe/**/*.json` in each namespace and keeps only files whose `"type"` is `iska_utils:factory` (or legacy `iska_utils:factory_sources`). Other recipe types (e.g. `minecraft:crafting_shaped` for the block item) are ignored by the Factory loader.
+The mod registers a real Minecraft `RecipeType` / serializer (`iska_utils:factory`). Bundle files with a `recipes` (or legacy `sources`) array are **split by Iskandert's Library** into one RecipeManager entry per row **before** KubeJS/CraftTweaker see them, so each mapping has its own recipe id and can be removed/overridden natively.
 
-- **One file, many mappings:** the `recipes` array can hold several rows in the same JSON file.
-- **Many files:** all matching files are **merged** into one runtime list (order: `iska_utils` namespace first, then others; first match wins in-game).
+- **Bundle still allowed:** keep several rows in one JSON; Library expands them at load.
+- **Stable ids:** optional `"id"` on each row → recipe id `namespace:path_<id>` (e.g. `iska_utils:factory/factory_sources_dye_berry`). Without `"id"`, the suffix is the array index (`_0`, `_1`, …). Prefer `"id"` so removing a middle row does not renumber later recipes.
+- **KubeJS:** `event.remove({ id: 'iska_utils:factory/factory_sources_dye_berry' })` or override the same id via datapack / `event.custom`.
+- **Single-entry files:** a flat JSON (no `recipes` array) with `input` / `select` is also valid after split (or authored that way).
 
 Mod convention: `data/iska_utils/recipe/factory/` (mappings + shaped crafting for the block).
 
@@ -38,6 +40,7 @@ Mod convention: `data/iska_utils/recipe/factory/` (mappings + shaped crafting fo
   "type": "iska_utils:factory",
   "recipes": [
     {
+      "id": "dye_berry",
       "input": "iska_utils:dye_berry",
       "amount": 3,
       "energy_per_operation": 1,
@@ -47,6 +50,7 @@ Mod convention: `data/iska_utils/recipe/factory/` (mappings + shaped crafting fo
       ]
     },
     {
+      "id": "delivery_recycle",
       "input": "#iska_utils:delivery_recycle",
       "amount": 1,
       "select": [
@@ -59,6 +63,7 @@ Mod convention: `data/iska_utils/recipe/factory/` (mappings + shaped crafting fo
 
 | Field | Default | Description |
 |-------|---------|-------------|
+| `id` | (index) | Optional stable suffix for the split recipe id (`path_<id>`). Prefer this over relying on array indices. |
 | `input` | — | Item id (`namespace:path`) or tag (`#namespace:path`) |
 | `amount` | `1` | Input items consumed **per operation** |
 | `select` | — | Output variants; player picks one in the GUI |

@@ -46,10 +46,14 @@ Required root field (both siblings):
 "type": "iska_utils:ancient_tab"
 ```
 
-- **One file, many recipes:** the `entries` array can hold **several** recipe objects in the same JSON file.
-- **Many files:** every `recipe/**/*.json` with `"type": "iska_utils:ancient_tab"` is loaded; all `entries` from every file are **appended** into one runtime list (not last-wins per file).
+- **One file, many recipes:** the `entries` array can hold **several** recipe objects in the same JSON file. Iskandert's Library **splits** the bundle into one native `RecipeType` entry per row (`iska_utils:ancient_tab`) before KubeJS sees the map.
+- **Stable ids:** optional `"id"` on each entry → `namespace:path_<id>` (e.g. `iska_utils:ancient_tab/ancient_tab_entropy_crystal`). Without `"id"`, the suffix is the array index.
+- **KubeJS:** remove/override by recipe id; add via `event.custom({ type: 'iska_utils:ancient_tab', ... })`.
+- **Many files:** every `recipe/**/*.json` with `"type": "iska_utils:ancient_tab"` is registered; after split each entry is independently removable.
 
 **Reload:** `/reload` or `/iska_lib_dev reload`.
+
+Balance toggles (`Config.balanceAncientTab*`) still filter default outputs **after** RecipeManager load.
 
 ---
 
