@@ -2,13 +2,13 @@
 
 **Requires: Iskandert's Library `1.12.0.0.0+`**
 
-Bind AOE break behaviors to items. JSON bindings always use the Library namespace.
+JSON tools are **startup scripts**: each entry creates a Library item `iska_lib:<id>` and binds AOE behavior. **New ids require a full game restart** — `/reload` only refreshes AOE overlays for items already registered.
 
-**Owner:** Iskandert's Library. JSON `id` → always `iska_lib:<id>`. Other mod item ids only via Java API.
+**Owner:** Iskandert's Library.
 
 ## Path
 
-- Any `data/<namespace>/load/…` with matching `type` (namespace and subfolder free)
+- Any `data/<namespace>/load/…` with matching `type` (also scanned at mod construction from configured bootstrap datapack paths)
 - Recommended: `load/iska_lib_tools/`
 - Sidecar (one tool per file): `iska_lib/tools/`
 
@@ -33,6 +33,8 @@ Root field (required): `"type": "iska_lib:tools"`
 }
 ```
 
+Creates item `iska_lib:super_pick` (iron-tier digger + AOE). Provide client assets under `assets/iska_lib/` as for any other item (26+: also `items/<id>.json`).
+
 ## Single-tool example
 
 ```json
@@ -50,10 +52,10 @@ Root field (required): `"type": "iska_lib:tools"`
 | Field | Description |
 |-------|-------------|
 | `type` | `iska_lib:tools` (required) |
-| `id` | Path id (required). Always registered as `iska_lib:<id>` (namespace in value is stripped) |
+| `id` | Tool id path (required). Path-only → `iska_lib:<path>`. Full `iska_lib:<path>` also accepted. **Other mod namespaces are not allowed in JSON** |
 | `behavior` | `lumberjack`, `excavator`, `scythe`, or `paxel` |
 | `range` | AOE radius; default `1` |
-| `durability` | Optional. Omit = vanilla per-block AOE damage. `-1` = infinite (no AOE extra damage). `>= 0` = flat damage once for all extra blocks (`0` = extras free) |
+| `durability` | Optional. Omit = vanilla per-block AOE damage. `-1` = unbreakable item + no AOE extra damage. `>= 0` = item durability; AOE extras use flat damage once (`0` = extras free) |
 | `harvest_tags` | Optional block tag ids (`#` prefix optional); if omitted, defaults per behavior |
 
 ## Behaviors
@@ -65,7 +67,7 @@ Root field (required): `"type": "iska_lib:tools"`
 
 ## Java API
 
-Any hosting-mod item id. Survives datapack reload and overrides JSON for the same item id.
+Binds AOE to **any existing item id** (any mod) without creating an item. Survives datapack reload and overrides JSON for the same item id.
 
 ```java
 ToolBehaviorLoader.register(
@@ -82,8 +84,8 @@ ToolBehaviorLoader.register(
 
 ## Bootstrap paths
 
-External JSON is also merged at mod init from paths listed in Library config `bootstrap.datapack_paths` (KubeJS, Open Loader, Global Packs, instance datapacks). Zip packs are read without extraction.
+External JSON is merged at **mod construction** from paths listed in Library config `bootstrap.datapack_paths` (KubeJS, Open Loader, Global Packs, instance datapacks). Zip packs are read without extraction. This is what makes startup registration work for pack-folder JSON.
 
 ## Reload
 
-`/reload` or Library server reload listeners.
+`/reload` refreshes AOE overlays only for tools already registered at startup. **Adding a new `id` in JSON does nothing until restart.**
