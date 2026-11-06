@@ -22,9 +22,9 @@ Required root field (canonical):
 "type": "iska_utils:factory"
 ```
 
-The mod registers a real Minecraft `RecipeType` / serializer (`iska_utils:factory`). Bundle files with a `recipes` (or legacy `sources`) array are **split by Iskandert's Library** into one RecipeManager entry per row **before** KubeJS/CraftTweaker see them, so each mapping has its own recipe id and can be removed/overridden natively.
+The mod registers a real Minecraft `RecipeType` / serializer (`iska_utils:factory`). Bundle files with a `recipes` (or legacy `sources`) array are **split by Iskandert's Library** into one RecipeManager entry per row **before** KubeJS/CraftTweaker see them, so each mapping has its own recipe id and can be removed/overridden natively (NeoForge **26**: `ModifyRecipeJsonsEvent`; **1.21.1**: in-memory recipe bridge pack).
 
-- **Bundle still allowed:** keep several rows in one JSON; Library expands them at load.
+- **Bundle still allowed:** keep several rows in one JSON; Library expands them at load. Builtin default is `factory/factory_sources.json` (children become `factory_sources_0` …).
 - **Child ids:** always `namespace:path_N` (continuous array index: `_0`, `_1`, …). Optional row `"id"` stays as JSON metadata only and is **not** used in the ResourceLocation.
 - **KubeJS mirrors:** after split, each child gets injected `results` / `ingredients` (from `select` / `input`) plus datapack `kubejs/recipe_schema` so generic filters work. Prefer those over relying on a single `getResultItem()`.
 - **KubeJS examples:**

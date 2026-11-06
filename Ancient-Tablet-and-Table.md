@@ -46,7 +46,7 @@ Required root field (both siblings):
 "type": "iska_utils:ancient_tab"
 ```
 
-- **One file, many recipes:** the `entries` array can hold **several** recipe objects in the same JSON file. Iskandert's Library **splits** the bundle into one native `RecipeType` entry per row (`iska_utils:ancient_tab`) before KubeJS sees the map.
+- **One file, many recipes:** the `entries` array can hold **several** recipe objects in the same JSON file. Iskandert's Library **splits** the bundle into one native `RecipeType` entry per row (`iska_utils:ancient_tab`) before KubeJS sees the map (NeoForge **26**: event; **1.21.1**: in-memory recipe bridge). Builtin default children: `ancient_tab/ancient_tab_0` ….
 - **Child ids:** always `namespace:path_N` (continuous index `_0`, `_1`, …). Optional entry `"id"` is metadata only and is **not** used in the ResourceLocation.
 - **KubeJS mirrors:** injected `results` / `ingredients` (from `produce` / `require`) + datapack `kubejs/recipe_schema`. Codec prefers those mirrors after `replaceOutput` / `replaceInput`.
 - **KubeJS examples:** `event.remove({ id: 'iska_utils:ancient_tab/ancient_tab_0' })`, `event.remove({ output: 'iska_utils:entropy_crystal' })`, or `event.custom({ type: 'iska_utils:ancient_tab', ... })`.

@@ -1,5 +1,11 @@
 # Iskandert's Mods Developers Documentation
 
+> [!IMPORTANT]
+> ## 📖 This documentation has moved to [Another Mod Dev Wiki](https://www.anothermoddevwiki.eu/#/iskandert-utilities/Home)
+> The **recommended** place to read these docs is now **[anothermoddevwiki.eu](https://www.anothermoddevwiki.eu/#/iskandert-utilities/Home)**: better navigation, full-text search across all my mods, and a cleaner layout.
+>
+> This GitHub wiki is still kept up to date as a backup, but the website is the primary source.
+
 ## Notices
 
 **The documentation provided uses the old folder structure; from version 3.0.0.0.0 onwards, configs are datapacks, but the syntax remains the same. The issue with the overwritable file being regenerated on disk is gone.**
