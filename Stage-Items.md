@@ -12,4 +12,4 @@ Canonical docs: [Stage Items](https://github.com/unfamily/Another-Stages/wiki/St
 
 Historical Utils Stage pages: [Stage-Items](Stage-Items) · [Stage-Actions](Stage-Actions) · [Utils wiki](Home)
 
-Stage **CRUD** (`/iska_lib_stage …`) and **[Stage Actions](Stage-Actions)** stay here / in Library.
+Stage **CRUD** (`/iska_lib_stage …`) stays in Library. **[Stage Actions](https://github.com/unfamily/Another-Stages/wiki/Stage-Actions)** moved to Another Stages.
