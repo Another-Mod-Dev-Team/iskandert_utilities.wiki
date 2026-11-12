@@ -79,7 +79,7 @@
 
 - `hand` - Dumps the item in hand (ID, components, tags) for debugging
 - `reload` - Reloads Utils dynamic configs without a full `/reload` (command items, stage actions, shop, structures, factory, Suspicious Delivery, Ancient Tablet, Arcane Dictionary). Requires Iska Utils + OP level 2.
-- `wiki` - Prints a clickable link to the developers wiki ([Home](https://github.com/unfamily/iskandert_utilities/wiki))
+- `wiki` - Prints a clickable link to the developers wiki ([Another Mod Dev Wiki](https://www.anothermoddevwiki.eu/))
 
 ### `/iska_utils_shop reload|info|balance|edit`
 
@@ -114,7 +114,7 @@ Team management (from Iskandert's Library; not `iska_utils_team`):
 
 - `hand` - Dump held item components
 - `reload` - Quick reload of Utils `data/*/load/**` (requires Iska Utils)
-- `wiki` - Clickable developers wiki link ([Home](https://github.com/unfamily/iskandert_utilities/wiki))
+- `wiki` - Clickable developers wiki link ([Another Mod Dev Wiki](https://www.anothermoddevwiki.eu/))
 
 ### FTB Quests (Library 1.10+)
 
@@ -143,7 +143,7 @@ Files are identified by their `type` parameter:
 
 - `iska_utils:stage_item` - For declaring stages that limit items, allowing filtering by inventory. For example, this can block items that go into curios slots.
   * Location: any `data/<namespace>/load/…` with this `type` (recommended `load/iska_utils_stage_items/`; alias type `iska_lib:stage_item` — **Library `1.12.0.0.0+`**)
-  * Documentation: [Stage-Items](Stage-Items)
+  * **Heritage:** Utilities → Library (`1.12+`) → **[Another Stages](https://github.com/Unfamily/Another-Stages)** owns gating when installed (legacy types still load). Docs: [Stage Items](https://github.com/Unfamily/Another-Stages/wiki/Stage-Items) · [Recipes](https://github.com/Unfamily/Another-Stages/wiki/Stage-Recipes) · [Blocks](https://github.com/Unfamily/Another-Stages/wiki/Stage-Blocks). Short note: [Stage-Items](Stage-Items).
 
 - `iska_utils:stage_actions` - Commands when stages are added/removed.
   * Location: any `data/<namespace>/load/…` with this `type` (recommended `load/iska_utils_stage_actions/`; alias type `iska_lib:stage_actions` — **Library `1.12.0.0.0+`**)
@@ -278,8 +278,8 @@ Detailed pages for developers:
 | Ancient Tablet & Ancient Table (shared datapack `iska_utils:ancient_tab`, chaos fuel) | [Ancient-Tablet-and-Table](Ancient-Tablet-and-Table) | **3.4.0.0.0+** |
 | Arcane Dictionary / Arcane Tome (trait pool, catalysts, consume) | [Arcane-Dictionary](Arcane-Dictionary) | **3.5.0.0.0+** |
 | Entry gates on crafting/load JSON (`mods`, `stages`, `if[]`) | [Suspicious-Delivery](Suspicious-Delivery#mod-and-stage-gates-3500000), [Ancient-Tablet-and-Table](Ancient-Tablet-and-Table#mod-and-stage-gates-3500000), [Factory](Factory#mod-and-stage-gates-3500000), [Arcane-Dictionary](Arcane-Dictionary#mod-and-stage-gates-3500000) | **3.5.0.0.0+** (per-page gate sections; base features keep their own min version) |
-| Mod conditions in load JSON (`mods`, `mods_logic`, `mod_conditions`) | [Command-Items](Command-Items#mod-conditions-3500000), [Command-Macros](Command-Macros#mod-conditions-3500000), [Stage-Actions](Stage-Actions#mod-conditions-3500000), [Stage-Items](Stage-Items#mod-conditions-3500000) | **3.5.0.0.0+** |
-| Stage items | [Stage-Items](Stage-Items) | Any `load/…` + type / `iska_lib:` alias: **Library `1.12.0.0.0+`** |
+| Mod conditions in load JSON (`mods`, `mods_logic`, `mod_conditions`) | [Command-Items](Command-Items#mod-conditions-3500000), [Command-Macros](Command-Macros#mod-conditions-3500000), [Stage-Actions](Stage-Actions#mod-conditions-3500000); stage items → [Another Stages](https://github.com/Unfamily/Another-Stages/wiki/Stage-Items) | **3.5.0.0.0+** |
+| Stage items (gating) | [Stage-Items](Stage-Items) (Moved notice) · [AS wiki](https://github.com/Unfamily/Another-Stages/wiki/Stage-Items) | Utils → Library `1.12+` → Another Stages |
 | Stage actions | [Stage-Actions](Stage-Actions) | Any `load/…` + type / `iska_lib:` alias: **Library `1.12.0.0.0+`** |
 | Liquid & Gas JSON (Library) | [Liquid-Declare](Liquid-Declare) | **Library `1.12.0.0.0+`** (`iska_lib:liquid` / `iska_lib:gas`; bootstrap paths in Library config) |
 | Tool AOE / Library tools | [Tools-Declare](Tools-Declare) | **Library `1.12.0.0.0+`** (`iska_lib:tools`; JSON creates `iska_lib:<id>` at startup; harvest via `incorrect_for_drops` tag; `durability` = max uses; Java binds any mod item) |
