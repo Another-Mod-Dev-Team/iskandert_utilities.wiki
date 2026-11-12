@@ -49,7 +49,7 @@ When a stage is added or removed, actions in this directory can run commands.
 
 ### Action fields
 
-- `id`: Unique identifier for this action (required). Used by `/iska_lib_stage call_action` / `/another_stages call_action` (**§cJSON ONLY§r** / **§cSOLO JSON§r** — datapack actions only, not Kube `stageChanged`).
+- `id`: Unique identifier for this action (required). Used by `/iska_lib_stage call_action` / `/another_stages call_action` (**§cJSON ONLY§r** — datapack actions only, not Kube `stageChanged`). On **some older Utils / Library versions** the command verb was only **`action`** instead of `call_action`; current builds use `call_action` only.
 - `onCall`: Can be triggered by `call_action` (default: true). Use false to only allow add/remove triggers.
 - `onAdd`: Run when stage is added (default: true)
 - `onRemove`: Run when stage is removed (default: true)
