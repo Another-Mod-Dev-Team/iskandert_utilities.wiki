@@ -143,7 +143,7 @@ Files are identified by their `type` parameter:
 
 - `iska_utils:stage_item` - For declaring stages that limit items, allowing filtering by inventory. For example, this can block items that go into curios slots.
   * Location: any `data/<namespace>/load/…` with this `type` (recommended `load/iska_utils_stage_items/`; alias type `iska_lib:stage_item` — **Library `1.12.0.0.0+`**)
-  * **Heritage:** Utilities → Library (`1.12+`) → **[Another Stages](https://github.com/Unfamily/Another-Stages)** owns gating when installed (legacy types still load). Docs: [Stage Items](https://github.com/unfamily/Another-Stages/wiki/Stage-Items) · [Recipes](https://github.com/unfamily/Another-Stages/wiki/Stage-Recipes) · [Blocks](https://github.com/unfamily/Another-Stages/wiki/Stage-Blocks). Short note: [Stage-Items](Stage-Items).
+  * **Heritage:** Utilities → Library (`1.12+`) → **[Another Stages](https://github.com/unfamily/Another-Stages/wiki/Home)**. Utilities / Library only had JSON stage items and stage actions; Another Stages takes over item gating when installed and adds recipe / block / GUI gating and KubeJS APIs (legacy types still load). Docs: [Stage Items](https://github.com/unfamily/Another-Stages/wiki/Stage-Items) · [Recipes](https://github.com/unfamily/Another-Stages/wiki/Stage-Recipes) · [Blocks](https://github.com/unfamily/Another-Stages/wiki/Stage-Blocks). Short note: [Stage-Items](Stage-Items).
 
 - `iska_utils:stage_actions` - Commands when stages are added/removed.
   * Location: any `data/<namespace>/load/…` with this `type` (recommended `load/iska_utils_stage_actions/`; alias type `iska_lib:stage_actions` — **Library `1.12.0.0.0+`**)
