@@ -104,7 +104,7 @@ If you change a default generated file, set overwritable to false in the file.
 - `stages_logic`: Logic for stage requirements evaluation [optional, default: AND]
   - `AND`: All stages must be satisfied
   - `OR`: At least one stage must be satisfied
-  - `DEF_AND` / `DEF_OR`: Top-level gate always passes; each `if` in `do[]` evaluates `conditions` indices into `stages[]` (`DEF_AND` = all, `DEF_OR` = any). Every passing `if` runs. This is per-`if` indices, not the [Stage Items](https://github.com/unfamily/Another-Stages/wiki/Stage-Items#logic) branch-combination model.
+  - `DEF_AND` / `DEF_OR`: Top-level gate always passes; each `if` in `do[]` evaluates `conditions` indices into `stages[]` (`DEF_AND` = all, `DEF_OR` = any). Every passing `if` runs. This is per-`if` indices, not the [Stage Items](https://github.com/Another-Mod-Dev-Team/Another-Stages/wiki/Stage-Items#logic) branch-combination model.
 - `stages`: Array of game stages that must be unlocked to use this macro [optional]
   - `{"stage": "stage_id", "stage_type": "player", "is": true}`: ID of a required game stage and its type
     - `stage_type` can be: "player" (default), "world", or "team"

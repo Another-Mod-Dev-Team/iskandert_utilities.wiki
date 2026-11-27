@@ -67,7 +67,7 @@ The format is JSON with the following structure:
 - `stages_logic`: Logic for evaluating stages (optional, values: `AND`, `OR`, `DEF_AND`, `DEF_OR`, default: `AND`)
   - `AND`: All stages must be satisfied
   - `OR`: At least one stage must be satisfied
-  - `DEF_AND` / `DEF_OR`: Top-level gate always passes; each `if` in `do[]` evaluates `conditions` indices into `stages[]` (`DEF_AND` = all, `DEF_OR` = any). Every passing `if` runs. This is per-`if` indices, not the [Stage Items](https://github.com/unfamily/Another-Stages/wiki/Stage-Items#logic) branch-combination model.
+  - `DEF_AND` / `DEF_OR`: Top-level gate always passes; each `if` in `do[]` evaluates `conditions` indices into `stages[]` (`DEF_AND` = all, `DEF_OR` = any). Every passing `if` runs. This is per-`if` indices, not the [Stage Items](https://github.com/Another-Mod-Dev-Team/Another-Stages/wiki/Stage-Items#logic) branch-combination model.
 - `stages`: List of stage conditions that must be met for the item to function
 - `mods`: **3.5.0.0.0+** Mod presence conditions (see [Mod conditions](#mod-conditions-3500000))
 - `mods_logic`: **3.5.0.0.0+** `AND` (default if omitted), `OR`, `DEF_AND`, or `DEF_OR`. `DEF_*` is for `mod_conditions` in `if` blocks. Only `DEF_OR` is OR for those indices; stage group and mod group combine with AND.

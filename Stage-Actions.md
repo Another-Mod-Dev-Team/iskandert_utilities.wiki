@@ -1,6 +1,6 @@
 # Stage Actions
 
-> **Moved** — JSON-only **stage actions** (`iska_utils:stage_actions` / `iska_lib:stage_actions`) are now documented in **[Another Stages](https://github.com/unfamily/Another-Stages/wiki/Home)**.
+> **Moved** — JSON-only **stage actions** (`iska_utils:stage_actions` / `iska_lib:stage_actions`) are now documented in **[Another Stages](https://github.com/Another-Mod-Dev-Team/Another-Stages/wiki/Home)**.
 
 **History (unchanged JSON surface):**
 
@@ -10,4 +10,4 @@
 
 > **Backward compatibility is JSON only.** Old `iska_utils:` / `iska_lib:` JSON files keep working, but there was never a KubeJS API for stages in Utilities or Library: KubeJS stage scripts (managers, recipe / block / GUI locks) require **Another Stages**.
 
-Canonical docs: [Stage Actions](https://github.com/unfamily/Another-Stages/wiki/Stage-Actions) · [Stage Runtime](https://github.com/unfamily/Another-Stages/wiki/Stage-Runtime)
+Canonical docs: [Stage Actions](https://github.com/Another-Mod-Dev-Team/Another-Stages/wiki/Stage-Actions) · [Stage Runtime](https://github.com/Another-Mod-Dev-Team/Another-Stages/wiki/Stage-Runtime)
